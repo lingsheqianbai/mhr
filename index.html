@@ -903,14 +903,10 @@
         .mhr-noresult { display: none; padding: 10px 2px; font-size: 12px; color: var(--text-mid); }
         .mhr-empty { padding: 6px 2px; font-size: 12px; color: var(--text-light); }
 
-        .star { padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap; letter-spacing: -0.5px; }
-        .s1 { background: #2e9e63; }
-        .s2 { background: #3b82c4; }
-        .s3 { background: #8a63b8; }
-        .s4 { background: #d07a2c; }
-        .s5 { background: #cc4b3f; }
-        .s6 { background: #8e2b2b; }
-        .s7 { background: #3b2a4a; }
+        body[data-game="mhr"] .star { padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 10.5px; font-weight: 600; color: var(--text-mid); background: var(--bg); white-space: nowrap; letter-spacing: 0; }
+        body[data-game="mhr"] .star.s1, body[data-game="mhr"] .star.s2, body[data-game="mhr"] .star.s3,
+        body[data-game="mhr"] .star.s4, body[data-game="mhr"] .star.s5, body[data-game="mhr"] .star.s6,
+        body[data-game="mhr"] .star.s7 { background: var(--bg); color: var(--text-mid); }
         .mhr-star-group { margin-bottom: 8px; border: 1px solid var(--rule-soft); border-radius: 8px; overflow: hidden; }
         .mhr-star-group:last-child { margin-bottom: 0; }
         .mhr-star-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; font-size: 12px; font-weight: 600; background: var(--bg); }
@@ -1188,20 +1184,20 @@
     
         /* ===== MHR 百科版式（参考 mhdatalab 资料卡 + 详情页；同壳换版式，只作用于 body[data-game="mhr"]） ===== */
         body[data-game="mhr"] {
-            --mw-cut: 7px;
-            --mw-accent: #8c6d32;
-            --mw-accent-soft: #f3ead6;
-            --mw-accent-border: #d8c396;
+            --mw-cut: 4px;
+            --mw-accent: var(--ink);
+            --mw-accent-soft: var(--bg);
+            --mw-accent-border: var(--line);
             --mw-card-bg: var(--bg-card);
             --mw-card-border: var(--line);
         }
         html[data-theme="dark"] body[data-game="mhr"] {
-            --mw-accent: #D3B77A;
-            --mw-accent-soft: #2F2B22;
-            --mw-accent-border: #4A4130;
+            --mw-accent: var(--ink);
+            --mw-accent-soft: var(--bg);
+            --mw-accent-border: var(--line);
         }
         html[data-theme="dark"] body[data-game="mhr"] .mhr-chip.active {
-            background: #2F2B22; color: #D3B77A; border-color: #4A4130;
+            background: var(--ink); color: var(--bg); border-color: var(--ink);
         }
         html[data-theme="dark"] body[data-game="mhr"] .sub-tab em { background: rgba(255,255,255,.06); color: var(--text-mid); }
         html[data-theme="dark"] body[data-game="mhr"] .sub-tab.is-on em { color: #D3B77A; background: transparent; }
@@ -1284,8 +1280,8 @@
 
         /* 系列内搜索 + 筛选条（百科筛选带） */
         body[data-game="mhr"] .mw-filterbar {
-            background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
-            padding: 12px 14px 11px; margin-bottom: 14px;
+            background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+            padding: 0 0 10px; margin-bottom: 14px;
         }
         body[data-game="mhr"] .mhr-search { margin-bottom: 9px; gap: 10px; }
         body[data-game="mhr"] .mhr-search input {
@@ -1334,38 +1330,32 @@
         /* 切角资料卡网格（mhdatalab 卡片风） */
         body[data-game="mhr"] .mw-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
-            gap: 10px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 7px;
         }
         body[data-game="mhr"] .mhr-item { margin: 0; min-width: 0; }
         body[data-game="mhr"] .mw-card {
             position: relative;
-            display: flex; align-items: stretch; gap: 10px;
-            padding: 11px 12px 11px 0;
-            min-height: 86px;
+            display: flex; align-items: center; gap: 12px;
+            padding: 9px 14px;
+            min-height: 58px;
             cursor: pointer;
-            background: var(--line);
-            transition: background .16s, transform .16s;
-            clip-path: polygon(0px var(--mw-cut), var(--mw-cut) 0px, calc(100% - var(--mw-cut)) 0px, 100% var(--mw-cut), 100% calc(100% - var(--mw-cut)), calc(100% - var(--mw-cut)) 100%, var(--mw-cut) 100%, 0px calc(100% - var(--mw-cut)));
+            background: var(--bg-card);
+            border: 1px solid var(--line); border-radius: 8px;
+            transition: border-color .16s, background .16s;
         }
-        body[data-game="mhr"] .mw-card::before {
-            content: "";
-            position: absolute; inset: 1px; z-index: 0;
-            background: var(--mw-card-bg);
-            clip-path: polygon(0px var(--mw-cut), var(--mw-cut) 0px, calc(100% - var(--mw-cut)) 0px, 100% var(--mw-cut), 100% calc(100% - var(--mw-cut)), calc(100% - var(--mw-cut)) 100%, var(--mw-cut) 100%, 0px calc(100% - var(--mw-cut)));
-            transition: background .16s;
-        }
-        body[data-game="mhr"] .mw-card:hover { background: var(--mw-accent); transform: translateY(-1px); }
-        body[data-game="mhr"] .mw-card:hover::before { background: var(--bg-card); }
-        body[data-game="mhr"] .mw-card.is-active { background: var(--mw-accent); }
-        body[data-game="mhr"] .mw-card:focus-visible { outline: 2px solid var(--mw-accent); outline-offset: 2px; }
+        body[data-game="mhr"] .mw-card::before { content: none; }
+        body[data-game="mhr"] .mw-card:hover { border-color: var(--ink); background: var(--bg); }
+        
+        body[data-game="mhr"] .mw-card.is-active { border-color: var(--ink); }
+        body[data-game="mhr"] .mw-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
         /* 卡内三列：左徽章列 / 中间文字 / 右箭头 */
         body[data-game="mhr"] .mw-card-side {
             position: relative; z-index: 1;
             flex: 0 0 52px; width: 52px;
-            margin-left: 9px; padding-right: 8px;
-            border-right: 1px solid var(--rule-soft);
+            margin-left: 0; padding-right: 10px;
+            border-right: 1px solid var(--line);
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
         }
         body[data-game="mhr"] .mw-side-icon { font-size: 20px; line-height: 1; }
@@ -1377,28 +1367,23 @@
         }
         body[data-game="mhr"] .mw-side-badge.t-tag { background: var(--primary); color: var(--on-primary); }
         body[data-game="mhr"] .mw-side-star {
-            font-size: 11px; font-weight: 800; color: #fff; padding: 2px 6px; border-radius: 4px; letter-spacing: -0.3px;
+            font-size: 10.5px; font-weight: 600; color: var(--text-mid); padding: 1px 5px;
+            border: 1px solid var(--line); border-radius: 999px; background: var(--bg); letter-spacing: 0;
         }
-        body[data-game="mhr"] .mw-side-star.s1 { background: #2e9e63; }
-        body[data-game="mhr"] .mw-side-star.s2 { background: #3b82c4; }
-        body[data-game="mhr"] .mw-side-star.s3 { background: #8a63b8; }
-        body[data-game="mhr"] .mw-side-star.s4 { background: #d07a2c; }
-        body[data-game="mhr"] .mw-side-star.s5 { background: #cc4b3f; }
-        body[data-game="mhr"] .mw-side-star.s6 { background: #8e2b2b; }
-        body[data-game="mhr"] .mw-side-star.s7 { background: #3b2a4a; }
 
         body[data-game="mhr"] .mw-card-main {
             position: relative; z-index: 1; flex: 1 1 auto; min-width: 0;
             display: flex; flex-direction: column; justify-content: center; gap: 4px;
         }
         body[data-game="mhr"] .mw-card-title {
-            font-size: 13.5px; font-weight: 600; line-height: 1.38; color: var(--text);
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+            font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--text);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         body[data-game="mhr"] .mw-card-sub {
             font-size: 11.5px; color: var(--text-mid); line-height: 1.35;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
+        body[data-game="mhr"] .mw-card-type { font-size: 10.5px; color: var(--text-light); }
         body[data-game="mhr"] .mw-card-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
 
         /* 小胶囊标签（沿用原语义色，暗色已在 theme.css 覆盖） */
@@ -1440,90 +1425,14 @@
         body[data-game="mhr"] .mw-card.flash { animation: mwFlashRing .85s ease-out 3; }
         body[data-game="mhr"] .mw-card.flash::before { background: var(--mw-accent-soft); }
 
-        /* ===== 右侧百科详情面板（mhdatalab 详情页结构） ===== */
-        .mw-detail-backdrop {
-            position: fixed; inset: 0; z-index: 70;
-            background: rgba(20, 20, 20, .18);
-            opacity: 0; pointer-events: none; transition: opacity .2s;
-        }
-        .mw-detail-backdrop.on { opacity: 1; pointer-events: auto; }
-        .mw-drawer {
-            position: fixed; top: 34px; right: 0; bottom: 0; z-index: 71;
-            width: 430px; max-width: calc(100vw - 60px);
-            background: var(--bg); color: var(--text);
-            border-left: 1px solid var(--line);
-            box-shadow: -14px 0 36px rgba(0,0,0,.10);
-            transform: translateX(102%); transition: transform .24s cubic-bezier(.2,.8,.2,1);
-            display: flex; flex-direction: column;
-        }
-        html[data-theme="dark"] .mw-drawer { box-shadow: -14px 0 40px rgba(0,0,0,.55); }
-        .mw-drawer.on { transform: translateX(0); }
-
-        .mw-drawer-top {
-            flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 11px 18px; border-bottom: 1px solid var(--line); background: var(--bg-card);
-        }
-        .mw-drawer-crumb { font-size: 11.5px; color: var(--text-mid); display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .mw-drawer-close {
-            width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line);
-            background: transparent; color: var(--text); font-size: 17px; cursor: pointer; line-height: 1;
-        }
-        .mw-drawer-close:hover { background: var(--hover); }
-
-        .mw-drawer-scroll { flex: 1 1 auto; overflow-y: auto; padding: 20px 22px 26px; }
-        .mw-d-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; color: var(--mw-accent); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-        .mw-d-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.3; margin: 0 0 12px; word-break: break-word; }
-        .mw-d-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-        .mw-d-section {
-            background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
-            padding: 14px 15px; margin-bottom: 12px;
-        }
-        .mw-d-sec-title {
-            font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 10px;
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .mw-d-sec-title span { font-size: 11px; font-weight: 400; color: var(--text-light); }
-        .mw-d-kv { display: flex; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--rule-soft); font-size: 12.5px; line-height: 1.55; }
-        .mw-d-kv:first-of-type { border-top: 0; padding-top: 2px; }
-        .mw-d-k { flex: 0 0 66px; color: var(--text-light); font-size: 12px; }
-        .mw-d-v { flex: 1 1 auto; min-width: 0; color: var(--text); word-break: break-word; }
-        .mw-d-empty { color: var(--text-light); font-size: 12px; }
-        .mw-d-desc { font-size: 13px; line-height: 1.75; color: var(--text); }
-        .mw-d-hint { font-size: 11.5px; color: var(--text-mid); background: var(--bg); border-left: 3px solid var(--mw-accent-border); padding: 7px 10px; border-radius: 4px; margin-bottom: 12px; line-height: 1.6; }
-        .mw-d-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        /* ===== 详情页仍用到的几枚小部件（旧抽屉 CSS 已清） ===== */
         .mw-d-chip {
             font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
             background: var(--bg); color: var(--text); cursor: pointer; font-family: inherit;
         }
         .mw-d-chip:hover { border-color: var(--mw-accent); background: var(--mw-accent-soft); color: var(--mw-accent); }
-        .mw-d-chip.is-static { cursor: default; }
-        .mw-d-chip.is-static:hover { background: var(--bg); color: var(--text); border-color: var(--line); }
         .mw-d-unlock { display: inline-flex; margin: 0 5px 6px 0; font-family: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; }
         .mw-d-jumpbtn { border: 0; text-align: left; }
-
-        .mw-d-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-        .mw-d-linkbtn {
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 11px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none;
-            background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary);
-            transition: filter .15s;
-        }
-        .mw-d-linkbtn:hover { filter: brightness(1.08); text-decoration: none; }
-        .mw-d-nolink {
-            padding: 11px 14px; border-radius: 8px; border: 1px dashed var(--line);
-            background: var(--bg-card); color: var(--text-light); font-size: 12px; text-align: center;
-        }
-
-        .mw-drawer-foot {
-            flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 11px 16px; border-top: 1px solid var(--line); background: var(--bg-card);
-        }
-        .mw-navbtn {
-            padding: 6px 13px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg);
-            color: var(--text); font-family: inherit; font-size: 12.5px; cursor: pointer;
-        }
-        .mw-navbtn:hover { background: var(--hover); }
-        .mw-navpos { font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); }
 
         @media (max-width: 980px) {
             body[data-game="mhr"] .sub-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -1540,8 +1449,6 @@
             body[data-game="mhr"] .sub-hero-main h1 { font-size: 24px; }
             body[data-game="mhr"] .mhr-sec-title { font-size: 19px; }
             body[data-game="mhr"] .mw-grid { grid-template-columns: 1fr; gap: 8px; }
-            .mw-drawer { top: 0; max-width: 100vw; width: 100vw; }
-            .mw-d-title { font-size: 21px; }
         }
 
     
@@ -1553,13 +1460,42 @@
         body[data-game="mhr"] .sub-tabs { display: none; }
         body[data-game="mhr"] .sub-main { min-width: 0; max-width: 100%; }
 
+        /* 列表页：左侧栏目（星级 / 类型 / 标签 / 奖励），参考旧版 CONTENTS · 栏目 */
+        body[data-game="mhr"] .sub-layout.is-list { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 24px; margin-top: 14px; align-items: start; }
+        body[data-game="mhr"] .sub-layout.is-list .sub-side { display: block; }
+        body[data-game="mhr"] .sub-layout.is-list .sub-tabs { display: flex; flex-direction: column; gap: 3px; }
+        body[data-game="mhr"] .sub-layout.is-list .mw-filterbar .mhr-chips,
+        body[data-game="mhr"] .sub-layout.is-list .mw-filterbar .mw-filter-toggle { display: none; }
+        .mhr-side-label { margin: 12px 0 4px; padding: 0 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--text-light); }
+        .mhr-side-label:first-child { margin-top: 0; }
+        @media (max-width: 980px) {
+            body[data-game="mhr"] .sub-layout.is-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            body[data-game="mhr"] .sub-layout.is-list .sub-tabs { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+            .mhr-side-label { display: none; }
+        }
+
         /* 百科首页：返回按钮 + 标题 + 分栏卡片 */
         .mwhome { display: block; }
+        .mwhome-search { position: relative; margin-bottom: 18px; }
+        .mwhome-search input {
+            width: 100%; box-sizing: border-box; padding: 10px 14px;
+            border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card);
+            font-family: var(--font-body); font-size: 13.5px; color: var(--text);
+        }
+        .mwhome-search input:focus { outline: none; border-color: var(--ink); }
+        .mwhome-search input::placeholder { color: var(--text-light); }
+        .mwhome-search-results {
+            margin-top: 6px; padding: 6px; max-height: 420px; overflow-y: auto;
+            background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(24, 24, 24, 0.08);
+        }
+        .mwhome-search-results[hidden] { display: none; }
+        .mwhome.is-searching .mwhome-group { display: none; }
         .mwhome-head {
             display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
             padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap;
         }
-        .mwhome-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; margin: 0; }
+        .mwhome-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 600; margin: 0; }
         .mwhome-head span { font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); letter-spacing: .08em; }
         .mwhome-group { margin-bottom: 26px; }
         .mwhome-group-title {
@@ -1569,6 +1505,13 @@
             display: flex; align-items: center; gap: 8px;
         }
         .mwhome-group-title::after { content: ""; flex: 1; height: 1px; background: var(--rule-soft); }
+        .mwhome-group-title { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; font-family: inherit; }
+        .mwhome-group-title::after { content: none; }
+        .mw-fold-note { margin-left: auto; font-family: var(--font-body); font-size: 11px; letter-spacing: 0; font-weight: 400; text-transform: none; }
+        .mwhome-group.is-collapsed .mwhome-cards { display: none; }
+        .mwhome-group.is-collapsed { margin-bottom: 14px; }
+        .mwhome-card.is-empty { min-height: 48px; background: transparent; border-style: dashed; }
+        .mwhome-card.is-empty .mwhome-card-desc, .mwhome-card.is-empty .mwhome-card-meta { display: none; }
         .mwhome-cards {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 11px;
         }
@@ -1580,21 +1523,22 @@
             font-family: inherit; color: var(--text);
             transition: border-color .16s, transform .16s, box-shadow .16s;
         }
-        .mwhome-card::before, .mwhome-card::after {
-            content: ""; position: absolute; width: 8px; height: 8px;
-            border: 1px solid var(--line); opacity: .9; pointer-events: none;
-            transition: opacity .16s;
-        }
-        .mwhome-card::before { top: 5px; left: 5px; border-right: 0; border-bottom: 0; border-radius: 2px 0 0 0; }
-        .mwhome-card::after { bottom: 5px; right: 5px; border-left: 0; border-top: 0; border-radius: 0 0 2px 0; }
-        .mwhome-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.05); }
-        .mwhome-card:hover::before, .mwhome-card:hover::after { border-color: var(--ink); opacity: 1; }
+                .mwhome-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.05); }
         .mwhome-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
         .mwhome-card-top { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding-right: 46px; }
         .mwhome-card-top .ico { font-size: 18px; line-height: 1; flex: 0 0 auto; }
         .mwhome-card-top .cnt { position: absolute; top: 12px; right: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--text-light); font-weight: 400; }
         .mwhome-card-desc { font-size: 12px; color: var(--text-mid); line-height: 1.5; }
         .mwhome-card-meta { font-size: 10.5px; font-family: var(--font-mono); color: var(--text-light); margin-top: 2px; }
+        @media (max-width: 640px) {
+            .mwhome-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .mwhome-card { min-height: 76px; padding: 10px 12px; gap: 3px; }
+            .mwhome-card-top { font-size: 13.5px; padding-right: 0; gap: 4px; flex-wrap: wrap; }
+            .mwhome-card-top .ico { font-size: 15px; }
+            .mwhome-card-top .cnt { position: static; margin-left: auto; font-size: 10px; }
+            .mwhome-card-desc { font-size: 11px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            .mwhome-card-meta { display: none; }
+        }
 
         /* 分类列表页头 */
         .mwlist-top {
@@ -1608,13 +1552,113 @@
             color: var(--text-mid); font-family: inherit; font-size: 12.5px; cursor: pointer;
         }
         .mwlist-back:hover { border-color: var(--ink); color: var(--ink); }
-        .mwlist-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; }
+        .mwlist-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin: 0; text-wrap: balance; }
         .mwlist-count { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); }
 
         /* 分类列表的卡片：保留原有 .mw-card 切角风格，占位与筛选带统一 */
         body[data-game="mhr"] .mw-filterbar {
-            background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
-            padding: 12px 14px 11px; margin-bottom: 14px;
+            background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+            padding: 0 0 10px; margin-bottom: 14px;
+        }
+
+        /* 整页条目详情（结构借参考站详情页，配色用本站原色） */
+        body[data-game="mhr"] .mw-page { min-width: 0; max-width: 100%; }
+        .mw-page-head {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
+        }
+        .mw-page-ico {
+            width: 38px; height: 38px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 8px;
+            background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .mw-page-title { font-family: var(--font-display); font-size: 30px; font-weight: 600; margin: 0; line-height: 1.3; text-wrap: balance; }
+        .mw-page-sub { font-size: 12px; color: var(--text-mid); margin-top: 2px; }
+        .mw-page-head-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .mw-page-btn {
+            display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px;
+            border: 1px solid var(--line); border-radius: 6px; background: var(--bg-card); color: var(--text);
+            font-family: inherit; font-size: 12.5px; cursor: pointer; text-decoration: none;
+        }
+        .mw-page-btn:hover { border-color: var(--ink); background: var(--hover); }
+        .mw-page-btn.is-disabled { opacity: .4; pointer-events: none; }
+        .mw-page-btn.is-back { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+        .mw-page-btn.is-back:hover { opacity: .88; }
+        .mw-page-sec { margin-top: 28px; }
+        .mw-page-sec-title {
+            display: flex; align-items: center;
+            margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+            font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--text);
+        }
+        .mw-page-sec-title span { padding: 0; }
+        .mw-page-note { font-size: 11.5px; color: var(--text-light); margin: 0 0 8px 4px; }
+        .mw-page-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+        .mw-page-box { background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+        .mw-page-box-head {
+            display: flex; align-items: center; gap: 10px; margin: -2px 0 10px;
+        }
+        .mw-page-box-ico {
+            width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg);
+            display: flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto;
+        }
+        .mw-page-box-head b { display: block; font-size: 14.5px; }
+        .mw-page-box-head small { display: block; font-size: 11.5px; color: var(--text-mid); margin-top: 2px; }
+        .mw-page-label { font-size: 12.5px; font-weight: 600; color: var(--text-mid); border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-bottom: 8px; }
+        .mw-page-desc { font-size: 13.5px; line-height: 1.65; color: var(--text); }
+        .mw-page-table { display: flex; flex-direction: column; gap: 7px; }
+        .mw-page-kv { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: baseline; font-size: 13px; }
+        .mw-page-kv .k { color: var(--text-mid); }
+        .mw-page-kv .v { text-align: right; font-weight: 600; color: var(--text); }
+        .mw-page-kv2 { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 3px 0; }
+        .mw-page-kv2 .k { color: var(--text-mid); flex: 0 0 auto; }
+        .mw-page-kv2 .v { text-align: right; font-weight: 600; color: var(--text); }
+        .mw-page-steps { list-style: none; margin: 0; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; }
+        .mw-page-steps li { position: relative; padding: 5px 0 5px 20px; font-size: 13.5px; line-height: 1.5; }
+        .mw-page-steps li::before {
+            content: ""; position: absolute; left: 2px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink);
+        }
+        .mw-page-steps li::after {
+            content: ""; position: absolute; left: 5.5px; top: 24px; bottom: -10px; width: 1px; background: var(--line);
+        }
+        .mw-page-steps li:last-child::after { display: none; }
+        .mw-page-steps li.is-ok::before { background: var(--text-mid); }
+        .mw-page-items { display: flex; flex-direction: column; gap: 7px; }
+        .mw-page-ri { display: flex; align-items: center; gap: 9px; font-size: 13.5px; }
+        .mw-page-ri .ico {
+            width: 26px; height: 26px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 5px; background: var(--bg);
+            display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: var(--text-mid); overflow: hidden;
+        }
+        .mw-page-ri .ico img { width: 100%; height: 100%; object-fit: contain; }
+        .mw-tint-icon { position: relative; display: inline-block; width: 100%; height: 100%; }
+        .mw-tint-icon .fill {
+            position: absolute; inset: 0;
+            -webkit-mask-size: contain; mask-size: contain;
+            -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+            -webkit-mask-position: center; mask-position: center;
+        }
+        .mw-tint-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        body[data-game="mhr"] .mw-side-icon .mw-tint-icon { width: 26px; height: 26px; }
+        .mw-quest-icon { width: 26px; height: 26px; display: inline-block; object-fit: contain; }
+        .mw-page-ico .mw-quest-icon, .mw-page-box-ico .mw-quest-icon { width: 30px; height: 30px; }
+        .mw-page-ri .qty { margin-left: auto; font-weight: 600; color: var(--text); }
+        .mw-page-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .mw-page-foot { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+        /* 列表筛选：主分类一行突出，次级标签/星级弱化为小字，避免喧宾夺主 */
+        body[data-game="mhr"] .mhr-chips[data-fgroup="qt"] .mhr-chip { padding: 2px 9px; font-size: 11px; }
+        body[data-game="mhr"] .mhr-chips[data-fgroup="qt"] .mw-flabel { font-size: 10.5px; }
+        body[data-game="mhr"] .mhr-chips-extra { padding-top: 0; border-top: 0; display: none; }
+        body[data-game="mhr"] .mhr-sec-body.show-extra .mhr-chips-extra { display: flex; padding-top: 7px; border-top: 1px dashed var(--line); }
+        body[data-game="mhr"] .mw-filterbar { padding: 0 0 10px; margin-bottom: 12px; }
+        body[data-game="mhr"] .mw-filter-toggle { margin-left: auto; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text-mid); font-family: var(--font-mono); font-size: 11px; cursor: pointer; }
+        body[data-game="mhr"] .mw-filter-toggle:hover { border-color: var(--ink); color: var(--ink); }
+        body[data-game="mhr"] .mw-filterbar-top { display: flex; align-items: center; gap: 10px; }
+        body[data-game="mhr"] .mw-filterbar-top .mhr-search { flex: 1 1 auto; margin-bottom: 0; }
+        body[data-game="mhr"] .mhr-type-head { font-size: 13.5px; padding: 0 0 6px 2px; }
+        .mw-page-nolink { font-size: 12px; color: var(--text-light); text-align: center; margin-top: 14px; }
+        .mw-page-empty { color: var(--text-light); font-size: 13px; }
+        @media (max-width: 720px) {
+            .mw-page-cols { grid-template-columns: minmax(0, 1fr); }
+            .mw-page-title { font-size: 19px; }
+            .mw-page-head-right { width: 100%; margin-left: 0; }
         }
 
     </style>
@@ -2505,8 +2549,11 @@
                 }
             }
             else if (game.id === 'mhr') {
-                const mhrRes = await fetch('data/MHR/tasks.json').catch(() => null);
-                const mhrData = mhrRes && mhrRes.ok ? await mhrRes.json() : null;
+                let mhrData = __mhrTasksData;
+                if (!mhrData) {
+                    const mhrRes = await fetch('data/MHR/tasks.json').catch(() => null);
+                    mhrData = mhrRes && mhrRes.ok ? await mhrRes.json() : null;
+                }
                 const mhrSections = (mhrData && mhrData.sections)
                     ? mhrData.sections
                     : ((mhrData && mhrData.types) ? [{ title: mhrData.sectionTitle || '任务系列：收集', hint: mhrData.hint, types: mhrData.types }] : []);
@@ -2582,6 +2629,19 @@
                     return flatItems.find(r => r.typeLabel === name || (r.it.chips || []).some(c => chipName(c) === name)) || null;
                 };
 
+                const ITEM_COLORS = {0:'#FFFFFF',1:'#FFFFFF',2:'#AEAEAE',3:'#F072B8',4:'#FFFF70',5:'#FFB356',6:'#FF721F',7:'#FF4C17',8:'#2CE095',9:'#A443E0',10:'#486EFF',11:'#5AA9FF',12:'#9FCCFF',13:'#9A7751',14:'#9AC183',15:'#CA0000',16:'#007BCA',17:'#A800A8',50:'#F3EED1',51:'#FF5687'};
+                const iconSrcFor = (iconId) => 'images/icons/items/' + String(Number(iconId)).padStart(3, '0') + '.png';
+                const QUEST_ICON_TYPES = ['hunting','kill','capture','bossrush','collects','tour','arena','hyakuryu','training'];
+                const questIconHtml = (qt) => {
+                    const key = String(qt || '').toLowerCase();
+                    if (QUEST_ICON_TYPES.indexOf(key) === -1) return null;
+                    return `<img class="mw-quest-icon" src="images/icons/quests/${key}.png" alt="">`;
+                };
+                const tintedIconHtml = (iconId, iconColor) => {
+                    const src = iconSrcFor(iconId);
+                    const col = ITEM_COLORS[iconColor] || '#FFFFFF';
+                    return `<span class="mw-tint-icon"><span class="fill" style="background-color:${col};-webkit-mask-image:url('${src}');mask-image:url('${src}')"></span><img src="${src}" alt="" loading="lazy"></span>`;
+                };
                 const isChipOnly = (it) => Array.isArray(it.chips) && it.chips.length > 0 && !it.name;
 
                 const renderCard = (it, sec, t, uid) => {
@@ -2637,13 +2697,22 @@
                     const tagAttr = (it.tags || []).join(' ');
                     const searchExtra = chipOnly ? (' ' + chips.slice(1).join(' ').toLowerCase()) : '';
 
-                    return `<div class="mhr-item" data-uid="${uid}" data-item="${esc(key)}" data-name="${esc(searchable)}" data-tags="${esc(tagAttr)}" data-rt="${esc(rtAttr)}" data-star="${it.star || ''}" style="display:none">
+                    const hasItemIcon = it.icon && String(it.icon).indexOf('item:') === 0;
+                    const sideIconHtml = hasItemIcon ? tintedIconHtml(parseInt(String(it.icon).slice(5), 10) || 70, 0)
+                        : (questIconHtml(it.questType) || (sec.icon || '📁'));
+                    const clientLine = it.client || '';
+                    const typeLine = questTypeLabel(it.questType);
+                    const subLineHtml = (clientLine || typeLine)
+                        ? `${clientLine ? `<div class="mw-card-sub" title="${esc(clientLine)}">${esc(clientLine)}</div>` : ''}${typeLine ? `<div class="mw-card-sub mw-card-type">${esc(typeLine)}</div>` : ''}`
+                        : (subText ? `<div class="mw-card-sub" title="${esc(subText)}">${esc(subText)}</div>` : '');
+
+                    return `<div class="mhr-item" data-uid="${uid}" data-item="${esc(key)}" data-name="${esc(searchable + ' ' + clientLine + ' ' + typeLine)}" data-tags="${esc(tagAttr)}" data-rt="${esc(rtAttr)}" data-qt="${esc(it.questType || '')}" data-star="${it.star || ''}" style="display:none">
                         <div class="mw-card" role="button" tabindex="0" data-uid="${uid}" aria-label="${esc(title)}">
-                            <div class="mw-card-side"><span class="mw-side-icon">${sec.icon || '📁'}</span>${sideBadge}</div>
+                            <div class="mw-card-side"><span class="mw-side-icon">${sideIconHtml}</span>${sideBadge}</div>
                             <div class="mw-card-main">
                                 <div class="mw-card-title">${esc(title)}</div>
-                                ${subText ? `<div class="mw-card-sub" title="${esc(subText)}">${esc(subText)}</div>` : ''}
-                                ${pills.length ? `<div class="mw-card-pills">${pills.join('')}</div>` : ''}
+                                ${subLineHtml}
+                                ${(pills.length && !(clientLine && typeLine)) ? `<div class="mw-card-pills">${pills.join('')}</div>` : ''}
                             </div>
                             <span class="mw-card-arrow" aria-hidden="true">›</span>
                         </div>
@@ -2663,16 +2732,22 @@
                     const ph = sec.searchPlaceholder || `搜索${secName.replace('系列：收集', '')}（名称 / 前置 / 报酬 / 解锁…）`;
 
                     // Collect filter tags (tags like 精选/紧急/突破 + rewardTypes) and stars
-                    const tagCount = {}, rtCount = {}, starCount = {};
+                    const tagCount = {}, rtCount = {}, starCount = {}, qtCount = {};
                     types.forEach(t => (t.items || []).forEach(it => {
                         (it.tags || []).forEach(tg => { tagCount[tg] = (tagCount[tg] || 0) + 1; });
                         (it.rewardTypes || []).forEach(rt => { rtCount[rt] = (rtCount[rt] || 0) + 1; });
                         if (it.star) starCount[it.star] = (starCount[it.star] || 0) + 1;
+                        if (it.questType) qtCount[it.questType] = (qtCount[it.questType] || 0) + 1;
                     }));
                     const tagKeys = ['紧急', '突破', '精选', ...Object.keys(tagCount)].filter((k, idx, arr) => tagCount[k] && arr.indexOf(k) === idx);
                     const rtKeys = Object.keys(rtCount).sort((a, b) => rtCount[b] - rtCount[a]);
+                    const qtKeys = Object.keys(qtCount).sort((a, b) => qtCount[b] - qtCount[a]);
+                    const qtChips = qtKeys.length
+                        ? `<div class="mhr-chips" data-fgroup="qt"><span class="mw-flabel">分类</span><button type="button" class="mhr-chip active" data-fval="">全部</button>` +
+                          qtKeys.map(k => `<button type="button" class="mhr-chip" data-fval="${esc(k)}" data-fkind="qt">${esc(questTypeLabel(k))}<span class="n">${qtCount[k]}</span></button>`).join('') + `</div>`
+                        : '';
                     const typeChips = ((tagKeys.length || rtKeys.length)
-                        ? `<div class="mhr-chips" data-fgroup="tag"><span class="mw-flabel">标签</span><button type="button" class="mhr-chip active" data-fval="">全部</button>` +
+                        ? `<div class="mhr-chips mhr-chips-extra" data-fgroup="tag"><span class="mw-flabel">标签</span><button type="button" class="mhr-chip active" data-fval="">全部</button>` +
                           tagKeys.map(k => `<button type="button" class="mhr-chip" data-fval="${esc(k)}" data-fkind="tag">${esc(k)}<span class="n">${tagCount[k]}</span></button>`).join('') +
                           rtKeys.map(k => `<button type="button" class="mhr-chip" data-fval="${esc(k)}" data-fkind="rt">${esc(k)}<span class="n">${rtCount[k]}</span></button>`).join('') + `</div>`
                         : '');
@@ -2703,8 +2778,8 @@
                         <div class="mhr-sec-head"><div class="mhr-sec-icon">${secIcon}</div><div class="mhr-sec-title">${esc(secName)}<span class="mhr-sec-count">${types.length}种 · ${total}个</span></div>${sec.desc ? `<div class="mhr-sec-desc">${esc(sec.desc)}</div>` : ''}</div>
                         <div class="mhr-sec-body">
                             <div class="mw-filterbar">
-                                <div class="mhr-search"><input type="text" class="mhr-search-input" placeholder="${esc(ph)}"><span class="mhr-search-count"></span></div>
-                                ${typeChips}${starChips}
+                                <div class="mw-filterbar-top"><div class="mhr-search"><input type="text" class="mhr-search-input" placeholder="${esc(ph)}"><span class="mhr-search-count"></span></div><button type="button" class="mw-filter-toggle">展开筛选</button></div>
+                                ${qtChips}${typeChips}${starChips}
                             </div>
                             ${hintHtml}
                             <div class="mhr-noresult">没有匹配的内容，换个关键词或筛选标签试试</div>
@@ -2756,6 +2831,8 @@
                                     if ((el.dataset.rt || '').split(' ').indexOf(f.val) === -1) { okF = false; break; }
                                 } else if (f.kind === 'star') {
                                     if (String(el.dataset.star || '') !== f.val) { okF = false; break; }
+                                } else if (f.kind === 'qt') {
+                                    if ((el.dataset.qt || '') !== f.val) { okF = false; break; }
                                 }
                             }
                             const ok = okQ && okF;
@@ -2774,156 +2851,234 @@
                 };
                 window.__mhrApplySecFilter = applySecFilter;
 
-                // Detail drawer (encyclopedia entry panel)
-                const ensureDrawer = () => {
-                    let drawer = document.getElementById('mwDrawer');
-                    if (drawer) return drawer;
-                    const bd = document.createElement('div');
-                    bd.className = 'mw-detail-backdrop'; bd.id = 'mwBackdrop';
-                    drawer = document.createElement('aside');
-                    drawer.className = 'mw-drawer'; drawer.id = 'mwDrawer';
-                    drawer.setAttribute('role', 'dialog');
-                    drawer.setAttribute('aria-label', '条目详情');
-                    document.body.appendChild(bd);
-                    document.body.appendChild(drawer);
-
-                    const close = () => {
-                        drawer.classList.remove('on'); bd.classList.remove('on');
-                        drawer.setAttribute('aria-hidden', 'true');
-                        document.querySelectorAll('.mw-card.is-active').forEach(c => c.classList.remove('is-active'));
-                        window.__mwCurrentUid = null;
-                    };
-                    bd.addEventListener('click', close);
-                    drawer.addEventListener('click', (e) => {
-                        if (e.target.closest('.mw-drawer-close')) { close(); return; }
-                        if (e.target.closest('a')) return; // let external links work normally
-                        const jumpBtn = e.target.closest('[data-jump]');
-                        if (jumpBtn) {
-                            const j = jumpBtn.dataset.jump;
-                            drawer.classList.remove('on');
-                            document.getElementById('mwBackdrop').classList.remove('on');
-                            jumpToEntry(j, true);
-                            return;
-                        }
-                        const nav = e.target.closest('[data-mwnav]');
-                        if (nav) {
-                            const list = window.__mwVisibleUids || [];
-                            const pos = list.indexOf(window.__mwCurrentUid);
-                            if (pos === -1) return;
-                            const nextPos = pos + parseInt(nav.dataset.mwnav, 10);
-                            if (nextPos >= 0 && nextPos < list.length) openDetailByUid(list[nextPos], false);
-                            return;
-                        }
-                        const link = e.target.closest('[data-open-jump]');
-                        if (link) {
-                            close();
-                            jumpToEntry(link.dataset.openJump, true);
-                            return;
-                        }
-                    });
-                    if (!window.__mwEscBound) {
-                        window.__mwEscBound = true;
-                        document.addEventListener('keydown', (e) => {
-                            const d = document.getElementById('mwDrawer');
-                            if (!d || !d.classList.contains('on')) return;
-                            if (e.key === 'Escape') close();
-                        });
+                // Full-page detail view (reference structure, cream/ink palette)
+                const ensurePage = () => {
+                    let page = document.getElementById('mwPageView');
+                    if (!page) {
+                        page = document.createElement('div');
+                        page.id = 'mwPageView';
+                        page.className = 'mw-page';
+                        detailDiv.appendChild(page);
                     }
-                    return drawer;
+                    return page;
+                };
+                const closeDetailPage = () => {
+                    const page = document.getElementById('mwPageView');
+                    if (page) page.remove();
+                    detailDiv.querySelectorAll('.mhr-sections, .mwlist-top').forEach(el => { el.style.display = ''; });
+                    // 返回的是分类列表，不是百科首页：横幅与顶栏保持收起（回首页时由 __mhrShowHome 恢复）
+                    const hero = document.getElementById('subHero');
+                    if (hero) hero.style.display = 'none';
+                    const dToolbar = document.getElementById('detailToolbar');
+                    if (dToolbar) dToolbar.style.display = 'none';
+                    // Restore the section/tab of the list the user came from (jump may have switched sections)
+                    if (window.__mwDetailReturnSi !== undefined && window.__mwDetailReturnSi !== null && typeof window.__subActivateMhr === 'function') {
+                        window.__subActivateMhr(window.__mwDetailReturnSi);
+                    }
+                    window.__mwDetailReturnSi = null;
+                    window.__mwVisibleUids = null;
+                    document.querySelectorAll('.mw-card.is-active').forEach(c => c.classList.remove('is-active'));
+                    window.__mwCurrentUid = null;
+                    var openSec = detailDiv.querySelector('.mhr-sec.open');
+                    if (openSec) __mhrRenderSidebar(openSec);
+                };
+                window.__mwCloseDetailPage = closeDetailPage;
+
+                const parseInlineItems = (text) => {
+                    if (!text) return [];
+                    return String(text).split(/[、,，；;]/).map(s => s.trim()).filter(Boolean).map(s => {
+                        const m = s.match(/^(.*?)[×xX]\s*(\d+)$/);
+                        return m ? { name: m[1].trim(), qty: m[2] } : { name: s, qty: '' };
+                    });
+                };
+                const renderIconOrGlyph = (obj, fallback) => {
+                    if (obj && obj.iconId !== undefined && obj.iconId !== null && obj.iconId !== '') return tintedIconHtml(obj.iconId, obj.iconColor);
+                    if (obj && (obj.iconUrl || (typeof obj.icon === 'string' && /^(https?:|\.|\/)/.test(obj.icon)))) {
+                        const src = obj.iconUrl || obj.icon;
+                        return `<img src="${esc(src)}" alt="" loading="lazy">`;
+                    }
+                    if (obj && typeof obj.icon === 'string' && obj.icon.indexOf('item:') === 0) {
+                        return tintedIconHtml(parseInt(obj.icon.slice(5), 10) || 70, 0);
+                    }
+                    const txt = (obj && typeof obj.icon === 'string' && obj.icon.length <= 4) ? obj.icon : (fallback || '•');
+                    return esc(txt);
+                };
+                const renderEntryRows = (list, fallbackIcon, iconId, iconColor) => {
+                    if (!list.length) return `<div class="mw-page-empty">暂无记录（待补充）</div>`;
+                    return `<div class="mw-page-items">` + list.map(o => {
+                        const nm = typeof o === 'string' ? o : (o.name || o.text || '');
+                        const qty = (typeof o === 'object' && (o.qty || o.quantity)) ? ` ×${esc(o.qty || o.quantity)}` : '';
+                        const iconObj = (typeof o === 'object' && o.iconId !== undefined) ? o : ((iconId !== undefined) ? { iconId, iconColor } : (typeof o === 'object' ? o : null));
+                        const anchor = mhrAnchor.get(nm);
+                        const inner = `<span class="ico">${renderIconOrGlyph(iconObj, fallbackIcon)}</span><span>${esc(nm)}</span><span class="qty">${qty}</span>`;
+                        return anchor
+                            ? `<button type="button" class="mw-page-ri mw-d-jumpbtn" style="border:0;background:none;padding:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer" data-open-jump="${esc(anchor)}">${inner}</button>`
+                            : `<div class="mw-page-ri">${inner}</div>`;
+                    }).join('') + `</div>`;
                 };
 
-                const openDetailByUid = (uidStr, updateUrl) => {
+                const openDetailByUid = (uidStr) => {
                     const entry = uidMap.get(String(uidStr));
                     if (!entry) return;
                     const { it, sec, si, t } = entry;
+                    if (window.__mwDetailReturnSi === undefined || window.__mwDetailReturnSi === null) {
+                        window.__mwDetailReturnSi = (typeof window.__mwListSi === 'number' && window.__mwListSi >= 0) ? window.__mwListSi : si;
+                    }
                     const secBody = document.querySelector(`#detailContent .mhr-sec[data-si="${si}"] .mhr-sec-body`);
-                    window.__mwVisibleUids = secBody
-                        ? [...secBody.querySelectorAll('.mhr-item')].filter(el => el.style.display !== 'none').map(el => el.dataset.uid)
-                        : [...uidMap.keys()].filter(k => uidMap.get(k).si === si);
+                    if (!window.__mwVisibleUids || window.__mwVisibleUids.indexOf(String(uidStr)) === -1) {
+                        window.__mwVisibleUids = secBody
+                            ? [...secBody.querySelectorAll('.mhr-item')].filter(el => el.dataset.presetHidden !== '1' && el.style.display !== 'none' && el.offsetParent !== null).map(el => el.dataset.uid)
+                            : [...uidMap.keys()].filter(k => uidMap.get(k).si === si);
+                    }
+                    if (window.__mwVisibleUids.indexOf(String(uidStr)) === -1) {
+                        window.__mwVisibleUids.push(String(uidStr));
+                    }
                     window.__mwCurrentUid = String(uidStr);
-
                     document.querySelectorAll('.mw-card.is-active').forEach(c => c.classList.toggle('is-active', c.dataset.uid === String(uidStr)));
 
                     const chips = (it.chips || []).map(chipName).filter(Boolean);
                     const chipOnly = isChipOnly(it);
-                    const rw = rewardText(it);
-                    const descText = noteBody(it);
-                    const client = it.client || it.giver || '';
-                    const goalText = it.goal || (Array.isArray(it.goals) ? it.goals.join('；') : '');
-
-                    const badges = [];
-                    if (it.star) badges.push(`<span class="star ${starCls(it.star)}">★${it.star}</span>`);
-                    (it.tags || []).forEach(tg => badges.push(`<span class="mhr-tagpill" style="font-size:11.5px;padding:2px 9px">${esc(tg)}</span>`));
-                    (it.rewardTypes || []).forEach(rt => badges.push(`<span class="mhr-rtag" style="font-size:11.5px;padding:2px 9px">${esc(rt)}</span>`));
-
-                    const kvRows = [];
-                    kvRows.push(`<div class="mw-d-kv"><span class="mw-d-k">所属系列</span><span class="mw-d-v">${esc(sec.name || sec.title)}</span></div>`);
-                    kvRows.push(`<div class="mw-d-kv"><span class="mw-d-k">所属分组</span><span class="mw-d-v">${esc(t.name || '—')}</span></div>`);
-                    kvRows.push(`<div class="mw-d-kv"><span class="mw-d-k">前置条件</span><span class="mw-d-v">${it.require ? esc(it.require) : '<span class="mw-d-empty">暂无记录（待补充）</span>'}</span></div>`);
-                    kvRows.push(`<div class="mw-d-kv"><span class="mw-d-k">报酬</span><span class="mw-d-v">${rw ? esc(rw) : '<span class="mw-d-empty">暂无记录（待补充）</span>'}</span></div>`);
-                    if (client) kvRows.push(`<div class="mw-d-kv"><span class="mw-d-k">委托人</span><span class="mw-d-v">${esc(client)}</span></div>`);
-                    if (goalText) kvRows.push(`<div class="mw-d-kv"><span class="mw-d-k">目标</span><span class="mw-d-v">${esc(goalText)}</span></div>`);
-
-                    let chipsHtml = '';
-                    if (chips.length) {
-                        const ownerKey = itemKey(it);
-                        const buttons = chips.map(nm => {
-                            const targetAnchor = (sec.id !== 'title') ? mhrAnchor.get(nm) : null;
-                            const canJump = targetAnchor && targetAnchor !== ownerKey && findRecByJump(targetAnchor);
-                            return canJump
-                                ? `<button type="button" class="mw-d-chip" data-open-jump="${esc(targetAnchor)}" title="跳转到：${esc(targetAnchor)}">${esc(nm)} ↗</button>`
-                                : `<span class="mw-d-chip is-static">${esc(nm)}</span>`;
-                        }).join('');
-                        chipsHtml = `<div class="mw-d-section"><div class="mw-d-sec-title">包含条目 <span>${chips.length} 项</span></div><div class="mw-d-chips">${buttons}</div></div>`;
+                    const title = chipOnly ? (chips[0] || t.name) : (it.name || chips.join('、') || t.name);
+                    const client = it.client || it.giver || it.npc || '';
+                    const subType = it.questType || it.subtype || it.category || (it.rewardTypes && it.rewardTypes[0]) || '';
+                    const version = it.version || it.dlc || (it.scope === 'base' ? '本体' : '');
+                    const qid = it.qid || it.questId || it.sqid || '';
+                    const descText = it.desc || noteBody(it);
+                    const goalList = [];
+                    if (Array.isArray(it.goalItems) && it.goalItems.length) goalList.push(...it.goalItems.map(g => ({ name: g.name, qty: g.qty || g.quantity || '', iconId: g.iconId, iconColor: g.iconColor })));
+                    else if (it.goal) goalList.push(...parseInlineItems(it.goal));
+                    else if (Array.isArray(it.goals)) it.goals.forEach(g => { if (typeof g === 'string') goalList.push({ name: g, qty: '' }); else if (g && g.name) goalList.push(g); });
+                    else if (it.targets) goalList.push(...parseInlineItems(it.targets));
+                    const rewardList = [];
+                    if (Array.isArray(it.rewardItems) && it.rewardItems.length) rewardList.push(...it.rewardItems.map(r => ({ name: r.name, qty: r.qty || r.quantity || '', iconId: r.iconId, iconColor: r.iconColor })));
+                    if (it.rewards && Array.isArray(it.rewards)) rewardList.push(...it.rewards.map(r => typeof r === 'string' ? parseInlineItems(r)[0] || { name: r, qty: '' } : r));
+                    if (it.reward) rewardList.push(...parseInlineItems(it.reward));
+                    if (!rewardList.length && it.note && /^报酬[：:]/.test(it.note)) {
+                        parseInlineItems(it.note.replace(/^报酬[：:]\s*/, '')).forEach(r => rewardList.push(r));
                     }
+                    const rewardEffects = Array.isArray(it.rewardEffects) ? it.rewardEffects : [];
+                    const headIconHtml = (it.icon && it.icon.indexOf('item:') === 0)
+                        ? tintedIconHtml(parseInt(it.icon.slice(5), 10) || 70, 0)
+                        : (questIconHtml(it.questType) || (sec.icon || '📁'));
 
-                    let unlockHtml = '';
-                    if ((it.unlocks || []).length) {
-                        unlockHtml = `<div class="mw-d-section"><div class="mw-d-sec-title">解锁内容 <span>${it.unlocks.length} 项</span></div><div>${it.unlocks.map(u => unlockPill(u, 'mw-d-unlock')).join('')}</div></div>`;
-                    }
-                    let jumpHtml = '';
-                    if (it.jumpTo) {
-                        jumpHtml = `<div class="mw-d-section"><div class="mw-d-sec-title">相关条目</div><button type="button" class="mw-d-chip mw-d-jumpbtn" data-open-jump="${esc(it.jumpTo)}">↗ ${esc(it.jumpTo)}</button></div>`;
-                    }
+                    // 前置条件：支持数组或「、/1./」分隔文本
+                    let reqSteps = [];
+                    if (Array.isArray(it.requirements)) reqSteps = it.requirements.map(String).filter(Boolean);
+                    else if (it.require) reqSteps = String(it.require).split(/\s*(?:、|；|;|\n)\s*/).filter(Boolean).map(s => s.replace(/^\d+[.、]\s*/, ''));
+                    const lastStep = (it.receiveStep || it.acceptStep) || (client ? ('与' + client + '交谈，接取委托。') : '与委托人交谈，接取委托。');
+                    const hasAcceptStep = reqSteps.some(r => /接取委托/.test(r));
 
-                    let actionHtml = '';
-                    if (it.url) {
-                        actionHtml = `<div class="mw-d-actions"><a class="mw-d-linkbtn" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">▶ 打开视频 / 详情链接</a></div>`;
-                    } else if (it.detail !== false) {
-                        actionHtml = `<div class="mw-d-actions"><div class="mw-d-nolink">暂未收录链接 · 可在后续资料核对时补齐</div></div>`;
-                    }
+                    const kvPairs = [];
+                    if (qid) kvPairs.push(['ID', qid]);
+                    if (client) kvPairs.push(['委托人', client]);
+                    kvPairs.push(['类型', t.name || '—']);
+                    if (subType) kvPairs.push(['分类', questTypeLabel(subType)]);
+                    if (version) kvPairs.push(['所属版本', version]);
+                    if (it.star) kvPairs.push(['星级', '★' + it.star]);
+                    var secShort = (sec.name || sec.title || '—').replace('系列：收集', '').replace('系列', '');
+                    kvPairs.push(['所属系列', secShort]);
 
-                    const list = window.__mwVisibleUids || [];
-                    const pos = list.indexOf(String(uidStr));
+                    const kvHtml = `<div class="mw-page-box"><div class="mw-page-label">基础参数</div>` +
+                        kvPairs.map(kv => `<div class="mw-page-kv2"><span class="k">${esc(kv[0])}</span><span class="v">${esc(kv[1])}</span></div>`).join('') + `</div>`;
 
-                    const drawer = ensureDrawer();
-                    drawer.innerHTML = `
-                        <div class="mw-drawer-top">
-                            <div class="mw-drawer-crumb">${sec.icon || '📁'} ${esc(sec.name || '')} › ${esc(t.name || '')}</div>
-                            <button type="button" class="mw-drawer-close" aria-label="关闭详情" title="关闭 (Esc)">×</button>
+                    const badgeTags = []
+                        .concat((it.tags || []).map(x => `<span class="mhr-tagpill">${esc(x)}</span>`))
+                        .concat((it.rewardTypes || []).map(x => `<span class="mhr-rtag">${esc(x)}</span>`));
+
+                    const page = ensurePage();
+                    const listNow = window.__mwVisibleUids || [];
+                    const posNow = listNow.indexOf(String(uidStr));
+                    const listLen = listNow.length;
+                    detailDiv.querySelectorAll('.mhr-sections, .mwlist-top').forEach(el => { el.style.display = 'none'; });
+                    const layoutEl = document.querySelector('.sub-layout');
+                    if (layoutEl) layoutEl.classList.remove('is-list');
+                    const hero = document.getElementById('subHero');
+                    if (hero) hero.style.display = 'none';
+                    const dToolbar = document.getElementById('detailToolbar');
+                    if (dToolbar) dToolbar.style.display = 'none';
+                    page.innerHTML = `
+                        <div class="mw-page-head">
+                            <div class="mw-page-ico">${headIconHtml}</div>
+                            <div><h2 class="mw-page-title">${esc(title)}</h2><div class="mw-page-sub">${esc(secShort)} › ${esc(t.name || '')}</div></div>
+                            <div class="mw-page-head-right">
+                                <button type="button" class="mw-page-btn${(listLen <= 1 || posNow <= 0) ? ' is-disabled' : ''}" data-mwnav="-1" title="上一项">‹ 上一项</button>
+                                <button type="button" class="mw-page-btn${(listLen <= 1 || posNow < 0 || posNow >= listLen - 1) ? ' is-disabled' : ''}" data-mwnav="1" title="下一项">下一项 ›</button>
+                                <button type="button" class="mw-page-btn is-back" data-mw-back-list>← 返回列表</button>
+                            </div>
                         </div>
-                        <div class="mw-drawer-scroll">
-                            <div class="mw-d-kicker">${sec.icon || ''} 怪物猎人崛起：曙光 · 百科条目</div>
-                            <h3 class="mw-d-title">${esc(chipOnly ? (chips[0] || t.name) : (it.name || chips.join('、') || t.name))}</h3>
-                            ${badges.length ? `<div class="mw-d-badges">${badges.join('')}</div>` : ''}
-                            ${t.desc ? `<div class="mw-d-hint">分组说明：${esc(t.desc)}</div>` : ''}
-                            <div class="mw-d-section"><div class="mw-d-sec-title">基础信息</div>${kvRows.join('')}</div>
-                            ${descText ? `<div class="mw-d-section"><div class="mw-d-sec-title">备注说明</div><div class="mw-d-desc">${esc(descText)}</div></div>` : ''}
-                            ${chipsHtml}
-                            ${unlockHtml}
-                            ${jumpHtml}
-                            ${actionHtml}
-                        </div>
-                        <div class="mw-drawer-foot">
-                            <button type="button" class="mw-navbtn" data-mwnav="-1" ${pos <= 0 ? 'disabled style="opacity:.4"' : ''}>← 上一项</button>
-                            <span class="mw-navpos">${pos >= 0 ? (pos + 1) + ' / ' + list.length : ''}</span>
-                            <button type="button" class="mw-navbtn" data-mwnav="1" ${(pos < 0 || pos >= list.length - 1) ? 'disabled style="opacity:.4"' : ''}>下一项 →</button>
-                        </div>`;
-                    drawer.querySelector('.mw-drawer-scroll').scrollTop = 0;
-                    drawer.classList.add('on');
-                    document.getElementById('mwBackdrop').classList.add('on');
-                    drawer.setAttribute('aria-hidden', 'false');
+
+                        <section class="mw-page-sec">
+                            <div class="mw-page-sec-title"><span>基础信息</span></div>
+                            <div class="mw-page-cols">
+                                <div class="mw-page-box">
+                                    <div class="mw-page-box-head">
+                                        <span class="mw-page-box-ico">${headIconHtml}</span>
+                                        <div><b>${esc(title)}</b><small>${esc(subType || t.name || sec.name || '')}</small></div>
+                                    </div>
+                                    <div class="mw-page-label">${esc(it.desc ? '说明' : '备注')}</div>
+                                    <div class="mw-page-desc">${descText ? esc(descText) : '<span class="mw-page-empty">暂无说明（待补充）</span>'}</div>
+                                    ${badgeTags.length ? `<div class="mw-page-tags">${badgeTags.join('')}</div>` : ''}
+                                </div>
+                                ${kvHtml}
+                            </div>
+                        </section>
+
+                        <section class="mw-page-sec">
+                            <div class="mw-page-sec-title"><span>接取条件 / 前置</span></div>
+                            <p class="mw-page-note">※ 接取前须满足列出的全部前置条件。</p>
+                            <ol class="mw-page-steps">
+                                ${(reqSteps.length ? reqSteps : ['暂无前置记录（待补充）']).map(r => `<li${/接取委托/.test(r) ? ' class="is-ok"' : ''}>${esc(r)}</li>`).join('')}
+                                ${(client || reqSteps.length) && !hasAcceptStep ? `<li class="is-ok">${esc(lastStep)}</li>` : ''}
+                            </ol>
+                        </section>
+
+                        <section class="mw-page-sec">
+                            <div class="mw-page-sec-title"><span>目标与报酬</span></div>
+                            <div class="mw-page-cols">
+                                <div class="mw-page-box">
+                                    <div class="mw-page-label">${esc(sec.id === 'quest' ? '任务目标' : '内容 / 目标')}</div>
+                                    ${goalList.length ? renderEntryRows(goalList, '🎯') : '<div class="mw-page-desc">见上方说明与备注。</div>'}
+                                </div>
+                                <div class="mw-page-box">
+                                    <div class="mw-page-label">报酬</div>
+                                    ${rewardList.length ? renderEntryRows(rewardList, '🎁') : (rewardEffects.length ? '' : '<div class="mw-page-empty">暂无记录（待补充）</div>')}
+                                    ${rewardEffects.length ? `<div class="mw-page-items" style="margin-top:8px">${rewardEffects.map(t => `<div class="mw-page-ri"><span class="ico">✦</span><span>${esc(t)}</span></div>`).join('')}</div>` : ''}
+                                    ${it.rewardTypes && it.rewardTypes.length ? `<div class="mw-page-tags">${it.rewardTypes.map(rt => `<span class="mhr-rtag">${esc(rt)}</span>`).join('')}</div>` : ''}
+                                </div>
+                            </div>
+                        </section>
+
+                        ${chips.length ? `<section class="mw-page-sec"><div class="mw-page-sec-title"><span>包含条目（${chips.length}）</span></div><div class="mw-page-box">${renderEntryRows(chips.map(c => ({ name: c })), '📄')}</div></section>` : ''}
+                        ${(it.unlocks || []).length ? `<section class="mw-page-sec"><div class="mw-page-sec-title"><span>解锁内容（${it.unlocks.length}）</span></div><div class="mw-page-box"><div class="mw-page-tags">${it.unlocks.map(u => unlockPill(u, 'mw-d-unlock')).join('')}</div></div></section>` : ''}
+                        ${it.jumpTo ? `<section class="mw-page-sec"><div class="mw-page-sec-title"><span>相关条目</span></div><div class="mw-page-box"><button type="button" class="mw-d-chip mw-d-jumpbtn" data-open-jump="${esc(it.jumpTo)}">↗ ${esc(it.jumpTo)}</button></div></section>` : ''}
+
+                        ${it.url ? `<div class="mw-page-foot"><a class="mw-page-btn is-back" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">▶ 打开视频 / 攻略链接</a></div>` : '<div class="mw-page-nolink">暂未收录链接 · 后续补充</div>'}
+                    `;
+                    document.querySelector('.view').scrollTop = 0;
+
+                    page.onclick = (e) => {
+                        if (e.target.closest('[data-mw-back-list]')) { closeDetailPage(); return; }
+                        if (e.target.closest('a')) return;
+                        const nav = e.target.closest('[data-mwnav]');
+                        if (nav) {
+                            const list = window.__mwVisibleUids || [];
+                            const pos = list.indexOf(window.__mwCurrentUid);
+                            const next = pos < 0 ? -1 : pos + parseInt(nav.dataset.mwnav, 10);
+                            if (next < 0 || next >= list.length) return;
+                            openDetailByUid(list[next]);
+                            return;
+                        }
+                        const jumpBtn = e.target.closest('[data-open-jump]');
+                        if (jumpBtn) { closeDetailPage(); jumpToEntry(jumpBtn.dataset.openJump, true); return; }
+                    };
+                    if (!window.__mwEscBound) {
+                        window.__mwEscBound = true;
+                        document.addEventListener('keydown', (e) => {
+                            if (e.key === 'Escape' && window.__mwCurrentUid && document.getElementById('mwPageView')) closeDetailPage();
+                        });
+                    }
                 };
+                window.__mwOpenDetailByUid = openDetailByUid;
 
                 const findCardElForJump = (name) => {
                     const items = [...document.querySelectorAll('#detailContent .mhr-item[data-item]')];
@@ -2986,9 +3141,10 @@
                             card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
                             setTimeout(() => card.classList.remove('flash'), 2700);
                         }
-                        if (openAfter) openDetailByUid(targetEl.dataset.uid, true);
+                        if (openAfter) { window.__mwVisibleUids = null; openDetailByUid(targetEl.dataset.uid, true); }
                     }, 60);
                 };
+                window.__mhrJumpToEntry = jumpToEntry;
 
                 // Delegated click & keyboard on cards, chips, jumps
                 if (!detailDiv.__mwDelegated) {
@@ -2997,6 +3153,13 @@
                         const jumpBtn = e.target.closest('[data-jump]');
                         if (jumpBtn) { e.preventDefault(); e.stopPropagation(); jumpToEntry(jumpBtn.dataset.jump, true); return; }
 
+                        const toggle = e.target.closest('.mw-filter-toggle');
+                        if (toggle) {
+                            const bodyEl = toggle.closest('.mhr-sec-body');
+                            const on = bodyEl.classList.toggle('show-extra');
+                            toggle.textContent = on ? '收起筛选' : '展开筛选';
+                            return;
+                        }
                         const chip = e.target.closest('.mhr-chip');
                         if (chip) {
                             const box = chip.closest('.mhr-chips');
@@ -3281,6 +3444,9 @@
             });
         }
 
+        var QUEST_TYPE_CN = {hunting:'狩猎任务', kill:'讨伐任务', capture:'捕获任务', bossrush:'大连续任务', collects:'采集任务', tour:'探索任务', arena:'斗技任务', special:'特殊任务', hyakuryu:'百龙夜行', training:'训练任务', kyousei:'共斗任务', unknown:'未知任务'};
+        function questTypeLabel(qt) { return QUEST_TYPE_CN[String(qt||'').toLowerCase()] || qt || ''; }
+
         function setupSubTabs(id, posts) {
             var tabs = document.getElementById('subTabs');
             var content = document.getElementById('detailContent');
@@ -3312,26 +3478,11 @@
             if (id === 'mhr') {
                 var secs = Array.prototype.slice.call(document.querySelectorAll('#detailContent .mhr-sec'));
                 if (!secs.length) return;
-                tabs.innerHTML = secs.map(function (sec, i) {
-                    var name = '', icon = '', cnt = '';
-                    var title = sec.querySelector('.mhr-sec-title');
-                    if (title) {
-                        for (var k = 0; k < title.childNodes.length; k++) {
-                            var n = title.childNodes[k];
-                            if (n.nodeType === 3 && n.textContent.trim()) { name = n.textContent.trim(); break; }
-                        }
-                    }
-                    var ic = sec.querySelector('.mhr-sec-icon'); if (ic) icon = ic.textContent.trim();
-                    var ce = sec.querySelector('.mhr-sec-count');
-                    if (ce) { var mm = ce.textContent.match(/(\d+)\s*个/); cnt = mm ? mm[1] : ''; }
-                    return '<button type="button" class="sub-tab' + (i === 0 ? ' is-on' : '') + '" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + (icon ? '<span>' + icon + '</span>' : '') + escapeHtml(name) + (cnt ? '<em>' + cnt + '</em>' : '') + '</button>';
-                }).join('');
+                // #subTabs 在 MHR 里改作「列表页左侧筛选栏目」，这里只负责切 section，不再重写 tabs
                 var activate = function (i) {
                     hidePosts();
                     secs.forEach(function (s, j) { s.classList.toggle('open', j === i); });
-                    tabs.querySelectorAll('.sub-tab').forEach(function (b, j) { b.classList.toggle('is-on', j === i); b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
                 };
-                tabs.querySelectorAll('.sub-tab').forEach(function (b) { b.addEventListener('click', function () { activate(parseInt(b.dataset.i, 10)); }); });
                 window.__subActivateMhr = activate;
                 var defMhrIdx = 0;
                 for (var dmi = 0; dmi < secs.length; dmi++) {
@@ -3379,39 +3530,26 @@
 
         /* ===== MHR 百科首页：分栏卡片 → 点击进分类列表（架构借参考站，奶油简约风不变） ===== */
         var MHR_HOME_GROUPS = [
-            { title: '', cards: [
-                { sid: 'quest', title: '训练任务', icon: '🎯', desc: '基础操作与狩猎教学',
-                  types: ['训练任务'] },
-                { sid: 'quest', title: '委托支线', icon: '📜', desc: 'NPC 委托的支线任务',
-                  types: ['委托支线任务'] },
-                { sid: 'quest', title: '自由支线任务', icon: '🧭', desc: '想接就接的自由支线',
-                  types: ['自由支线任务'] },
+            { title: '任务', cards: [
+                { sid: 'quest', title: '训练任务', icon: '🎯', desc: '基础操作与狩猎教学', types: ['训练任务'] },
+                { sid: 'quest', title: '委托支线', icon: '📜', desc: 'NPC 委托的支线任务', types: ['委托支线任务'] },
                 { sid: 'quest', title: '村庄任务', icon: '🏘️', desc: '炎火村主线与村庄委托',
-                  types: ['村庄任务'],
-                  star: [1, 2, 3, 4, 5] },
+                  types: ['村庄任务'], star: [1, 2, 3, 4, 5, 6] },
                 { sid: 'quest', title: '集会所任务', icon: '🏛️', desc: '下位 → 上位集会所任务',
                   types: ['集会所一星任务', '集会所二星任务', '集会所三星任务', '集会所四星任务', '集会所五星任务',
                           '集会所六星任务', '集会所七星任务'] },
+                { sid: 'quest', title: '斗技大会', icon: '⚔️', desc: '斗技场挑战任务', types: ['斗技大会'] },
+                { sid: 'quest', title: '活动任务', icon: '🎉', desc: '限时活动与联动任务，重点看报酬', types: ['活动任务'] },
+                { sid: 'quest', title: '百龙夜行', icon: '🏯', desc: '炎火村防卫战', types: ['百龙夜行'] },
                 { sid: 'quest', title: '观测据点任务', icon: '⚓', desc: '曙光埃尔迦德观测据点任务（大师等级）',
                   types: ['观测据点任务', '据点任务', '大师等级任务'] },
-                { sid: 'quest', title: '活动任务', icon: '🎉', desc: '限时活动与联动任务，重点看报酬',
-                  types: ['活动任务'] },
-                { sid: 'quest', title: '百龙夜行', icon: '🏯', desc: '炎火村防卫战',
-                  types: ['百龙夜行'] },
-                { sid: 'quest', title: '斗技大会', icon: '⚔️', desc: '斗技场挑战任务',
-                  types: ['斗技大会'] },
-                { sid: 'quest', title: '盟友调查', icon: '🔎', desc: '曙光据点盟友调查',
-                  types: ['盟友调查'] },
-                { sid: 'quest', title: '盟友同行', icon: '🤝', desc: '与盟友一同出征的任务',
-                  types: ['盟友同行'] },
-                { sid: 'quest', title: '怪异任务', icon: '🔮', desc: '讨伐指定怪异化怪物',
-                  types: ['怪异任务'] },
-                { sid: 'quest', title: '怪异探究任务', icon: '🧪', desc: '随机生成的怪异调查任务',
-                  types: ['怪异探究任务'] },
-                { sid: 'quest', title: '特别许可测验', icon: '📋', desc: '逐级挑战的许可测验',
-                  types: ['特别许可测验'] },
-                { sid: 'quest', title: '特殊任务', icon: '❗', desc: '剧情 / 开端等特殊任务',
-                  types: ['特殊任务'] }
+                { sid: 'quest', title: '盟友调查', icon: '🔎', desc: '曙光据点盟友调查', types: ['盟友调查'] },
+                { sid: 'quest', title: '盟友同行', icon: '🤝', desc: '与盟友一同出征的任务', types: ['盟友同行'] },
+                { sid: 'quest', title: '特别许可测验', icon: '📋', desc: '逐级挑战的许可测验', types: ['特别许可测验'] },
+                { sid: 'quest', title: '怪异任务', icon: '🔮', desc: '讨伐指定怪异化怪物', types: ['怪异任务'] },
+                { sid: 'quest', title: '怪异探究任务', icon: '🧪', desc: '随机生成的怪异调查任务', types: ['怪异探究任务'] },
+                { sid: 'quest', title: '特殊任务', icon: '❗', desc: '剧情 / 开端等特殊任务', types: ['特殊任务'] },
+                { sid: 'quest', title: '自由支线任务', icon: '🧭', desc: '想接就接的自由支线', types: ['自由支线任务'] }
             ] },
             { title: '其他', ids: ['guide', 'field', 'story', 'title', 'skill', 'props', 'dango', 'medal'] }
         ];
@@ -3423,11 +3561,12 @@
         function renderMhrHome(sections, onPick) {
             var byId = {};
             sections.forEach(function (s) { byId[s.id] = s; });
+            var cardIdx = [];
             var groupsHtml = MHR_HOME_GROUPS.map(function (grp) {
                 var items = grp.cards || (grp.ids || []).map(function (id) { return id; });
                 var cards = items.map(function (item) {
                     var spec = typeof item === 'string'
-                        ? { si: (grp.ids || []).indexOf(item), sid: item }
+                        ? { si: sections.findIndex(function (s) { return s.id === item; }), sid: item }
                         : { si: sections.findIndex(function (s) { return s.id === item.sid; }), sid: item.sid,
                             title: item.title, desc: item.desc, icon: item.icon, types: item.types, star: item.star };
                     var s = byId[spec.sid];
@@ -3444,7 +3583,9 @@
                     var title = spec.title || (s.name || s.title || '').replace('系列：收集', '').replace('系列', '');
                     var desc = spec.desc || s.desc || '';
                     var meta = count ? (types.length + ' 个分组 · 点击查看') : '数据待补充 · 点击查看';
-                    return '<button type="button" class="mwhome-card" data-si="' + spec.si + '"' +
+                    var ci = cardIdx.length;
+                    cardIdx.push({ si: spec.si, title: title, desc: desc, presets: spec.types || null, stars: spec.star || null, count: count });
+                    return '<button type="button" class="mwhome-card' + (count ? '' : ' is-empty') + '" data-si="' + spec.si + '" data-ci="' + ci + '"' +
                         (spec.types ? ' data-presets="' + escapeHtml(spec.types.join('|')) + '"' : '') +
                         (spec.star ? ' data-stars="' + escapeHtml(spec.star.join('|')) + '"' : '') +
                         ' data-title="' + escapeHtml(title) + '">' +
@@ -3455,13 +3596,17 @@
                         '<span class="mwhome-card-meta">' + escapeHtml(meta) + '</span>' +
                         '</button>';
                 }).join('');
-                return '<section class="mwhome-group">' +
-                    (grp.title ? '<div class="mwhome-group-title">' + escapeHtml(grp.title) + '</div>' : '') +
+                return '<section class="mwhome-group' + (grp.collapsed ? ' is-collapsed' : '') + '">' +
+                    (grp.title ? '<button type="button" class="mwhome-group-title"' + (grp.collapsed ? ' data-mw-fold="1" aria-expanded="false"' : '') + '>' + escapeHtml(grp.title) + (grp.collapsed ? '<span class="mw-fold-note">展开 ↓</span>' : '') + '</button>' : '') +
                     '<div class="mwhome-cards">' + cards + '</div></section>';
             }).join('');
 
             var host = document.getElementById('detailContent');
             host.innerHTML = '<div class="mwhome">' +
+                '<div class="mwhome-search">' +
+                    '<input type="text" class="mwhome-search-input" placeholder="搜索任务 / 委托 / 道具 / 称号 / 前置 / 报酬…" autocomplete="off" aria-label="搜索百科">' +
+                    '<div class="mwhome-search-results" hidden></div>' +
+                '</div>' +
                 groupsHtml + '</div>';
             host.querySelectorAll('.mwhome-card').forEach(function (btn) {
                 btn.addEventListener('click', function () {
@@ -3470,24 +3615,185 @@
                     onPick(parseInt(btn.dataset.si, 10), presets, btn.dataset.title || '', stars);
                 });
             });
+            host.querySelectorAll('[data-mw-fold]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var grp = btn.closest('.mwhome-group');
+                    var on = grp.classList.toggle('is-collapsed');
+                    btn.setAttribute('aria-expanded', on ? 'false' : 'true');
+                    var note = btn.querySelector('.mw-fold-note');
+                    if (note) note.textContent = on ? '展开 ↓' : '收起 ↑';
+                });
+            });
+            var homeEl = host.querySelector('.mwhome');
+            var searchInp = host.querySelector('.mwhome-search-input');
+            var searchBox = host.querySelector('.mwhome-search-results');
+            var entryIdx = [];
+            (sections || []).forEach(function (sec, si) {
+                (sec.types || []).forEach(function (t) {
+                    (t.items || []).forEach(function (it) {
+                        var chips = (it.chips || []).map(function (c) { return (c && typeof c === 'object') ? (c.name || '') : String(c || ''); }).filter(Boolean);
+                        var key = it.target || (chips.length ? chips.join('、') : (it.name || ''));
+                        if (!key) return;
+                        var label = chips.length && !it.name ? (chips.length > 3 ? chips[0] + ' 等 ' + chips.length + ' 项' : chips.join(' / ')) : (it.name || chips.join('、'));
+                        entryIdx.push({ key: key, si: si, label: label, where: t.name || '',
+                            text: (label + ' ' + key + ' ' + chips.join(' ') + ' ' + (it.note || '') + ' ' + (it.require || '') + ' ' + (it.reward || '') + ' ' + (Array.isArray(it.rewards) ? it.rewards.join(' ') : '') + ' ' + (it.rewardItems || []).map(function (r) { return r.name || ''; }).join(' ') + ' ' + (it.goalItems || []).map(function (g) { return g.name || ''; }).join(' ') + ' ' + (t.name || '') + ' ' + (it.tags || []).join(' ')).toLowerCase() });
+                    });
+                });
+            });
+            function renderHomeSearch() {
+                var q = searchInp.value.trim().toLowerCase();
+                if (!q) {
+                    searchBox.hidden = true; searchBox.innerHTML = ''; homeEl.classList.remove('is-searching');
+                    return;
+                }
+                homeEl.classList.add('is-searching');
+                var hitCards = [];
+                for (var ci2 = 0; ci2 < cardIdx.length; ci2++) {
+                    var c = cardIdx[ci2];
+                    if ((c.title + ' ' + (c.desc || '')).toLowerCase().indexOf(q) > -1) hitCards.push(ci2);
+                }
+                var hitEntries = [];
+                for (var ei = 0; ei < entryIdx.length; ei++) {
+                    if (entryIdx[ei].text.indexOf(q) > -1) hitEntries.push(entryIdx[ei]);
+                }
+                var totalHits = hitEntries.length;
+                hitEntries.sort(function (a, b) {
+                    var sa = a.label.toLowerCase().indexOf(q) > -1 ? 0 : (a.key.toLowerCase().indexOf(q) > -1 ? 1 : 2);
+                    var sb = b.label.toLowerCase().indexOf(q) > -1 ? 0 : (b.key.toLowerCase().indexOf(q) > -1 ? 1 : 2);
+                    return sa - sb;
+                });
+                hitEntries = hitEntries.slice(0, 40);
+                if (!hitCards.length && !hitEntries.length) {
+                    searchBox.innerHTML = '<div class="mgr-empty">没有匹配的内容</div>';
+                    searchBox.hidden = false;
+                    return;
+                }
+                var html = '';
+                if (hitCards.length) {
+                    html += '<div class="mgr-head">分类入口</div>' + hitCards.map(function (ci3) {
+                        var c = cardIdx[ci3];
+                        return '<button type="button" class="mgr-item mwhome-sr-card" data-ci="' + ci3 + '"><span>' + escapeHtml(c.title) + '</span><span class="mgr-where">' + c.count + ' 条</span></button>';
+                    }).join('');
+                }
+                if (hitEntries.length) {
+                    html += '<div class="mgr-head">条目（' + totalHits + (totalHits > hitEntries.length ? '，显示前 ' + hitEntries.length + ' 条' : '') + '）</div>' + hitEntries.map(function (x) {
+                        return '<button type="button" class="mgr-item mwhome-sr-entry" data-si="' + x.si + '" data-key="' + escapeHtml(x.key) + '"><span>' + escapeHtml(x.label) + '</span><span class="mgr-where">' + escapeHtml(x.where) + '</span></button>';
+                    }).join('');
+                }
+                searchBox.innerHTML = html;
+                searchBox.hidden = false;
+            }
+            searchInp.addEventListener('input', renderHomeSearch);
+            searchInp.addEventListener('focus', renderHomeSearch);
+            searchBox.addEventListener('click', function (e) {
+                var cb = e.target.closest('.mwhome-sr-card');
+                if (cb) {
+                    var c = cardIdx[parseInt(cb.dataset.ci, 10)];
+                    if (c) onPick(c.si, c.presets, c.title, c.stars);
+                    return;
+                }
+                var eb = e.target.closest('.mwhome-sr-entry');
+                if (eb) {
+                    var si = parseInt(eb.dataset.si, 10), key = eb.dataset.key;
+                    __mhrShowSection(si).then(function () {
+                        setTimeout(function () { if (typeof window.__mhrJumpToEntry === 'function') window.__mhrJumpToEntry(key, true); }, 80);
+                    });
+                }
+            });
         }
 
         var __mhrSections = null;
+        var __mhrTasksData = null;
         var __mhrGame = null;
         var __mhrActiveSi = -1;
         var __mhrPosts = [];
 
+        /* 列表页左侧栏目：把当前 section 的筛选维度（星级 / 类型 / 标签 / 奖励）竖排成栏目 */
+        function __mhrRenderSidebar(sec) {
+            var tabs = document.getElementById('subTabs');
+            var layout = document.querySelector('.sub-layout');
+            if (!tabs || !sec) return;
+            var secBody = sec.querySelector('.mhr-sec-body');
+            if (!secBody) { tabs.innerHTML = ''; if (layout) layout.classList.remove('is-list'); return; }
+            var boxes = [].slice.call(secBody.querySelectorAll('.mhr-chips[data-fgroup]'));
+            var groups = [];
+            boxes.forEach(function (box) {
+                var fg = box.dataset.fgroup;
+                var chips = [].slice.call(box.querySelectorAll('.mhr-chip')).filter(function (c) { return c.dataset.fval; });
+                if (!chips.length) return;
+                if (fg === 'tag') {
+                    var tagChips = chips.filter(function (c) { return (c.dataset.fkind || 'tag') === 'tag'; });
+                    var rtChips = chips.filter(function (c) { return c.dataset.fkind === 'rt'; });
+                    if (tagChips.length) groups.push({ label: '标签', fg: fg, chips: tagChips });
+                    if (rtChips.length) groups.push({ label: '奖励', fg: fg, chips: rtChips });
+                } else {
+                    groups.push({ label: fg === 'star' ? '星级' : (fg === 'qt' ? '类型' : '筛选'), fg: fg, chips: chips });
+                }
+            });
+            if (!groups.length) {
+                tabs.innerHTML = '';
+                if (layout) layout.classList.remove('is-list');
+                return;
+            }
+            var order = { '星级': 0, '类型': 1, '标签': 2, '奖励': 3 };
+            groups.sort(function (a, b) { return (order[a.label] === undefined ? 9 : order[a.label]) - (order[b.label] === undefined ? 9 : order[b.label]); });
+            var chipHtml = function (c) {
+                var inner = c.innerHTML.replace(/<span class="n">/g, '<em>').replace(/<\/span>/g, '</em>');
+                return '<button type="button" class="sub-tab' + (c.classList.contains('active') ? ' is-on' : '') + '" data-side-fg="' + escapeHtml(c.closest('.mhr-chips').dataset.fgroup) + '" data-side-val="' + escapeHtml(c.dataset.fval || '') + '" data-side-fkind="' + escapeHtml(c.dataset.fkind || '') + '">' + inner + '</button>';
+            };
+            var allOn = boxes.every(function (b) { return !b.dataset.fval; });
+            var html = '<button type="button" class="sub-tab mhr-side-all' + (allOn ? ' is-on' : '') + '" data-side-all="1">全部</button>';
+            groups.forEach(function (g) {
+                html += '<div class="mhr-side-label">' + escapeHtml(g.label) + '</div>' + g.chips.map(chipHtml).join('');
+            });
+            tabs.innerHTML = html;
+            tabs.querySelectorAll('.sub-tab').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    if (b.dataset.sideAll) {
+                        boxes.forEach(function (box) {
+                            box.dataset.fval = '';
+                            box.dataset.fkind = box.dataset.fgroup === 'type' ? 'type' : '';
+                            box.querySelectorAll('.mhr-chip').forEach(function (c) { c.classList.toggle('active', !c.dataset.fval); });
+                        });
+                    } else {
+                        var fg = b.dataset.sideFg, val = b.dataset.sideVal, fk = b.dataset.sideFkind;
+                        var chip = [].slice.call(secBody.querySelectorAll('.mhr-chips[data-fgroup="' + fg + '"] .mhr-chip')).find(function (c) {
+                            return (c.dataset.fval || '') === val && (!fk || (c.dataset.fkind || '') === fk);
+                        });
+                        if (chip) chip.click();
+                    }
+                    if (typeof window.__mhrApplySecFilter === 'function') window.__mhrApplySecFilter(secBody);
+                    __mhrRenderSidebar(sec);
+                });
+            });
+            if (layout) layout.classList.add('is-list');
+        }
+
         function __mhrShowHome() {
+            window.__mwCurrentUid = null;
+            window.__mwVisibleUids = null;
+            window.__mwListSi = -1;
+            window.__mwDetailReturnSi = null;
+            var hero = document.getElementById('subHero');
+            if (hero) hero.style.display = '';
+            var dToolbar = document.getElementById('detailToolbar');
+            if (dToolbar) dToolbar.style.display = '';
             __mhrActiveSi = -1;
             var toolbar = document.getElementById('detailToolbar');
             if (toolbar) toolbar.innerHTML = '';
             var tabs = document.getElementById('subTabs');
             if (tabs) tabs.innerHTML = '';
+            var layout = document.querySelector('.sub-layout');
+            if (layout) layout.classList.remove('is-list');
             renderMhrHome(__mhrSections || [], function (si, presets, title, stars) { __mhrShowSection(si, presets, title, stars); });
             document.querySelector('.view').scrollTop = 0;
         }
 
         async function __mhrShowSection(si, presets, presetTitle, presetStars) {
+            window.__mwCurrentUid = null;
+            window.__mwVisibleUids = null;
+            window.__mwListSi = si;
+            window.__mwDetailReturnSi = null;
             __mhrActiveSi = si;
             window.__mhrActiveSi = si;
             var toolbar = document.getElementById('detailToolbar');
@@ -3501,6 +3807,10 @@
             if (typeof window.__subActivateMhr === 'function') window.__subActivateMhr(si);
             else if (sec) sec.classList.add('open');
             var body = document.getElementById('detailContent');
+            var hero = document.getElementById('subHero');
+            if (hero) hero.style.display = 'none';
+            var dToolbar = document.getElementById('detailToolbar');
+            if (dToolbar) dToolbar.style.display = 'none';
             var top = document.createElement('div');
             top.className = 'mwlist-top';
             var name = presetTitle || (sec && sec.querySelector('.mhr-sec-title') ? sec.querySelector('.mhr-sec-title').firstChild.textContent : '');
@@ -3510,7 +3820,6 @@
                 '<span class="mwlist-count">' + escapeHtml(count) + '</span>';
             top.querySelector('.mwlist-back').addEventListener('click', __mhrShowHome);
             body.insertBefore(top, body.firstChild);
-            __mhrBindGlobalSearch();
             if (presets && presets.length && sec) {
                 var wanted = presets.map(function (t) { return t.toLowerCase(); });
                 var wantStars = presetStars ? presetStars.map(String) : null;
@@ -3531,19 +3840,29 @@
                         if (keepStar) shown++;
                     });
                 });
-                // 按本卡实际命中的分组重算标签/星级筛选（没有的就不显示）
-                var tagCount = {}, rtCount = {}, starCount = {};
+                // 按本卡实际命中的分组重算标签/星级/分类筛选（没有的就不显示）
+                var tagCount = {}, rtCount = {}, starCount = {}, qtCount = {};
                 activeTypes.forEach(function (node) {
                     node.querySelectorAll('.mhr-item').forEach(function (el) {
                         if (el.dataset.presetHidden === '1') return;
                         (el.dataset.tags || '').split(' ').filter(Boolean).forEach(function (tg) { tagCount[tg] = (tagCount[tg] || 0) + 1; });
                         (el.dataset.rt || '').split(' ').filter(Boolean).forEach(function (rt) { rtCount[rt] = (rtCount[rt] || 0) + 1; });
                         if (el.dataset.star) starCount[el.dataset.star] = (starCount[el.dataset.star] || 0) + 1;
+                        if (el.dataset.qt) qtCount[el.dataset.qt] = (qtCount[el.dataset.qt] || 0) + 1;
                     });
                 });
                 var tagKeys = ['紧急', '突破', '精选'].concat(Object.keys(tagCount)).filter(function (k, i, a) { return tagCount[k] && a.indexOf(k) === i; });
                 var rtKeys = Object.keys(rtCount).sort(function (a, b) { return rtCount[b] - rtCount[a]; });
                 starKeys = Object.keys(starCount).map(Number).sort(function (a, b) { return a - b; });
+                var qtKeys = Object.keys(qtCount).sort(function (a, b) { return qtCount[b] - qtCount[a]; });
+                var qtBox = sec.querySelector('.mhr-chips[data-fgroup="qt"]');
+                if (qtBox) {
+                    if (qtKeys.length) {
+                        qtBox.innerHTML = '<span class="mw-flabel">类型</span><button type="button" class="mhr-chip active" data-fval="">全部</button>' +
+                            qtKeys.map(function (k) { return '<button type="button" class="mhr-chip" data-fval="' + escapeHtml(k) + '" data-fkind="qt">' + escapeHtml(questTypeLabel(k)) + '<span class="n">' + qtCount[k] + '</span></button>'; }).join('');
+                        qtBox.style.display = '';
+                    } else qtBox.style.display = 'none';
+                }
                 var tagBox = sec.querySelector('.mhr-chips[data-fgroup="tag"]');
                 if (tagBox) {
                     if (tagKeys.length || rtKeys.length) {
@@ -3570,50 +3889,8 @@
                 var lc = top.querySelector('.mwlist-count');
                 if (lc) lc.textContent = shown + ' 项';
             }
+            __mhrRenderSidebar(sec);
             document.querySelector('.view').scrollTop = 0;
-        }
-
-        function __mhrBindGlobalSearch() {
-            var mhrToolbar = document.getElementById('detailToolbar');
-            if (!mhrToolbar || !__mhrSections) return;
-            var idx = [];
-            __mhrSections.forEach(function (sec, si) {
-                (sec.types || []).forEach(function (t) {
-                    (t.items || []).forEach(function (it) {
-                        var chips = (it.chips || []).map(function (c) { return (c && typeof c === 'object') ? (c.name || '') : String(c || ''); }).filter(Boolean);
-                        var key = it.target || (chips.length ? chips.join('、') : (it.name || ''));
-                        if (!key) return;
-                        var label = chips.length && !it.name ? (chips.length > 3 ? chips[0] + ' 等 ' + chips.length + ' 项' : chips.join(' / ')) : (it.name || chips.join('、'));
-                        idx.push({ key: key, si: si, text: (label + ' ' + key + ' ' + chips.join(' ') + ' ' + (it.note || '') + ' ' + (it.require || '') + ' ' + (t.name || '') + ' ' + (it.tags || []).join(' ')).toLowerCase() });
-                    });
-                });
-            });
-            mhrToolbar.innerHTML = '<div class="mhr-global"><input type="text" id="mhrGlobalInput" placeholder="全站百科搜索：任务 / 称号 / 道具 / 前置 / 报酬…" autocomplete="off"><div class="mhr-global-results" id="mhrGlobalResults"></div></div>';
-            var gin = document.getElementById('mhrGlobalInput');
-            var gbox = document.getElementById('mhrGlobalResults');
-            function render() {
-                var q = gin.value.trim().toLowerCase();
-                if (!q) { gbox.classList.remove('on'); gbox.innerHTML = ''; return; }
-                var hits = idx.filter(function (x) { return x.text.indexOf(q) > -1; }).slice(0, 40);
-                if (!hits.length) { gbox.innerHTML = '<div class="mgr-empty">没有匹配的内容</div>'; gbox.classList.add('on'); return; }
-                gbox.innerHTML = hits.map(function (x) {
-                    return '<button type="button" class="mgr-item" data-key="' + escapeHtml(x.key) + '" data-si="' + x.si + '"><span>' + escapeHtml(x.key) + '</span><span class="mgr-where">' + escapeHtml((__mhrSections[x.si].name || '').replace('系列：收集', '')) + '</span></button>';
-                }).join('');
-                gbox.classList.add('on');
-            }
-            gin.addEventListener('input', render);
-            gin.addEventListener('focus', render);
-            gbox.addEventListener('click', function (e) {
-                var b = e.target.closest('.mgr-item');
-                if (!b) return;
-                var si = parseInt(b.dataset.si, 10), key = b.dataset.key;
-                gbox.classList.remove('on');
-                if (window.__mhrActiveSi !== si) {
-                    __mhrShowSection(si).then(function () { setTimeout(function () { if (typeof window.__mhrJumpToEntry === 'function') window.__mhrJumpToEntry(key, true); }, 80); });
-                } else if (typeof window.__mhrJumpToEntry === 'function') {
-                    window.__mhrJumpToEntry(key, true);
-                }
-            });
         }
 
         window.__mhrShowSection = __mhrShowSection;
@@ -3635,7 +3912,19 @@
                 hero.innerHTML = renderSubHero(game);
                 const mhrRes = await fetch('data/MHR/tasks.json').catch(() => null);
                 const mhrData = mhrRes && mhrRes.ok ? await mhrRes.json() : null;
+                __mhrTasksData = mhrData;
                 __mhrSections = (mhrData && mhrData.sections) ? mhrData.sections : [];
+                if (__mhrSections.length) {
+                    var gCount = 0, iCount = 0;
+                    __mhrSections.forEach(function (s) {
+                        (s.types || []).forEach(function (t) {
+                            gCount++;
+                            (t.items || []).forEach(function (it) { iCount += (Array.isArray(it.chips) && it.chips.length) ? it.chips.length : 1; });
+                        });
+                    });
+                    SUB_STATS = [[__mhrSections.length, '系列'], [gCount, '分组'], [iCount, '条目']];
+                    hero.innerHTML = renderSubHero(game);
+                }
                 __mhrShowHome();
                 setupSubTabs(id, posts);
             } catch (err) {

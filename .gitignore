@@ -1,3 +1,5 @@
 .DS_Store
 Thumbs.db
 *.bak
+# 内部协作接手单，不进公开仓库
+memory/
