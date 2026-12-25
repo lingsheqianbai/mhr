@@ -1,0 +1,2631 @@
+{
+  "sections": [
+    {
+      "id": "guide",
+      "icon": "📖",
+      "name": "教程系列",
+      "desc": "基础玩法与系统说明",
+      "types": [
+        {
+          "name": "系统使用",
+          "desc": "木雕 / 玩偶 / 立轴的用法",
+          "items": [
+            {
+              "name": "怪物猎人崛起：曙光 木雕玩偶立轴的使用",
+              "url": "https://www.bilibili.com/video/BV1fnx962EnU/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "detail": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quest",
+      "icon": "📋",
+      "name": "任务系列：收集",
+      "desc": "村庄任务与集会所的等级并不等同：同一个任务可能在集会所 1★ 解锁，在村庄却要 3★。本页以村庄任务为准。",
+      "hint": "💡 点任一类型卡片，它会在原位展开成整行，显示该类型下的视频；再点一次收起。",
+      "types": [
+        {
+          "name": "特殊任务",
+          "desc": "主线 / 剧情动画相关的特殊任务",
+          "items": [
+            {
+              "name": "怪物猎人崛起：曙光 开端",
+              "url": "https://www.bilibili.com/video/BV1fpx967EJE/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "unlocks": [
+                {
+                  "text": "动画：炎火村",
+                  "jump": "[炎火村]"
+                },
+                {
+                  "text": "动画：猎人集结之地",
+                  "jump": "[猎人集结之地]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "村庄任务",
+          "items": [
+            {
+              "name": "圆圆酸浆",
+              "url": "https://www.bilibili.com/video/BV1Myx96AE7a/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 1,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "请给我美味的蘑菇",
+              "url": "https://www.bilibili.com/video/BV1zzxX62EvW/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 1,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "盘踞在神社的恶徒",
+              "url": "https://www.bilibili.com/video/BV1sMx96oEx4/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 1,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "在修整前击退镰鼬龙",
+              "url": "https://www.bilibili.com/video/BV1ukx96eE3U/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 1
+            },
+            {
+              "name": "三位一体的大镰刀",
+              "url": "https://www.bilibili.com/video/BV1WTxQ6SEUU/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2,
+              "tags": [
+                "突破",
+                "紧急"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：镰鼬龙王",
+                  "jump": "[镰鼬龙王]"
+                },
+                {
+                  "text": "称号：2★系列",
+                  "jump": "可承接村庄 2★ 任务时解锁"
+                }
+              ]
+            },
+            {
+              "name": "食欲旺盛的青熊兽",
+              "url": "https://www.bilibili.com/video/BV1wYxX6QESz/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：青熊兽",
+                  "jump": "[青熊兽]"
+                }
+              ]
+            },
+            {
+              "name": "弹牙，爽滑",
+              "url": "https://www.bilibili.com/video/BV17xx96LEVy/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "冰封群岛的睡梦",
+              "url": "https://www.bilibili.com/video/BV1sKxQ6nEJu/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "击败睡意！",
+              "url": "https://www.bilibili.com/video/BV1xUx968Esf/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：眠狗龙王",
+                  "jump": "[眠狗龙王]"
+                }
+              ]
+            },
+            {
+              "name": "别吃我，白兔兽",
+              "url": "https://www.bilibili.com/video/BV1sQx96tEbk/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：白兔兽",
+                  "jump": "[白兔兽]"
+                }
+              ]
+            },
+            {
+              "name": "百虫夜行",
+              "url": "https://www.bilibili.com/video/BV1Wgx96xESm/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2
+            },
+            {
+              "name": "烤不好——！",
+              "url": "https://www.bilibili.com/video/BV1H5x96XEdJ/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 2
+            },
+            {
+              "name": "幻化唐伞",
+              "url": "https://www.bilibili.com/video/BV1ZNxR62ET2/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 3,
+              "tags": [
+                "紧急",
+                "突破"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：伞鸟",
+                  "jump": "[伞鸟]"
+                },
+                {
+                  "text": "团子 ×5",
+                  "jump": "幻化唐伞系列团子"
+                },
+                {
+                  "text": "称号：3★系列",
+                  "jump": "可承接村庄 3★ 任务时解锁"
+                },
+                {
+                  "text": "替换技 ×14",
+                  "jump": "完成「幻化唐伞」后解锁"
+                }
+              ]
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1Bi4p6cEb5/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "百龙夜行，来袭",
+              "star": 3,
+              "tags": [
+                "紧急"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：百龙吞噬者",
+                  "jump": "[百龙吞噬者]"
+                },
+                {
+                  "text": "福木兔服装：吉祥如意",
+                  "jump": "吉祥如意"
+                }
+              ]
+            },
+            {
+              "name": "鲸吞河童蛙",
+              "url": "https://www.bilibili.com/video/BV1CaxX6HEMy/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 3,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：河童蛙",
+                  "jump": "[河童蛙]"
+                }
+              ]
+            },
+            {
+              "name": "沙原里的大盗",
+              "url": "https://www.bilibili.com/video/BV18ZxX6eEbM/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 3,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：搔鸟",
+                  "jump": "[搔鸟]"
+                }
+              ]
+            },
+            {
+              "name": "泥沼里的土砂龙",
+              "url": "https://www.bilibili.com/video/BV1hoxX6NEgx/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 3,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：土砂龙",
+                  "jump": "[土砂龙]"
+                }
+              ]
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1zzxX62EnG/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "被毒雾侵蚀的水没林",
+              "star": 3,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：毒狗龙王",
+                  "jump": "[毒狗龙王]"
+                }
+              ]
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV14Nx96fE7Z/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "用海绵质素材开拓沙漠的未来",
+              "star": 3,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：水兽",
+                  "jump": "[水兽]"
+                }
+              ]
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1AXx96oEov/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "击退无脸怪物？",
+              "star": 3,
+              "unlocks": [
+                {
+                  "text": "动画：奇怪龙",
+                  "jump": "[奇怪龙]"
+                }
+              ]
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1Kmx96cEiz/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "大吃一惊！仙人掌造就完美身材",
+              "star": 3
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1aRxX6iELf/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "沙原中蠢蠢欲动的神秘群体",
+              "star": 3
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV141x96aEU1/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "太古的气息",
+              "star": 3
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1tAx96cEjo/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "水灵灵的好女人",
+              "star": 3
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1Bi4p6cEEW/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "name": "山林武僧",
+              "star": 4,
+              "tags": [
+                "紧急",
+                "突破"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：天狗兽",
+                  "jump": "[天狗兽]"
+                },
+                {
+                  "text": "团子 ×7",
+                  "jump": "山林武僧系列团子"
+                },
+                {
+                  "text": "称号：4★系列",
+                  "jump": "可承接村庄 4★ 任务时解锁"
+                }
+              ]
+            },
+            {
+              "name": "通往黄泉路的歌声",
+              "url": "https://www.bilibili.com/video/BV18RW469E1u/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：人鱼龙",
+                  "jump": "[人鱼龙]"
+                }
+              ]
+            },
+            {
+              "name": "狂风大作的银白世界",
+              "url": "https://www.bilibili.com/video/BV1GiW86eEqm/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：冰牙龙",
+                  "jump": "[冰牙龙]"
+                }
+              ]
+            },
+            {
+              "name": "女王大驾光临",
+              "url": "https://www.bilibili.com/video/BV1aiW86YEPs/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：雌火龙",
+                  "jump": "[雌火龙]"
+                }
+              ]
+            },
+            {
+              "name": "空中飞驰的白影",
+              "url": "https://www.bilibili.com/video/BV1hBW86wE9F/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：飞雷龙",
+                  "jump": "[飞雷龙]"
+                }
+              ]
+            },
+            {
+              "name": "赤热的圆舞曲",
+              "url": "https://www.bilibili.com/video/BV1tSWu6PENw/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：赤甲兽",
+                  "jump": "[赤甲兽]"
+                }
+              ]
+            },
+            {
+              "name": "夜泣岩石",
+              "url": "https://www.bilibili.com/video/BV14SWu6PEe4/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4,
+              "tags": [
+                "精选"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：岩龙",
+                  "jump": "[岩龙]"
+                }
+              ]
+            },
+            {
+              "name": "下酒菜果然还是肝脏最好",
+              "url": "https://www.bilibili.com/video/BV1KDWu6YEk5/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4
+            },
+            {
+              "name": "燃石炭连铁都能熔化",
+              "url": "https://www.bilibili.com/video/BV1TSWu6PETN/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4
+            },
+            {
+              "name": "父女之丝",
+              "url": "https://www.bilibili.com/video/BV1BXWG6ZEn6/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4
+            },
+            {
+              "name": "三强争霸",
+              "url": "https://www.bilibili.com/video/BV1qXWG6ZERf/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4
+            },
+            {
+              "name": "医生孤独的毒研究",
+              "url": "https://www.bilibili.com/video/BV1mSWu6PEMY/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "star": 4
+            },
+            {
+              "name": "恶逆无道",
+              "url": "",
+              "star": 5,
+              "tags": [
+                "精选",
+                "紧急",
+                "突破"
+              ],
+              "unlocks": [
+                {
+                  "text": "动画：怨虎龙",
+                  "jump": "[怨虎龙]"
+                },
+                {
+                  "text": "动画：灯火相连",
+                  "jump": "灯火相连"
+                },
+                {
+                  "text": "动画：工作人员名单",
+                  "jump": "工作人员名单"
+                },
+                {
+                  "text": "武器：传承太刀【无铭】I",
+                  "jump": "传承太刀【无铭】I"
+                },
+                {
+                  "text": "团子：怨虎龙毅力团子",
+                  "jump": "怨虎龙毅力团子"
+                },
+                {
+                  "text": "立轴：怨虎龙图",
+                  "jump": "立轴【怨虎龙图】"
+                },
+                {
+                  "text": "称号：5★系列",
+                  "jump": "可承接村庄 5★ 任务时解锁"
+                }
+              ]
+            },
+            {
+              "name": "疾风迅龙",
+              "url": "",
+              "star": 5,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "带电雷狼龙",
+              "url": "",
+              "star": 5,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "夜晚沙漠的追踪者",
+              "url": "",
+              "star": 5,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "月夜起舞",
+              "url": "",
+              "star": 5,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "火龙警报发布中",
+              "url": "",
+              "star": 5,
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "酥麻or安眠？",
+              "url": "",
+              "star": 5
+            },
+            {
+              "name": "沙原骚然",
+              "url": "",
+              "star": 5
+            },
+            {
+              "name": "灼热大战",
+              "url": "",
+              "star": 5
+            }
+          ]
+        },
+        {
+          "name": "训练任务",
+          "items": [
+            {
+              "name": "来复习一下狩猎的基础吧！",
+              "url": "https://www.bilibili.com/video/BV1MAx96wER8/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "tags": [
+                "紧急"
+              ],
+              "unlocks": [
+                {
+                  "text": "勋章：炎火村护符",
+                  "jump": "炎火村护符"
+                }
+              ]
+            },
+            {
+              "name": "来复习一下如何御龙吧！",
+              "url": "https://www.bilibili.com/video/BV1gzx96iEvV/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "来复习一下如何捕获吧！",
+              "url": "https://www.bilibili.com/video/BV1L8x96kEF1/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            }
+          ]
+        },
+        {
+          "name": "委托支线任务",
+          "items": [
+            {
+              "name": "给村庄普贤跑腿",
+              "url": "https://www.bilibili.com/video/BV16ixX6UEy5/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "报酬：回复药",
+              "rewardTypes": [
+                "道具"
+              ],
+              "require": "完成训练任务后解锁（所有委托支线的起源）"
+            },
+            {
+              "name": "培育随从牙猎犬吧！",
+              "url": "https://www.bilibili.com/video/BV1Tmx96cEgd/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "报酬：药刃卷轴、佯动卷轴",
+              "rewardTypes": [
+                "随从装备"
+              ],
+              "require": "可承接村庄 2★ 任务后解锁"
+            },
+            {
+              "name": "“寻找丢失的货物”之卷",
+              "url": "https://www.bilibili.com/video/BV11PxQ6QEqG/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "报酬：攀爬糯米团",
+              "rewardTypes": [
+                "团子"
+              ],
+              "require": "可承接村庄 3★ 任务后解锁"
+            },
+            {
+              "name": "提供开发猎犬具的素材",
+              "url": "https://www.bilibili.com/video/BV1hBx96TEzj/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "报酬：守护伞",
+              "rewardTypes": [
+                "随从装备"
+              ],
+              "require": "可承接村庄 3★ 任务后解锁"
+            },
+            {
+              "name": "环境生物：石守蜥蜴",
+              "url": "https://www.bilibili.com/video/BV1xTx96tEek/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "报酬：大翔虫",
+              "rewardTypes": [
+                "道具"
+              ],
+              "require": "可承接村庄 3★ 任务后解锁"
+            },
+            {
+              "name": "“恐怖的寻物！”之卷",
+              "url": "https://www.bilibili.com/video/BV1qRWG64EMq/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "require": "可承接村庄 4★ 任务后解锁",
+              "note": "报酬：好运花生糯米团"
+            },
+            {
+              "name": "用特产来促进异国文化交流",
+              "url": "https://www.bilibili.com/video/BV1ZXWG6ZE3Q/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "require": "可承接村庄 3★ 任务后解锁",
+              "note": "报酬：追加潜水艇"
+            },
+            {
+              "name": "帮忙量产猎犬具",
+              "url": "https://www.bilibili.com/video/BV1BXWG6ZEuy/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "require": "可承接村庄 4★ 任务后解锁",
+              "note": "报酬：大手里剑"
+            }
+          ]
+        },
+        {
+          "name": "特别许可测验",
+          "desc": "逐级挑战的许可测验",
+          "items": [
+            {
+              "name": "特别许可测验·其一",
+              "url": "https://www.bilibili.com/video/BV1aiW86YEym/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            }
+          ]
+        },
+        {
+          "name": "集会所一星任务",
+          "desc": "集会所下位一星",
+          "items": [
+            {
+              "name": "唐伞妖怪",
+              "url": "https://www.bilibili.com/video/BV1d7W26SEG3/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "半夜三更击退搔鸟",
+              "url": "https://www.bilibili.com/video/BV1d7W26SEiQ/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "冰封群岛的镰鼬",
+              "url": "https://www.bilibili.com/video/BV1i7W26DE35/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "眠狗龙王，现身冰封群岛",
+              "url": "https://www.bilibili.com/video/BV1d7W26SEBn/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "请小心迫近的雪球",
+              "url": "https://www.bilibili.com/video/BV1d7W26SEvZ/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "奔跑于废神社的毒狗龙王",
+              "url": ""
+            },
+            {
+              "name": "蜂蜜争夺战！",
+              "url": ""
+            },
+            {
+              "name": "还废神社以夜晚的宁静",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "name": "集会所二星任务",
+          "desc": "集会所下位二星",
+          "items": [
+            {
+              "name": "鲸吞力士",
+              "url": "",
+              "tags": [
+                "精选",
+                "紧急",
+                "突破"
+              ]
+            },
+            {
+              "name": "用尾巴转圈圈",
+              "url": "",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "认真观察毒鸟妖",
+              "url": "",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "水没林被水淹没",
+              "url": "",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "土砂龙的硬脑袋",
+              "url": "",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "迫近的白影",
+              "url": "",
+              "tags": [
+                "精选"
+              ]
+            },
+            {
+              "name": "沙原中滚动的赤甲兽",
+              "url": "",
+              "tags": [
+                "精选"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "活动任务",
+          "desc": "活动任务重点看报酬",
+          "items": [
+            {
+              "name": "称号·武士之心",
+              "url": "",
+              "note": "下位3★；报酬：勇气之证 ×1",
+              "noteBelow": true,
+              "rewardTypes": [
+                "道具"
+              ]
+            },
+            {
+              "name": "毁灭之鸟龙？",
+              "url": "",
+              "note": "下位1★；报酬：秘密变装道具 ×1",
+              "noteBelow": true,
+              "rewardTypes": [
+                "道具"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "icon": "🗺️",
+      "name": "场地系列：收集",
+      "desc": "各地图的手记与素材收集（目前：废神社）",
+      "hint": "💡 点任一地图卡片，它会在原位展开成整行，显示该地图的收集视频（主合集在前，其余按手记编号排序）。",
+      "types": [
+        {
+          "name": "废神社",
+          "items": [
+            {
+              "name": "废神社 手记全收集 合集向",
+              "url": "https://www.bilibili.com/video/BV1cZx96WEv8/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "这个是主合集",
+              "unlocks": [
+                {
+                  "text": "报酬：怨虎龙木雕、青熊兽木雕",
+                  "jump": "怨虎龙木雕、青熊兽木雕"
+                }
+              ]
+            },
+            {
+              "name": "废神社 手记 1",
+              "url": "https://www.bilibili.com/video/BV1X2xN6iEQt/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 2",
+              "url": "https://www.bilibili.com/video/BV1DQxN6AE8s/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 3",
+              "url": "https://www.bilibili.com/video/BV1FjxM6REZk/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 4",
+              "url": "https://www.bilibili.com/video/BV1RkxN6uEnZ/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 5",
+              "url": "https://www.bilibili.com/video/BV1yuxM6bEu9/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 6",
+              "url": "https://www.bilibili.com/video/BV13SxN6vEop/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 7",
+              "url": "https://www.bilibili.com/video/BV1LAxT6yESa/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 8",
+              "url": "https://www.bilibili.com/video/BV1V2xN6qEps/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 9",
+              "url": "https://www.bilibili.com/video/BV1RkxN6uEq6/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "废神社 手记 10",
+              "url": "https://www.bilibili.com/video/BV1qExK6yECg/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            }
+          ]
+        },
+        {
+          "name": "冰封群岛",
+          "items": []
+        },
+        {
+          "name": "沙原",
+          "items": []
+        },
+        {
+          "name": "水没林",
+          "items": []
+        },
+        {
+          "name": "熔岩洞",
+          "items": []
+        },
+        {
+          "name": "斗技场",
+          "items": []
+        },
+        {
+          "name": "翡叶要塞",
+          "items": []
+        },
+        {
+          "name": "龙宫古城",
+          "items": []
+        },
+        {
+          "name": "狱泉乡",
+          "items": []
+        },
+        {
+          "name": "密林",
+          "items": []
+        },
+        {
+          "name": "城塞高地",
+          "items": []
+        },
+        {
+          "name": "渊劫地狱",
+          "items": []
+        },
+        {
+          "name": "塔之秘境",
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "icon": "🏅",
+      "name": "称号系列：收集",
+      "desc": "按解锁方式分类的称号清单，点开卡片看全部",
+      "types": [
+        {
+          "name": "直接拥有",
+          "desc": "初始即可使用的称号",
+          "items": [
+            {
+              "chips": [
+                "（空白）",
+                "新人",
+                "一年级生",
+                "新手",
+                "菜鸟",
+                "初学者",
+                "猎人",
+                "渔夫",
+                "斗士",
+                "狙击手"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "猫剑",
+                "剑",
+                "刀",
+                "大剑",
+                "长枪",
+                "枪",
+                "大锤",
+                "槌",
+                "双刀",
+                "双剑"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "轻弩炮",
+                "轻弩",
+                "重弩炮",
+                "重弩",
+                "武士刀",
+                "太刀",
+                "大弓",
+                "弓",
+                "铳枪",
+                "火枪"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "号角",
+                "笛",
+                "斧",
+                "斩击斧",
+                "阔刃",
+                "棍",
+                "戟",
+                "盾斧",
+                "小队",
+                "募集中"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "新加入者",
+                "助手",
+                "勇者大人",
+                "丈夫",
+                "淑女",
+                "骑士团",
+                "狩猎团",
+                "之人",
+                "女孩",
+                "俺"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "自我",
+                "孤狼",
+                "爱",
+                "无经验者",
+                "心跳加速",
+                "兴奋期待",
+                "独行",
+                "双人组",
+                "三人组",
+                "派对"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "回复药",
+                "蜂蜜",
+                "赤",
+                "蓝",
+                "青",
+                "期待",
+                "设用",
+                "三流",
+                "攻击",
+                "守护"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "好评发售中!",
+                "全新",
+                "物语",
+                "勋章",
+                "祝福",
+                "冀望",
+                "预感",
+                "尊敬",
+                "羡慕",
+                "信念"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "冷静",
+                "情热",
+                "太古",
+                "纯白",
+                "钢材",
+                "品德",
+                "纯洁",
+                "龙卷",
+                "鲁莽",
+                "笑颜"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "标的",
+                "猎物",
+                "压轴",
+                "极限",
+                "使用者",
+                "破天荒",
+                "出身",
+                "事件中心",
+                "异次元",
+                "破晓"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "深夜",
+                "朝",
+                "昼",
+                "夜",
+                "太阳",
+                "月光",
+                "天空",
+                "星空",
+                "星尘",
+                "初始"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "贪得无厌",
+                "新星",
+                "新浪潮",
+                "挑战之人",
+                "王国",
+                "大海",
+                "海边",
+                "海风",
+                "浪声",
+                "沙滩"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "珊瑚礁",
+                "鱼丰收",
+                "乘船旅行",
+                "闪光",
+                "水面",
+                "平静",
+                "狂暴",
+                "晴天",
+                "阴天",
+                "雨天"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "干风",
+                "雨滴",
+                "候鸟",
+                "刚收获",
+                "守船人",
+                "骑士精神",
+                "高尚",
+                "城墙",
+                "行走",
+                "突然加入"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "杂技",
+                "的",
+                "为",
+                "在",
+                "给",
+                "和",
+                "向",
+                "般",
+                "就是",
+                "是"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "至",
+                "由",
+                "变",
+                "谁",
+                "在于",
+                "有",
+                "往",
+                "因此",
+                "而且",
+                "可是"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "做",
+                "然而",
+                "对于",
+                "为止",
+                "为何",
+                "色的",
+                "没",
+                "身披",
+                "呼叫",
+                "飞舞"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "风的",
+                "村里的",
+                "村庄的",
+                "街上的",
+                "使用",
+                "般的",
+                "们",
+                "喜欢",
+                "系",
+                "派"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "兼",
+                "大人",
+                "先生/女士",
+                "老师",
+                "限定",
+                "时常",
+                "对",
+                "者",
+                "合体",
+                "不足"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "整个",
+                "于",
+                "属于",
+                "较少",
+                "该",
+                "即",
+                "围绕",
+                "通过",
+                "部",
+                "&"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "+",
+                "-",
+                "×",
+                "?",
+                "!",
+                "=",
+                "~",
+                ".",
+                "/",
+                ":"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "¥",
+                "$",
+                "★",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "H",
+                "I",
+                "J",
+                "K",
+                "L",
+                "M",
+                "N",
+                "O",
+                "P",
+                "Q"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "R",
+                "S",
+                "T",
+                "U",
+                "V",
+                "W",
+                "X",
+                "Y",
+                "Z",
+                "阿尔法"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "贝塔",
+                "伽马",
+                "无",
+                "何谓",
+                "的话",
+                "君",
+                "之类",
+                "只有",
+                "唯一",
+                "再次"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "也给",
+                "与",
+                "所以",
+                "即是",
+                "再度",
+                "等待",
+                "或",
+                "☆",
+                "仅仅",
+                "讨厌"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "或者是",
+                "也将",
+                "开",
+                "一同",
+                "了",
+                "之后",
+                "立刻",
+                "调的",
+                "一派",
+                "族"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "满满",
+                "!?",
+                "is"
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "可承接村庄 2★ 任务时解锁",
+          "desc": "能承接村庄二星任务后解锁",
+          "items": [
+            {
+              "chips": [
+                "刀茎",
+                "鞘尾",
+                "冬风",
+                "刀脊",
+                "罗德娜",
+                "道标",
+                "卡娜莉诺",
+                "切伊诺",
+                "只影",
+                "福木兔"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "一击",
+                "浪漫",
+                "谢谢",
+                "翡翠",
+                "腿部",
+                "害羞",
+                "大霹雳",
+                "理想乡",
+                "战争",
+                "可食用"
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "可承接村庄 3★ 任务时解锁",
+          "desc": "能承接村庄三星任务后解锁",
+          "items": [
+            {
+              "chips": [
+                "玄又玄",
+                "岁丰稔",
+                "水芸",
+                "倪泰",
+                "点茶",
+                "千客来",
+                "花满枝",
+                "菖蒲",
+                "阿咚",
+                "阿锵"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "贤者",
+                "疲劳困顿",
+                "千兆",
+                "筋肉",
+                "反",
+                "机械",
+                "历战",
+                "虫",
+                "无名",
+                "城"
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "同伴同行（需曙光DLC）",
+          "desc": "与盟友或者伙伴一起完成任务（部分紧急任务不算）",
+          "items": [
+            {
+              "chips": [
+                {
+                  "name": "老熟人",
+                  "sub": "火芽 · 5 次"
+                },
+                {
+                  "name": "背靠背",
+                  "sub": "火芽 · 15 次"
+                },
+                {
+                  "name": "联系",
+                  "sub": "水芸 · 5 次"
+                },
+                {
+                  "name": "同舟共济",
+                  "sub": "水芸 · 15 次"
+                },
+                {
+                  "name": "职责",
+                  "sub": "菲奥莱娜 · 5 次"
+                },
+                {
+                  "name": "献身",
+                  "sub": "菲奥莱娜 · 15 次"
+                },
+                {
+                  "name": "合作",
+                  "sub": "罗德娜 · 5 次"
+                },
+                {
+                  "name": "同盟",
+                  "sub": "罗德娜 · 15 次"
+                },
+                {
+                  "name": "明媚",
+                  "sub": "火芽 · 50 次"
+                },
+                {
+                  "name": "沉静",
+                  "sub": "水芸 · 50 次"
+                },
+                {
+                  "name": "真挚",
+                  "sub": "菲奥莱娜 · 50 次"
+                },
+                {
+                  "name": "活跃",
+                  "sub": "罗德娜 · 50 次"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "可承接村庄 4★ 任务时解锁",
+          "desc": "能承接村庄四星任务后解锁",
+          "items": [
+            {
+              "chips": [
+                {
+                  "name": "火焰"
+                },
+                {
+                  "name": "业火"
+                },
+                {
+                  "name": "谷满仓"
+                },
+                {
+                  "name": "谷千粒"
+                },
+                {
+                  "name": "善岐黄"
+                },
+                {
+                  "name": "天天"
+                },
+                {
+                  "name": "阿鲈"
+                },
+                {
+                  "name": "春菜"
+                },
+                {
+                  "name": "去糠"
+                },
+                {
+                  "name": "阿梁"
+                },
+                {
+                  "name": "旋律"
+                },
+                {
+                  "name": "剑圣"
+                },
+                {
+                  "name": "居合"
+                },
+                {
+                  "name": "强力"
+                },
+                {
+                  "name": "忍者"
+                },
+                {
+                  "name": "武者"
+                },
+                {
+                  "name": "娇羞"
+                },
+                {
+                  "name": "战士"
+                },
+                {
+                  "name": "痛"
+                },
+                {
+                  "name": "禁止"
+                }
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "活动任务",
+          "desc": "完成与强者们交锋的任务后获得；第一次记录到的任务名为「称号·武士之心」",
+          "items": [
+            {
+              "chips": [
+                {
+                  "name": "一马当先"
+                },
+                {
+                  "name": "一刀两断"
+                },
+                {
+                  "name": "了不得"
+                },
+                {
+                  "name": "壮士"
+                },
+                {
+                  "name": "猛士"
+                },
+                {
+                  "name": "甲胄"
+                },
+                {
+                  "name": "强者"
+                },
+                {
+                  "name": "战国"
+                },
+                {
+                  "name": "乱世"
+                },
+                {
+                  "name": "战役"
+                }
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "猎人等级达到 2 级",
+          "desc": "完成「鲸吞力士」后获得",
+          "items": [
+            {
+              "chips": [
+                {
+                  "name": "帝国"
+                },
+                {
+                  "name": "宿命"
+                },
+                {
+                  "name": "世纪末"
+                },
+                {
+                  "name": "新疆界"
+                },
+                {
+                  "name": "顽固不化"
+                },
+                {
+                  "name": "全要素通关"
+                },
+                {
+                  "name": "命"
+                },
+                {
+                  "name": "冒险"
+                },
+                {
+                  "name": "悸动"
+                },
+                {
+                  "name": "探险队"
+                },
+                {
+                  "name": "不会背叛"
+                },
+                {
+                  "name": "打赌"
+                },
+                {
+                  "name": "漂泊"
+                },
+                {
+                  "name": "一见钟情"
+                },
+                {
+                  "name": "一起"
+                },
+                {
+                  "name": "教官"
+                },
+                {
+                  "name": "开拓者"
+                },
+                {
+                  "name": "水陆两用"
+                },
+                {
+                  "name": "全"
+                },
+                {
+                  "name": "健步"
+                }
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "可承接村庄 5★ 任务时解锁",
+          "desc": "能承接村庄五星任务后解锁（完成「恶逆无道」）",
+          "items": [
+            {
+              "chips": [
+                {
+                  "name": "行千里"
+                },
+                {
+                  "name": "飞蝗"
+                },
+                {
+                  "name": "果蜜"
+                },
+                {
+                  "name": "犬饲"
+                },
+                {
+                  "name": "阿樯"
+                },
+                {
+                  "name": "阿锚"
+                },
+                {
+                  "name": "诗歌"
+                },
+                {
+                  "name": "大志"
+                },
+                {
+                  "name": "糯米团"
+                },
+                {
+                  "name": "黄豆粉"
+                },
+                {
+                  "name": "不愧是你啊!"
+                },
+                {
+                  "name": "最大"
+                },
+                {
+                  "name": "龙"
+                },
+                {
+                  "name": "年轻人"
+                },
+                {
+                  "name": "游击"
+                },
+                {
+                  "name": "绝望"
+                },
+                {
+                  "name": "模仿"
+                },
+                {
+                  "name": "最喜欢"
+                },
+                {
+                  "name": "活力"
+                },
+                {
+                  "name": "吃饱了"
+                }
+              ],
+              "detail": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "icon": "🎬",
+      "name": "剧情动画系列：收集",
+      "desc": "按获得方式分类的剧情动画与怪物登场动画",
+      "types": [
+        {
+          "name": "特殊",
+          "desc": "主线相关动画",
+          "items": [
+            {
+              "chips": [
+                "[炎火村]"
+              ],
+              "jumpTo": "怪物猎人崛起：曙光 开端",
+              "url": "https://www.bilibili.com/video/BV1Hjx96HE49/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[猎人集结之地]"
+              ],
+              "url": "https://www.bilibili.com/video/BV1xTx96tEQF/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[百龙吞噬者]"
+              ],
+              "jumpTo": "百龙夜行，来袭",
+              "url": "https://www.bilibili.com/video/BV1ch4p6vE5v/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "灯火相连"
+              ],
+              "jumpTo": "恶逆无道"
+            },
+            {
+              "chips": [
+                "工作人员名单"
+              ],
+              "jumpTo": "恶逆无道"
+            }
+          ]
+        },
+        {
+          "name": "村庄任务 · 怪物登场",
+          "desc": "完成对应任务后解锁（括号内为对应任务）",
+          "items": [
+            {
+              "chips": [
+                "[镰鼬龙王]"
+              ],
+              "jumpTo": "三位一体的大镰刀",
+              "url": "https://www.bilibili.com/video/BV16h4p6eEtr/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[眠狗龙王]"
+              ],
+              "jumpTo": "击败睡意！",
+              "url": "https://www.bilibili.com/video/BV1Bi4p6cEvu/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[白兔兽]"
+              ],
+              "jumpTo": "别吃我，白兔兽",
+              "url": "https://www.bilibili.com/video/BV1wU4H6PEAn/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[青熊兽]"
+              ],
+              "jumpTo": "食欲旺盛的青熊兽",
+              "url": "https://www.bilibili.com/video/BV1cS4H6YEu3/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[伞鸟]"
+              ],
+              "jumpTo": "幻化唐伞",
+              "url": "https://www.bilibili.com/video/BV1HU4H6PEE2/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[河童蛙]"
+              ],
+              "jumpTo": "鲸吞河童蛙",
+              "url": "https://www.bilibili.com/video/BV1X3W76wEoH/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[搔鸟]"
+              ],
+              "jumpTo": "沙原里的大盗",
+              "url": "https://www.bilibili.com/video/BV1cS4H6YEGv/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[土砂龙]"
+              ],
+              "jumpTo": "泥沼里的土砂龙",
+              "url": "https://www.bilibili.com/video/BV1cS4H6YE7G/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[毒狗龙王]"
+              ],
+              "jumpTo": "被毒雾侵蚀的水没林",
+              "url": "https://www.bilibili.com/video/BV1cS4H6YEEz/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[水兽]"
+              ],
+              "jumpTo": "用海绵质素材开拓沙漠的未来",
+              "url": "https://www.bilibili.com/video/BV1wU4H6PEAb/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[奇怪龙]"
+              ],
+              "jumpTo": "击退无脸怪物？",
+              "url": "https://www.bilibili.com/video/BV1Y3W76wEYn/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[天狗兽]"
+              ],
+              "jumpTo": "山林武僧",
+              "url": "https://www.bilibili.com/video/BV1Y3W76wE4P/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "[人鱼龙]"
+              ],
+              "jumpTo": "通往黄泉路的歌声"
+            },
+            {
+              "chips": [
+                "[冰牙龙]"
+              ],
+              "jumpTo": "狂风大作的银白世界"
+            },
+            {
+              "chips": [
+                "[雌火龙]"
+              ],
+              "jumpTo": "女王大驾光临"
+            },
+            {
+              "chips": [
+                "[飞雷龙]"
+              ],
+              "jumpTo": "空中飞驰的白影"
+            },
+            {
+              "chips": [
+                "[赤甲兽]"
+              ],
+              "jumpTo": "赤热的圆舞曲"
+            },
+            {
+              "chips": [
+                "[岩龙]"
+              ],
+              "jumpTo": "夜泣岩石"
+            },
+            {
+              "chips": [
+                "[毒妖鸟]"
+              ],
+              "jumpTo": "医生孤独的毒研究"
+            },
+            {
+              "chips": [
+                "[怨虎龙]"
+              ],
+              "jumpTo": "恶逆无道"
+            },
+            {
+              "chips": [
+                "[迅龙]"
+              ],
+              "jumpTo": "疾风迅龙"
+            },
+            {
+              "chips": [
+                "[雷狼龙]"
+              ],
+              "jumpTo": "带电雷狼龙"
+            },
+            {
+              "chips": [
+                "[蛮颚龙]"
+              ],
+              "jumpTo": "夜晚沙漠的追踪者"
+            },
+            {
+              "chips": [
+                "[泡狐龙]"
+              ],
+              "jumpTo": "月夜起舞"
+            },
+            {
+              "chips": [
+                "[火龙]"
+              ],
+              "jumpTo": "火龙警报发布中"
+            }
+          ]
+        },
+        {
+          "name": "场景任务 · 首次进入",
+          "desc": "第一次进入地图 / 场景时播放，昼与夜分别记录",
+          "items": [
+            {
+              "chips": [
+                "废神社（昼）"
+              ],
+              "url": "https://www.bilibili.com/video/BV18RW469EoP/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "废神社（夜）"
+              ],
+              "url": "https://www.bilibili.com/video/BV1SRW46XEZi/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "冰封群岛（昼）"
+              ],
+              "url": "https://www.bilibili.com/video/BV18RW469EmW/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "冰封群岛（夜）"
+              ],
+              "url": "https://www.bilibili.com/video/BV1DRW46XENp/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "沙原（昼）"
+              ]
+            },
+            {
+              "chips": [
+                "沙原（夜）"
+              ]
+            },
+            {
+              "chips": [
+                "水没林（昼）"
+              ]
+            },
+            {
+              "chips": [
+                "水没林（夜）"
+              ]
+            },
+            {
+              "chips": [
+                "翡叶要塞（昼）"
+              ]
+            },
+            {
+              "chips": [
+                "翡叶要塞（夜）"
+              ]
+            },
+            {
+              "chips": [
+                "斗技场（昼）"
+              ]
+            },
+            {
+              "chips": [
+                "斗技场（夜）"
+              ]
+            },
+            {
+              "chips": [
+                "随从广场"
+              ],
+              "url": "https://www.bilibili.com/video/BV1NbxX6sEPy/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "非保存类型"
+            },
+            {
+              "chips": [
+                "随从隐秘队"
+              ],
+              "url": "https://www.bilibili.com/video/BV1QBW86wEtD/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
+              "note": "非保存类型"
+            },
+            {
+              "chips": [
+                "兔团子"
+              ],
+              "url": "https://www.bilibili.com/video/BV1sKxQ6nEaM/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "chips": [
+                "杂货商阳炎 · 神秘炼金壶"
+              ],
+              "note": "非保存类型"
+            },
+            {
+              "chips": [
+                "开始界面 · 水芸"
+              ]
+            },
+            {
+              "chips": [
+                "开始界面 · 火芽"
+              ]
+            },
+            {
+              "chips": [
+                "修炼场"
+              ],
+              "note": "非保存类型"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "icon": "⚔️",
+      "name": "替换技系列：收集",
+      "desc": "每把武器 5 个替换技位置：4、5 为翔虫技，1、2、3 为非翔虫技",
+      "types": [
+        {
+          "name": "直接拥有",
+          "desc": "初始就能用的替换技（按游戏内 1–5 位置排列）",
+          "items": [
+            {
+              "chips": [
+                "大剑",
+                "1 冲撞攻击",
+                "2 真•蓄力斩",
+                "3 蓄力斩连段",
+                "4 狩猎锋刃",
+                "5 强化纳刀"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "太刀",
+                "1 踏步斩",
+                "2 气刃大回旋斩连段",
+                "3 特殊纳刀连段",
+                "4 飞翔踢",
+                "5 水月架势"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "单手剑",
+                "1 突进斩",
+                "2 奋力强锤连段",
+                "3 剑盾连击",
+                "4 风车",
+                "5 飞影"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "双剑",
+                "1 鬼人突进连斩",
+                "2 鬼人化",
+                "3 回旋斩连段",
+                "4 铁虫斩丝",
+                "5 胧翔"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "长枪",
+                "1 防御",
+                "2 突进",
+                "3 防御冲刺",
+                "4 锚泊蓄能",
+                "5 决斗缠绕"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "铳枪",
+                "1 蓄力炮击",
+                "2 迅速装填",
+                "3 龙杭炮",
+                "4 冷却斩",
+                "5 防御锋刃"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "大锤",
+                "1 横挥",
+                "2 蓄力变化：武",
+                "3 回旋攻击",
+                "4 铁虫回旋攻击",
+                "5 天地大冲撞"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "狩猎笛",
+                "1 敲打",
+                "2旋律模式：奏",
+                "3 下挥攻击连段",
+                "4 震打",
+                "5 滑弦冲击"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "斩击斧",
+                "1 突进斩",
+                "2 属性解放终结",
+                "3 斧：横扫斩",
+                "4 金刚连斧",
+                "5 斩击充能"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "盾斧",
+                "1 变形斩",
+                "2 高压属性斩",
+                "3 瓶追击",
+                "4 完全充能反击",
+                "5 变形前进"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "操虫棍",
+                "1 飞身跃入斩",
+                "2飞圆斩",
+                "3 跳跃突进斩",
+                "4 猎虫回归",
+                "5 铁虫丝跳跃"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "轻弩炮",
+                "1 前滚回避",
+                "2 装填",
+                "3 射击",
+                "4 扇旋跳跃",
+                "5 铁虫丝滑行"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "重弩炮",
+                "1 近身攻击",
+                "2 机关·狙击龙弹",
+                "3 蓄力射击",
+                "4 反制射击",
+                "5 铁虫丝任意行"
+              ],
+              "detail": false
+            },
+            {
+              "chips": [
+                "弓",
+                "1 蓄力步",
+                "2 刚射",
+                "3 近身攻击",
+                "4 弓息法",
+                "5 刚力挽弓"
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "完成「幻化唐伞」后解锁",
+          "desc": "完成「幻化唐伞」后替换对应位置的技能",
+          "items": [
+            {
+              "chips": [
+                "大剑",
+                "1 防御冲撞"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "太刀",
+                "4 樱花铁虫气刃斩"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "单手剑",
+                "1 滑行斩"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "双剑",
+                "1 鬼人空舞"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "长枪",
+                "2 盾牌冲锋"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "铳枪",
+                "4 地裂斩"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "大锤",
+                "4 冲刺破击"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "狩猎笛",
+                "2旋律模式：响"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "斩击斧",
+                "4 飞翔龙剑"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "盾斧",
+                "2 高压回填斩"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "操虫棍",
+                "2四连印斩"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "轻弩炮",
+                "4 扇旋移动"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "重弩炮",
+                "2 回复机关·狙击龙弹"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            },
+            {
+              "chips": [
+                "弓",
+                "1 闪身箭斩"
+              ],
+              "detail": false,
+              "jumpTo": "幻化唐伞"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "props",
+      "icon": "🎁",
+      "name": "道具系列：收集",
+      "desc": "收藏类道具，含木雕 / 木偶 / 服装 / 立轴",
+      "types": [
+        {
+          "name": "玩偶",
+          "desc": "木雕与木偶，挂在博古柜",
+          "items": [
+            {
+              "chips": [
+                "怨虎龙木雕",
+                "青熊兽木雕"
+              ],
+              "jumpTo": "废神社 手记全收集 合集向",
+              "note": "完成废神社手记全收集后获得",
+              "noteBelow": true
+            },
+            {
+              "name": "机关蛙模型",
+              "note": "杂货店抽奖获得",
+              "noteBelow": true
+            },
+            {
+              "name": "圆滚滚牙猎犬",
+              "note": "杂货店抽奖获得",
+              "noteBelow": true,
+              "detail": false
+            },
+            {
+              "name": "云羊鹿玩偶",
+              "note": "杂货店抽奖获得",
+              "noteBelow": true,
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "福木兔服装",
+          "desc": "福木兔的服装",
+          "items": [
+            {
+              "name": "吉祥如意",
+              "jumpTo": "百龙夜行，来袭",
+              "note": "完成「百龙夜行，来袭」后获得",
+              "noteBelow": true
+            },
+            {
+              "name": "炎火装束【喉轮】",
+              "note": "直接拥有",
+              "noteBelow": true,
+              "detail": false,
+              "jumpTo": ""
+            },
+            {
+              "name": "威武大铠",
+              "note": "完成「恶逆无道」后在炎火村 炼铁坊前找加工商刀幅获取",
+              "noteBelow": true,
+              "detail": false,
+              "jumpTo": "恶逆无道"
+            }
+          ]
+        },
+        {
+          "name": "立轴",
+          "desc": "挂轴类",
+          "items": [
+            {
+              "name": "立轴【长老】",
+              "note": "直接获得",
+              "noteBelow": true
+            },
+            {
+              "name": "立轴【知己画】",
+              "note": "直接购买；前置：与随从达到一定等级解锁",
+              "noteBelow": true,
+              "detail": false
+            },
+            {
+              "name": "立轴【怨虎龙图】",
+              "note": "完成「恶逆无道」后解锁",
+              "noteBelow": true,
+              "detail": false,
+              "jumpTo": "恶逆无道"
+            }
+          ]
+        },
+        {
+          "name": "随从装备",
+          "desc": "随从武具与卷轴，完成对应委托支线获得",
+          "items": [
+            {
+              "chips": [
+                "药刃卷轴",
+                "佯动卷轴"
+              ],
+              "jumpTo": "培育随从牙猎犬吧！",
+              "note": "完成「培育随从牙猎犬吧！」后获得",
+              "noteBelow": true
+            },
+            {
+              "chips": [
+                "守护伞"
+              ],
+              "jumpTo": "提供开发猎犬具的素材",
+              "note": "完成「提供开发猎犬具的素材」后获得",
+              "noteBelow": true
+            },
+            {
+              "chips": [
+                "大手里剑"
+              ],
+              "jumpTo": "帮忙量产猎犬具",
+              "note": "完成「帮忙量产猎犬具」后获得",
+              "noteBelow": true
+            }
+          ]
+        },
+        {
+          "name": "其他",
+          "desc": "其他报酬类道具",
+          "items": [
+            {
+              "chips": [
+                "追加潜水艇"
+              ],
+              "jumpTo": "用特产来促进异国文化交流",
+              "note": "完成「用特产来促进异国文化交流」后获得",
+              "noteBelow": true
+            }
+          ]
+        },
+        {
+          "name": "武器",
+          "desc": "任务奖励武器",
+          "items": [
+            {
+              "name": "传承太刀【无铭】I",
+              "note": "完成「恶逆无道」动画结束后自动获得",
+              "noteBelow": true,
+              "detail": false,
+              "jumpTo": "恶逆无道"
+            }
+          ]
+        },
+        {
+          "name": "图纸",
+          "desc": "与 NPC 对话获得",
+          "items": [
+            {
+              "name": "忍团子【睡蜜玉】",
+              "note": "集会所找茶点店店主点茶对话获取",
+              "noteBelow": true,
+              "detail": false,
+              "jumpTo": "恶逆无道"
+            },
+            {
+              "name": "糯米团盾斧猫杵",
+              "note": "炎火村集会所前找茶点店店员糯米团对话获取",
+              "noteBelow": true,
+              "detail": false,
+              "jumpTo": "恶逆无道"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dango",
+      "icon": "🍡",
+      "name": "团子系列：收集",
+      "desc": "按获得方式分类的团子清单",
+      "types": [
+        {
+          "name": "直接拥有",
+          "desc": "一开始就能用",
+          "items": [
+            {
+              "chips": [
+                "名产·炎火团子",
+                "糖掷大福",
+                "弹牙桃子大福",
+                "利落糯米团",
+                "坚豆糯米团",
+                "防御栗团子",
+                "药汤蒸团子",
+                "蜂蜜滴答团子"
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "每日团子",
+          "desc": "每日特供 / 概率刷新",
+          "items": [
+            {
+              "chips": [
+                "金团栗糯米团",
+                "名产·炎火团子",
+                "采采葡萄干团子",
+                "迸碎玫瑰团子",
+                "好运花生糯米团"
+              ],
+              "detail": false
+            }
+          ]
+        },
+        {
+          "name": "任务团子",
+          "desc": "备注：完成对应任务解锁",
+          "items": [
+            {
+              "chips": [
+                "健身苹果大福",
+                "饱腹菠萝糯米团",
+                "复活赏月团子",
+                "鸟抹茶团子",
+                "豆沙随从糯米团"
+              ],
+              "jumpTo": "幻化唐伞",
+              "target": "幻化唐伞系列团子",
+              "detail": false
+            },
+            {
+              "chips": [
+                "催眠薄荷大福",
+                "御龙海苔糯米团",
+                "健壮可可糯米团",
+                "火蛋团子",
+                "炎火水糯米团",
+                "雷山椒团子",
+                "冰河果子"
+              ],
+              "jumpTo": "山林武僧",
+              "target": "山林武僧系列团子",
+              "detail": false
+            },
+            {
+              "chips": [
+                "攀爬糯米团"
+              ],
+              "jumpTo": "“寻找丢失的货物”之卷",
+              "target": "「寻找丢失的货物」团子",
+              "detail": false
+            },
+            {
+              "chips": [
+                "好运花生糯米团"
+              ],
+              "jumpTo": "“恐怖的寻物！”之卷",
+              "target": "「恐怖的寻物！」团子",
+              "detail": false
+            },
+            {
+              "chips": [
+                "怨虎龙毅力团子"
+              ],
+              "jumpTo": "恶逆无道",
+              "detail": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medal",
+      "icon": "🎖️",
+      "name": "勋章系列：收集",
+      "desc": "完成特定任务获得的勋章",
+      "types": [
+        {
+          "name": "任务勋章",
+          "desc": "完成特定任务获得",
+          "items": [
+            {
+              "name": "炎火村护符",
+              "note": "完成「来复习一下狩猎的基础吧！」获得",
+              "noteBelow": true,
+              "detail": false,
+              "unlocks": [
+                {
+                  "text": "来自：来复习一下狩猎的基础吧！",
+                  "jump": "来复习一下狩猎的基础吧！"
+                }
+              ]
+            },
+            {
+              "name": "炎火村宝刀",
+              "note": "完成「恶逆无道」获得",
+              "noteBelow": true,
+              "detail": false,
+              "jumpTo": "恶逆无道"
+            }
+          ]
+        },
+        {
+          "name": "收集勋章",
+          "desc": "累计类成就",
+          "items": [
+            {
+              "name": "豪华的钱箱",
+              "note": "累计赚取 100 万金币获得",
+              "noteBelow": true,
+              "detail": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
