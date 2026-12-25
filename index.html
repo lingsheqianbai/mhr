@@ -1344,7 +1344,7 @@
             padding: 11px 12px 11px 0;
             min-height: 86px;
             cursor: pointer;
-            background: var(--mw-card-border);
+            background: var(--line);
             transition: background .16s, transform .16s;
             clip-path: polygon(0px var(--mw-cut), var(--mw-cut) 0px, calc(100% - var(--mw-cut)) 0px, 100% var(--mw-cut), 100% calc(100% - var(--mw-cut)), calc(100% - var(--mw-cut)) 100%, var(--mw-cut) 100%, 0px calc(100% - var(--mw-cut)));
         }
@@ -1542,6 +1542,79 @@
             body[data-game="mhr"] .mw-grid { grid-template-columns: 1fr; gap: 8px; }
             .mw-drawer { top: 0; max-width: 100vw; width: 100vw; }
             .mw-d-title { font-size: 21px; }
+        }
+
+    
+        /* ===== MHR 百科首页（简约奶油风 · 只借参考站的分栏卡片架构，不换配色） ===== */
+        body[data-game="mhr"] .sub-hero { padding-bottom: 14px; }
+        body[data-game="mhr"] .sub-hero-main h1 { font-size: 30px; }
+        body[data-game="mhr"] .sub-layout { display: block; margin-top: 14px; }
+        body[data-game="mhr"] .sub-side { display: none; }
+        body[data-game="mhr"] .sub-tabs { display: none; }
+        body[data-game="mhr"] .sub-main { min-width: 0; max-width: 100%; }
+
+        /* 百科首页：返回按钮 + 标题 + 分栏卡片 */
+        .mwhome { display: block; }
+        .mwhome-head {
+            display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+            padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 20px; flex-wrap: wrap;
+        }
+        .mwhome-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; margin: 0; }
+        .mwhome-head span { font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); letter-spacing: .08em; }
+        .mwhome-group { margin-bottom: 26px; }
+        .mwhome-group-title {
+            font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .12em;
+            color: var(--text-mid); text-transform: uppercase;
+            padding-bottom: 7px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .mwhome-group-title::after { content: ""; flex: 1; height: 1px; background: var(--rule-soft); }
+        .mwhome-cards {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 11px;
+        }
+        .mwhome-card {
+            position: relative; cursor: pointer; text-align: left;
+            padding: 14px 16px 13px; min-height: 96px;
+            background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px;
+            display: flex; flex-direction: column; justify-content: center; gap: 5px;
+            font-family: inherit; color: var(--text);
+            transition: border-color .16s, transform .16s, box-shadow .16s;
+        }
+        .mwhome-card::before, .mwhome-card::after {
+            content: ""; position: absolute; width: 8px; height: 8px;
+            border: 1px solid var(--line); opacity: .9; pointer-events: none;
+            transition: opacity .16s;
+        }
+        .mwhome-card::before { top: 5px; left: 5px; border-right: 0; border-bottom: 0; border-radius: 2px 0 0 0; }
+        .mwhome-card::after { bottom: 5px; right: 5px; border-left: 0; border-top: 0; border-radius: 0 0 2px 0; }
+        .mwhome-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.05); }
+        .mwhome-card:hover::before, .mwhome-card:hover::after { border-color: var(--ink); opacity: 1; }
+        .mwhome-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .mwhome-card-top { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding-right: 46px; }
+        .mwhome-card-top .ico { font-size: 18px; line-height: 1; flex: 0 0 auto; }
+        .mwhome-card-top .cnt { position: absolute; top: 12px; right: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--text-light); font-weight: 400; }
+        .mwhome-card-desc { font-size: 12px; color: var(--text-mid); line-height: 1.5; }
+        .mwhome-card-meta { font-size: 10.5px; font-family: var(--font-mono); color: var(--text-light); margin-top: 2px; }
+
+        /* 分类列表页头 */
+        .mwlist-top {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
+        }
+        body[data-game="mhr"] .mhr-sec-head { display: none; }
+        body[data-game="mhr"] .mhr-sec-body { padding-top: 0; }
+        .mwlist-back {
+            padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-card);
+            color: var(--text-mid); font-family: inherit; font-size: 12.5px; cursor: pointer;
+        }
+        .mwlist-back:hover { border-color: var(--ink); color: var(--ink); }
+        .mwlist-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; }
+        .mwlist-count { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); }
+
+        /* 分类列表的卡片：保留原有 .mw-card 切角风格，占位与筛选带统一 */
+        body[data-game="mhr"] .mw-filterbar {
+            background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
+            padding: 12px 14px 11px; margin-bottom: 14px;
         }
 
     </style>
@@ -2849,6 +2922,7 @@
 
                 const jumpToEntry = (name, openAfter) => {
                     if (!name) return;
+                    window.__mhrJumpToEntry = jumpToEntry;
                     const rec = findRecByJump(name);
                     const targetEl = findCardElForJump(name);
                     const typeTarget = [...document.querySelectorAll('#detailContent .mhr-type[data-typename]')].find(x => x.dataset.typename === name);
@@ -2932,6 +3006,8 @@
                     });
                 }
 
+                window.__mhrShowSection = __mhrShowSection;
+                window.__mhrActiveSi = __mhrActiveSi;
                 // Top toolbar global search (across all 9 sections, with relation expansion)
                 const mhrToolbar = document.getElementById('detailToolbar');
                 if (mhrToolbar) {
@@ -3283,6 +3359,144 @@
             }
         }
 
+
+        /* ===== MHR 百科首页：分栏卡片 → 点击进分类列表（架构借参考站，奶油简约风不变） ===== */
+        var MHR_HOME_GROUPS = [
+            { title: '基础与系统', ids: ['guide', 'field'] },
+            { title: '任务', ids: ['quest', 'story'] },
+            { title: '收集与装备', ids: ['title', 'skill', 'props'] },
+            { title: '随从与生活', ids: ['dango', 'medal'] }
+        ];
+        var MHR_CARD_ICON = {
+            guide: '📖', quest: '📋', field: '🗺️', title: '🏅',
+            story: '🎬', skill: '⚔️', props: '🎁', dango: '🍡', medal: '🎖️'
+        };
+
+        function renderMhrHome(sections, onPick) {
+            var byId = {};
+            sections.forEach(function (s) { byId[s.id] = s; });
+            var groupsHtml = MHR_HOME_GROUPS.map(function (grp) {
+                var cards = grp.ids.map(function (sid) {
+                    var s = byId[sid];
+                    if (!s) return '';
+                    var types = s.types || [];
+                    var count = types.reduce(function (acc, t) {
+                        return acc + (t.items || []).reduce(function (a, it) {
+                            return a + ((Array.isArray(it.chips) && it.chips.length) ? it.chips.length : 1);
+                        }, 0);
+                    }, 0);
+                    var icon = s.icon || MHR_CARD_ICON[sid] || '📁';
+                    var desc = s.desc || '';
+                    return '<button type="button" class="mwhome-card" data-si="' + sections.indexOf(s) + '">' +
+                        '<span class="mwhome-card-top"><span class="ico">' + icon + '</span>' +
+                        '<span>' + escapeHtml(s.name || s.title || '') + '</span>' +
+                        '<span class="cnt">' + count + ' 条</span></span>' +
+                        (desc ? '<span class="mwhome-card-desc">' + escapeHtml(desc) + '</span>' : '') +
+                        '<span class="mwhome-card-meta">' + types.length + ' 个分组 · 点击查看</span>' +
+                        '</button>';
+                }).join('');
+                return '<section class="mwhome-group"><div class="mwhome-group-title">' + escapeHtml(grp.title) + '</div>' +
+                    '<div class="mwhome-cards">' + cards + '</div></section>';
+            }).join('');
+
+            var host = document.getElementById('detailContent');
+            host.innerHTML = '<div class="mwhome">' +
+                '<div class="mwhome-head"><h2>百科数据</h2><span>ENCYCLOPEDIA · ' + sections.length + ' 个系列</span></div>' +
+                groupsHtml + '</div>';
+            host.querySelectorAll('.mwhome-card').forEach(function (btn) {
+                btn.addEventListener('click', function () { onPick(parseInt(btn.dataset.si, 10)); });
+            });
+        }
+
+        var __mhrSections = null;
+        var __mhrGame = null;
+        var __mhrActiveSi = -1;
+        var __mhrPosts = [];
+
+        function __mhrShowHome() {
+            __mhrActiveSi = -1;
+            var toolbar = document.getElementById('detailToolbar');
+            if (toolbar) toolbar.innerHTML = '';
+            var tabs = document.getElementById('subTabs');
+            if (tabs) tabs.innerHTML = '';
+            renderMhrHome(__mhrSections || [], function (si) { __mhrShowSection(si); });
+            document.querySelector('.view').scrollTop = 0;
+        }
+
+        async function __mhrShowSection(si) {
+            __mhrActiveSi = si;
+            window.__mhrActiveSi = si;
+            var toolbar = document.getElementById('detailToolbar');
+            if (toolbar) toolbar.innerHTML = '';
+            var tabs = document.getElementById('subTabs');
+            if (tabs) tabs.innerHTML = '';
+            await loadGameDetail(__mhrGame);
+            setupSubTabs(__mhrGame.id, __mhrPosts);
+            // setupSubTabs activates section 0 by default; force our target section AFTER it
+            var sec = document.querySelector('#detailContent .mhr-sec[data-si="' + si + '"]');
+            if (typeof window.__subActivateMhr === 'function') window.__subActivateMhr(si);
+            else if (sec) sec.classList.add('open');
+            var body = document.getElementById('detailContent');
+            var top = document.createElement('div');
+            top.className = 'mwlist-top';
+            var name = sec && sec.querySelector('.mhr-sec-title') ? sec.querySelector('.mhr-sec-title').firstChild.textContent : '';
+            var count = sec && sec.querySelector('.mhr-sec-count') ? sec.querySelector('.mhr-sec-count').textContent : '';
+            top.innerHTML = '<button type="button" class="mwlist-back">← 返回百科首页</button>' +
+                '<h2 class="mwlist-title">' + escapeHtml(name) + '</h2>' +
+                '<span class="mwlist-count">' + escapeHtml(count) + '</span>';
+            top.querySelector('.mwlist-back').addEventListener('click', __mhrShowHome);
+            body.insertBefore(top, body.firstChild);
+            // Rebuild the cross-section global search bar (loadGameDetail recreated it)
+            __mhrBindGlobalSearch();
+            document.querySelector('.view').scrollTop = 0;
+        }
+
+        function __mhrBindGlobalSearch() {
+            var mhrToolbar = document.getElementById('detailToolbar');
+            if (!mhrToolbar || !__mhrSections) return;
+            var idx = [];
+            __mhrSections.forEach(function (sec, si) {
+                (sec.types || []).forEach(function (t) {
+                    (t.items || []).forEach(function (it) {
+                        var chips = (it.chips || []).map(function (c) { return (c && typeof c === 'object') ? (c.name || '') : String(c || ''); }).filter(Boolean);
+                        var key = it.target || (chips.length ? chips.join('、') : (it.name || ''));
+                        if (!key) return;
+                        var label = chips.length && !it.name ? (chips.length > 3 ? chips[0] + ' 等 ' + chips.length + ' 项' : chips.join(' / ')) : (it.name || chips.join('、'));
+                        idx.push({ key: key, si: si, text: (label + ' ' + key + ' ' + chips.join(' ') + ' ' + (it.note || '') + ' ' + (it.require || '') + ' ' + (t.name || '') + ' ' + (it.tags || []).join(' ')).toLowerCase() });
+                    });
+                });
+            });
+            mhrToolbar.innerHTML = '<div class="mhr-global"><input type="text" id="mhrGlobalInput" placeholder="全站百科搜索：任务 / 称号 / 道具 / 前置 / 报酬…" autocomplete="off"><div class="mhr-global-results" id="mhrGlobalResults"></div></div>';
+            var gin = document.getElementById('mhrGlobalInput');
+            var gbox = document.getElementById('mhrGlobalResults');
+            function render() {
+                var q = gin.value.trim().toLowerCase();
+                if (!q) { gbox.classList.remove('on'); gbox.innerHTML = ''; return; }
+                var hits = idx.filter(function (x) { return x.text.indexOf(q) > -1; }).slice(0, 40);
+                if (!hits.length) { gbox.innerHTML = '<div class="mgr-empty">没有匹配的内容</div>'; gbox.classList.add('on'); return; }
+                gbox.innerHTML = hits.map(function (x) {
+                    return '<button type="button" class="mgr-item" data-key="' + escapeHtml(x.key) + '" data-si="' + x.si + '"><span>' + escapeHtml(x.key) + '</span><span class="mgr-where">' + escapeHtml((__mhrSections[x.si].name || '').replace('系列：收集', '')) + '</span></button>';
+                }).join('');
+                gbox.classList.add('on');
+            }
+            gin.addEventListener('input', render);
+            gin.addEventListener('focus', render);
+            gbox.addEventListener('click', function (e) {
+                var b = e.target.closest('.mgr-item');
+                if (!b) return;
+                var si = parseInt(b.dataset.si, 10), key = b.dataset.key;
+                gbox.classList.remove('on');
+                if (window.__mhrActiveSi !== si) {
+                    __mhrShowSection(si).then(function () { setTimeout(function () { if (typeof window.__mhrJumpToEntry === 'function') window.__mhrJumpToEntry(key, true); }, 80); });
+                } else if (typeof window.__mhrJumpToEntry === 'function') {
+                    window.__mhrJumpToEntry(key, true);
+                }
+            });
+        }
+
+        window.__mhrShowSection = __mhrShowSection;
+        window.__mhrShowHome = __mhrShowHome;
+
         (async function initSubsite() {
             var id = document.body.dataset.game;
             var hero = document.getElementById('subHero');
@@ -3294,13 +3508,19 @@
                 ]);
                 const list = res.ok ? await res.json() : [];
                 const game = list.find(function (g) { return g.id === id; }) || { id: id, name: id, description: '', icon: '🎮' };
+                __mhrGame = game;
+                __mhrPosts = posts;
                 hero.innerHTML = renderSubHero(game);
-                await loadGameDetail(game);
+                const mhrRes = await fetch('data/MHR/tasks.json').catch(() => null);
+                const mhrData = mhrRes && mhrRes.ok ? await mhrRes.json() : null;
+                __mhrSections = (mhrData && mhrData.sections) ? mhrData.sections : [];
+                __mhrShowHome();
                 setupSubTabs(id, posts);
             } catch (err) {
                 content.innerHTML = '<div class="empty-tip">加载失败</div>';
             }
         })();
+
 
 </script>
 <!-- 51.la site analytics -->
