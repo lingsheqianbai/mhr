@@ -445,7 +445,7 @@
             },
             {
               "name": "恶逆无道",
-              "url": "",
+              "url": "https://www.bilibili.com/video/BV19Ksy6VEGi/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
               "star": 5,
               "tags": [
                 "精选",
@@ -537,6 +537,45 @@
               "name": "灼热大战",
               "url": "",
               "star": 5
+            },
+            {
+              "name": "泥土隐者",
+              "url": "",
+              "star": 6,
+              "tags": [
+                "紧急",
+                "突破"
+              ]
+            },
+            {
+              "name": "彷徨的雪鬼兽",
+              "url": "",
+              "star": 6
+            },
+            {
+              "name": "轰鸣声",
+              "url": "",
+              "star": 6
+            },
+            {
+              "name": "扭曲的欲望",
+              "url": "",
+              "star": 6
+            },
+            {
+              "name": "废神社试胆",
+              "url": "",
+              "star": 6
+            },
+            {
+              "name": "电光雷鸣，梦幻泡影",
+              "url": "",
+              "star": 6
+            },
+            {
+              "name": "天空王者，大地暴君",
+              "url": "",
+              "star": 6
             }
           ]
         },
@@ -570,13 +609,13 @@
           "name": "委托支线任务",
           "items": [
             {
-              "name": "给村庄普贤跑腿",
+              "name": "给村长普贤跑腿",
               "url": "https://www.bilibili.com/video/BV16ixX6UEy5/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
-              "note": "报酬：回复药",
+              "note": "报酬：回复药×10",
               "rewardTypes": [
                 "道具"
               ],
-              "require": "完成训练任务后解锁（所有委托支线的起源）"
+              "require": "到达村★1或集会所★1、至少完成过一次任务"
             },
             {
               "name": "培育随从牙猎犬吧！",
@@ -631,6 +670,24 @@
               "url": "https://www.bilibili.com/video/BV1BXWG6ZEuy/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
               "require": "可承接村庄 4★ 任务后解锁",
               "note": "报酬：大手里剑"
+            },
+            {
+              "name": "“秘方是打瞌睡？”之卷",
+              "url": "",
+              "note": "报酬：稳健团子",
+              "rewardTypes": [
+                "团子"
+              ],
+              "require": "恶逆无道"
+            },
+            {
+              "name": "“用蛋制作的新品兔团子！”之卷",
+              "url": "",
+              "note": "报酬：樱花醉大福",
+              "rewardTypes": [
+                "团子"
+              ],
+              "require": "恶逆无道"
             }
           ]
         },
@@ -641,6 +698,10 @@
             {
               "name": "特别许可测验·其一",
               "url": "https://www.bilibili.com/video/BV1aiW86YEym/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "特别许可测验·其二",
+              "url": ""
             }
           ]
         },
@@ -685,15 +746,19 @@
             },
             {
               "name": "奔跑于废神社的毒狗龙王",
-              "url": ""
+              "url": "https://www.bilibili.com/video/BV18xWd6KEqe/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
             },
             {
               "name": "蜂蜜争夺战！",
-              "url": ""
+              "url": "https://www.bilibili.com/video/BV1xYWd6hESq/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
             },
             {
               "name": "还废神社以夜晚的宁静",
-              "url": ""
+              "url": "https://www.bilibili.com/video/BV1xYWd6hE9b/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
+            },
+            {
+              "name": "【最近成为话题的麻烦家伙】",
+              "url": "https://www.bilibili.com/video/BV14YWd6hE7L/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0"
             }
           ]
         },
@@ -703,7 +768,7 @@
           "items": [
             {
               "name": "鲸吞力士",
-              "url": "",
+              "url": "https://www.bilibili.com/video/BV1gxWd6TE4A/?share_source=copy_web&vd_source=1495e3db97f679fb6930b30dec5b0de0",
               "tags": [
                 "精选",
                 "紧急",
@@ -751,6 +816,38 @@
               "tags": [
                 "精选"
               ]
+            },
+            {
+              "name": "百龙夜行，来袭",
+              "url": "",
+              "tags": [
+                "紧急",
+                "突破"
+              ]
+            },
+            {
+              "name": "回头一看是岩龙",
+              "url": ""
+            },
+            {
+              "name": "成为女王的方法",
+              "url": ""
+            },
+            {
+              "name": "我也是冠突龙？",
+              "url": ""
+            },
+            {
+              "name": "皮·皮·皮！",
+              "url": ""
+            },
+            {
+              "name": "兔与蛙的相扑练习",
+              "url": ""
+            },
+            {
+              "name": "水之兽与火之龙",
+              "url": ""
             }
           ]
         },

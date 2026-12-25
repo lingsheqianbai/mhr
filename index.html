@@ -2742,6 +2742,7 @@
                         const typeHit = q && typeName.indexOf(q) > -1;
                         let hit = 0;
                         tc.querySelectorAll('.mhr-item').forEach(el => {
+                            if (el.dataset.presetHidden === '1') { el.style.display = 'none'; return; }
                             const okQ = !q || typeHit || (el.dataset.name || '').indexOf(q) > -1 || (el.dataset.star && (q === el.dataset.star || q === '★' + el.dataset.star));
                             let okF = true;
                             for (const f of filters) {
@@ -3386,7 +3387,8 @@
                 { sid: 'quest', title: '自由支线任务', icon: '🧭', desc: '想接就接的自由支线',
                   types: ['自由支线任务'] },
                 { sid: 'quest', title: '村庄任务', icon: '🏘️', desc: '炎火村主线与村庄委托',
-                  types: ['村庄任务'] },
+                  types: ['村庄任务'],
+                  star: [1, 2, 3, 4, 5] },
                 { sid: 'quest', title: '集会所任务', icon: '🏛️', desc: '下位 → 上位集会所任务',
                   types: ['集会所一星任务', '集会所二星任务', '集会所三星任务', '集会所四星任务', '集会所五星任务',
                           '集会所六星任务', '集会所七星任务'] },
@@ -3427,7 +3429,7 @@
                     var spec = typeof item === 'string'
                         ? { si: (grp.ids || []).indexOf(item), sid: item }
                         : { si: sections.findIndex(function (s) { return s.id === item.sid; }), sid: item.sid,
-                            title: item.title, desc: item.desc, icon: item.icon, types: item.types };
+                            title: item.title, desc: item.desc, icon: item.icon, types: item.types, star: item.star };
                     var s = byId[spec.sid];
                     if (!s || spec.si < 0) return '';
                     var types = (spec.types && spec.types.length)
@@ -3444,6 +3446,7 @@
                     var meta = count ? (types.length + ' 个分组 · 点击查看') : '数据待补充 · 点击查看';
                     return '<button type="button" class="mwhome-card" data-si="' + spec.si + '"' +
                         (spec.types ? ' data-presets="' + escapeHtml(spec.types.join('|')) + '"' : '') +
+                        (spec.star ? ' data-stars="' + escapeHtml(spec.star.join('|')) + '"' : '') +
                         ' data-title="' + escapeHtml(title) + '">' +
                         '<span class="mwhome-card-top"><span class="ico">' + icon + '</span>' +
                         '<span>' + escapeHtml(title) + '</span>' +
@@ -3463,7 +3466,8 @@
             host.querySelectorAll('.mwhome-card').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var presets = btn.dataset.presets ? btn.dataset.presets.split('|') : null;
-                    onPick(parseInt(btn.dataset.si, 10), presets, btn.dataset.title || '');
+                    var stars = btn.dataset.stars ? btn.dataset.stars.split('|') : null;
+                    onPick(parseInt(btn.dataset.si, 10), presets, btn.dataset.title || '', stars);
                 });
             });
         }
@@ -3479,11 +3483,11 @@
             if (toolbar) toolbar.innerHTML = '';
             var tabs = document.getElementById('subTabs');
             if (tabs) tabs.innerHTML = '';
-            renderMhrHome(__mhrSections || [], function (si, presets, title) { __mhrShowSection(si, presets, title); });
+            renderMhrHome(__mhrSections || [], function (si, presets, title, stars) { __mhrShowSection(si, presets, title, stars); });
             document.querySelector('.view').scrollTop = 0;
         }
 
-        async function __mhrShowSection(si, presets, presetTitle) {
+        async function __mhrShowSection(si, presets, presetTitle, presetStars) {
             __mhrActiveSi = si;
             window.__mhrActiveSi = si;
             var toolbar = document.getElementById('detailToolbar');
@@ -3509,18 +3513,29 @@
             __mhrBindGlobalSearch();
             if (presets && presets.length && sec) {
                 var wanted = presets.map(function (t) { return t.toLowerCase(); });
+                var wantStars = presetStars ? presetStars.map(String) : null;
                 var typeNodes = [].slice.call(sec.querySelectorAll('.mhr-type[data-typename]'));
                 var shown = 0, activeTypes = [];
                 typeNodes.forEach(function (node) {
                     var keep = wanted.indexOf((node.dataset.name || '').toLowerCase()) > -1;
                     node.dataset.presetHidden = keep ? '' : '1';
                     node.style.display = keep ? '' : 'none';
-                    if (keep) { shown += node.querySelectorAll('.mhr-item').length; activeTypes.push(node); }
+                    if (keep) { activeTypes.push(node); }
+                });
+                var starKeys = [];
+                activeTypes.forEach(function (node) {
+                    node.querySelectorAll('.mhr-item').forEach(function (el) {
+                        var keepStar = !wantStars || wantStars.indexOf(String(el.dataset.star || '')) > -1;
+                        el.dataset.presetHidden = keepStar ? '' : '1';
+                        el.style.display = keepStar ? '' : 'none';
+                        if (keepStar) shown++;
+                    });
                 });
                 // 按本卡实际命中的分组重算标签/星级筛选（没有的就不显示）
                 var tagCount = {}, rtCount = {}, starCount = {};
                 activeTypes.forEach(function (node) {
                     node.querySelectorAll('.mhr-item').forEach(function (el) {
+                        if (el.dataset.presetHidden === '1') return;
                         (el.dataset.tags || '').split(' ').filter(Boolean).forEach(function (tg) { tagCount[tg] = (tagCount[tg] || 0) + 1; });
                         (el.dataset.rt || '').split(' ').filter(Boolean).forEach(function (rt) { rtCount[rt] = (rtCount[rt] || 0) + 1; });
                         if (el.dataset.star) starCount[el.dataset.star] = (starCount[el.dataset.star] || 0) + 1;
@@ -3528,7 +3543,7 @@
                 });
                 var tagKeys = ['紧急', '突破', '精选'].concat(Object.keys(tagCount)).filter(function (k, i, a) { return tagCount[k] && a.indexOf(k) === i; });
                 var rtKeys = Object.keys(rtCount).sort(function (a, b) { return rtCount[b] - rtCount[a]; });
-                var starKeys = Object.keys(starCount).map(Number).sort(function (a, b) { return a - b; });
+                starKeys = Object.keys(starCount).map(Number).sort(function (a, b) { return a - b; });
                 var tagBox = sec.querySelector('.mhr-chips[data-fgroup="tag"]');
                 if (tagBox) {
                     if (tagKeys.length || rtKeys.length) {
