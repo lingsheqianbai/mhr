@@ -871,7 +871,8 @@
                     ["特制团子券", 1, 100, 50, 5]
                   ]
                 ]
-              ]
+              ],
+              "note": "报酬：攀爬糯米团"
             },
             {
               "name": "击退无脸怪物？",
@@ -1414,7 +1415,8 @@
                     ["特制团子券", 1, 100, 50, 5]
                   ]
                 ]
-              ]
+              ],
+              "note": "报酬：好运花生糯米团"
             },
             {
               "name": "医生孤独的毒研究",
@@ -1869,7 +1871,8 @@
                     ["特制团子券", 1, 100, 50, 5]
                   ]
                 ]
-              ]
+              ],
+              "note": "报酬：稳健团子"
             },
             {
               "name": "酥麻or安眠？",
@@ -2453,7 +2456,8 @@
               "qtypeColor": "",
               "srcId": 1,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★1或集会所★1", "至少完成过一次任务"]
             },
             {
               "name": "培育随从牙猎犬吧！",
@@ -2472,7 +2476,17 @@
               "rewardEffects": ["获得药刃卷轴", "获得佯动卷轴"],
               "srcId": 37,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-development"
+              "questCategory": "buddy-development",
+              "sideRequirements": ["到达村★2或集会所★2"],
+              "objectiveText": "牙猎犬升至Lv5以上",
+              "rewardEffectDetails": [
+                {
+                  "text": "获得药刃卷轴"
+                },
+                {
+                  "text": "获得佯动卷轴"
+                }
+              ]
             },
             {
               "name": "“寻找丢失的货物”之卷",
@@ -2553,7 +2567,13 @@
               "rewardEffects": ["获得守护伞"],
               "srcId": 34,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★3或集会所★3"],
+              "rewardEffectDetails": [
+                {
+                  "text": "获得守护伞"
+                }
+              ]
             },
             {
               "name": "环境生物：石守蜥蜴",
@@ -2579,7 +2599,9 @@
               "qtypeColor": "",
               "srcId": 18,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["到达村★3"],
+              "objectiveText": "拍摄石守蜥蜴的照片"
             },
             {
               "name": "“恐怖的寻物！”之卷",
@@ -2658,7 +2680,13 @@
               "rewardEffects": ["追加潜水艇"],
               "srcId": 8,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["到达村★3或集会所★3"],
+              "rewardEffectDetails": [
+                {
+                  "text": "追加潜水艇"
+                }
+              ]
             },
             {
               "name": "帮忙量产猎犬具",
@@ -2689,7 +2717,13 @@
               "rewardEffects": ["获得大手里剑"],
               "srcId": 35,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★4或集会所★4"],
+              "rewardEffectDetails": [
+                {
+                  "text": "获得大手里剑"
+                }
+              ]
             },
             {
               "name": "“秘方是打瞌睡？”之卷",
@@ -2759,7 +2793,14 @@
               "rewardEffects": ["追加樱花醉大福"],
               "srcId": 3,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["到达村★5"],
+              "rewardEffectDetails": [
+                {
+                  "text": "追加樱花醉大福",
+                  "items": ["樱花醉大福"]
+                }
+              ]
             },
             {
               "name": "“浓郁黏稠的兔团子？”之卷",
@@ -2787,7 +2828,14 @@
               "rewardEffects": ["追加小动物团子"],
               "srcId": 2,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达集会所★5"],
+              "rewardEffectDetails": [
+                {
+                  "text": "追加小动物团子",
+                  "items": ["小动物团子"]
+                }
+              ]
             },
             {
               "name": "“良药兔团子苦口？”之卷",
@@ -2815,7 +2863,14 @@
               "rewardEffects": ["升级药汤蒸团子"],
               "srcId": 4,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达集会所★6"],
+              "rewardEffectDetails": [
+                {
+                  "text": "升级药汤蒸团子",
+                  "items": ["秘药汤蒸团子"]
+                }
+              ]
             },
             {
               "name": "“超级美味的高级蛋！”之卷",
@@ -2837,7 +2892,14 @@
               "rewardEffects": ["追加有备无患草莓团子"],
               "srcId": 5,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["到达集会所★6"],
+              "rewardEffectDetails": [
+                {
+                  "text": "追加有备无患草莓团子",
+                  "items": ["有备无患草莓团子"]
+                }
+              ]
             },
             {
               "name": "福木兔是宣传队长？",
@@ -2852,7 +2914,14 @@
               "rewardEffects": ["获得调皮庙会"],
               "srcId": 7,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["到达村★6或集会所★4"],
+              "objectiveText": "拍摄福木兔的照片",
+              "rewardEffectDetails": [
+                {
+                  "text": "获得调皮庙会"
+                }
+              ]
             },
             {
               "name": "用特产来刺激交易",
@@ -2886,7 +2955,13 @@
               "rewardEffects": ["追加潜水艇"],
               "srcId": 9,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["到达村★6或集会所★6"],
+              "rewardEffectDetails": [
+                {
+                  "text": "追加潜水艇"
+                }
+              ]
             },
             {
               "name": "废神社的辅助营地・确保安全",
@@ -2901,7 +2976,16 @@
               "rewardEffects": ["解锁废神社的辅助营地"],
               "srcId": 10,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["到达村★1或集会所★1", "解锁辅助营地「废神社的辅助营地」"],
+              "objectiveText": "在废神社讨伐8头镰鼬龙",
+              "mapId": 1,
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁废神社的辅助营地",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "冰封群岛的辅助营地・确保安全",
@@ -2916,7 +3000,16 @@
               "rewardEffects": ["解锁冰封群岛的辅助营地1"],
               "srcId": 11,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["到达村★2或集会所★1", "解锁辅助营地「冰封群岛的辅助营地1」"],
+              "objectiveText": "在冰封群岛讨伐8头变形幼冰鲨",
+              "mapId": 4,
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁冰封群岛的辅助营地1",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "冰封群岛的辅助营地・筹措材料",
@@ -2944,7 +3037,14 @@
               "rewardEffects": ["解锁冰封群岛的辅助营地2"],
               "srcId": 12,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★2或集会所★1", "解锁辅助营地「冰封群岛的辅助营地2」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁冰封群岛的辅助营地2",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "水没林的辅助营地・确保安全",
@@ -2959,7 +3059,16 @@
               "rewardEffects": ["解锁水没林的辅助营地"],
               "srcId": 13,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["到达村★3或集会所★2", "解锁辅助营地「水没林的辅助营地」"],
+              "objectiveText": "在水没林讨伐8头毒狗龙",
+              "mapId": 3,
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁水没林的辅助营地",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "沙原的辅助营地・确保安全",
@@ -2974,7 +3083,16 @@
               "rewardEffects": ["解锁沙原的辅助营地1"],
               "srcId": 14,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["到达村★3或集会所★2", "解锁辅助营地「沙原的辅助营地1」"],
+              "objectiveText": "在沙原讨伐8头冠突龙",
+              "mapId": 2,
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁沙原的辅助营地1",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "沙原的辅助营地・筹措材料",
@@ -3002,7 +3120,14 @@
               "rewardEffects": ["解锁沙原的辅助营地2"],
               "srcId": 15,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★3或集会所★2", "解锁辅助营地「沙原的辅助营地2」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁沙原的辅助营地2",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "熔岩洞的辅助营地・确保安全",
@@ -3017,7 +3142,16 @@
               "rewardEffects": ["解锁熔岩洞的辅助营地1"],
               "srcId": 16,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["到达村★4或集会所★3", "解锁辅助营地「熔岩洞的辅助营地1」"],
+              "objectiveText": "在熔岩洞讨伐8头熔岩兽",
+              "mapId": 5,
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁熔岩洞的辅助营地1",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "熔岩洞的辅助营地・筹措材料",
@@ -3045,7 +3179,14 @@
               "rewardEffects": ["解锁熔岩洞的辅助营地2"],
               "srcId": 17,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★4或集会所★3", "解锁辅助营地「熔岩洞的辅助营地2」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁熔岩洞的辅助营地2",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "环境生物・发现20只！",
@@ -3067,7 +3208,9 @@
               ],
               "srcId": 19,
               "sourceKind": "side-quest",
-              "questCategory": "endemic-life"
+              "questCategory": "endemic-life",
+              "sideRequirements": ["到达村★5"],
+              "objectiveText": "发现20只环境生物"
             },
             {
               "name": "环境生物・发现30只！",
@@ -3089,7 +3232,9 @@
               ],
               "srcId": 20,
               "sourceKind": "side-quest",
-              "questCategory": "endemic-life"
+              "questCategory": "endemic-life",
+              "sideRequirements": ["到达集会所★4"],
+              "objectiveText": "发现30只环境生物"
             },
             {
               "name": "灵感来自漂亮的东西",
@@ -3104,7 +3249,15 @@
               "rewardEffects": ["剑斧折纸【樱云】Ⅰ（做法）"],
               "srcId": 21,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["到达村★6或集会所★3"],
+              "objectiveText": "捕获1头泡狐龙",
+              "rewardEffectDetails": [
+                {
+                  "text": "剑斧折纸【樱云】Ⅰ（做法）",
+                  "items": ["剑斧折纸【樱云】Ⅰ"]
+                }
+              ]
             },
             {
               "name": "大笔挥毫大作",
@@ -3132,7 +3285,14 @@
               "rewardEffects": ["狩猎笔【跳跃】Ⅰ（做法）"],
               "srcId": 22,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达集会所★6"],
+              "rewardEffectDetails": [
+                {
+                  "text": "狩猎笔【跳跃】Ⅰ（做法）",
+                  "items": ["狩猎笔【跳跃】Ⅰ"]
+                }
+              ]
             },
             {
               "name": "喷气的狸兽",
@@ -3147,7 +3307,15 @@
               "rewardEffects": ["狸兽草笛Ⅰ（做法）"],
               "srcId": 23,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["到达村★6或集会所★3"],
+              "objectiveText": "拍摄正在释放气体的狸兽",
+              "rewardEffectDetails": [
+                {
+                  "text": "狸兽草笛Ⅰ（做法）",
+                  "items": ["狸兽草笛Ⅰ"]
+                }
+              ]
             },
             {
               "name": "请多关照伞店的新商品",
@@ -3175,7 +3343,14 @@
               "rewardEffects": ["忍伞【吞龙】Ⅰ（做法）"],
               "srcId": 24,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★6或集会所★3"],
+              "rewardEffectDetails": [
+                {
+                  "text": "忍伞【吞龙】Ⅰ（做法）",
+                  "items": ["忍伞【吞龙】Ⅰ"]
+                }
+              ]
             },
             {
               "name": "丸鸟的蛋是发明之母？",
@@ -3197,7 +3372,14 @@
               "rewardEffects": ["卵锤Ⅰ（做法）"],
               "srcId": 25,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["到达集会所★4"],
+              "rewardEffectDetails": [
+                {
+                  "text": "卵锤Ⅰ（做法）",
+                  "items": ["卵锤Ⅰ"]
+                }
+              ]
             },
             {
               "name": "给新手猎人的礼物",
@@ -3225,7 +3407,14 @@
               "rewardEffects": ["鹿角的弹弓（做法）"],
               "srcId": 26,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★6或集会所★3"],
+              "rewardEffectDetails": [
+                {
+                  "text": "鹿角的弹弓（做法）",
+                  "items": ["鹿角的弹弓Ⅰ"]
+                }
+              ]
             },
             {
               "name": "来自阳炎的考验",
@@ -3240,7 +3429,16 @@
               "rewardEffects": ["忍者刀Ⅰ（做法）"],
               "srcId": 27,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["解除集会所猎人等级上限"],
+              "objectiveText": "捕获1头上位怨虎龙",
+              "objectiveMinRank": "HR",
+              "rewardEffectDetails": [
+                {
+                  "text": "忍者刀Ⅰ（做法）",
+                  "items": ["忍者刀Ⅰ"]
+                }
+              ]
             },
             {
               "name": "谢礼是珍品竹笋",
@@ -3262,7 +3460,14 @@
               "rewardEffects": ["玉米炮Ⅰ（做法）"],
               "srcId": 28,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["到达集会所★5"],
+              "rewardEffectDetails": [
+                {
+                  "text": "玉米炮Ⅰ（做法）",
+                  "items": ["玉米炮Ⅰ"]
+                }
+              ]
             },
             {
               "name": "憧憬的神圣独角仙",
@@ -3284,7 +3489,14 @@
               "rewardEffects": ["七星大炮Ⅰ（做法）"],
               "srcId": 29,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["到达集会所★5"],
+              "rewardEffectDetails": [
+                {
+                  "text": "七星大炮Ⅰ（做法）",
+                  "items": ["七星大炮Ⅰ"]
+                }
+              ]
             },
             {
               "name": "酣睡的青熊兽",
@@ -3299,7 +3511,15 @@
               "rewardEffects": ["晚安熊Ⅰ（做法）"],
               "srcId": 30,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["到达村★6或集会所★3"],
+              "objectiveText": "拍摄睡着的青熊兽",
+              "rewardEffectDetails": [
+                {
+                  "text": "晚安熊Ⅰ（做法）",
+                  "items": ["晚安熊Ⅰ"]
+                }
+              ]
             },
             {
               "name": "捕获火龙呱～！",
@@ -3314,7 +3534,19 @@
               "rewardEffects": ["秩序细剑Ⅰ（做法）", "上古秘剑Ⅰ（做法）"],
               "srcId": 31,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["到达村★6或集会所★3"],
+              "objectiveText": "捕获1头火龙",
+              "rewardEffectDetails": [
+                {
+                  "text": "秩序细剑Ⅰ（做法）",
+                  "items": ["秩序细剑Ⅰ"]
+                },
+                {
+                  "text": "上古秘剑Ⅰ（做法）",
+                  "items": ["上古秘剑Ⅰ"]
+                }
+              ]
             },
             {
               "name": "村庄的得力承包人",
@@ -3329,7 +3561,27 @@
               "rewardEffects": ["倪泰表（做法）　※类型01用", "依巫（做法）　※类型02用", "倪泰里（做法）　※类型01用", "神凪（做法）　※类型02用"],
               "srcId": 32,
               "sourceKind": "side-quest",
-              "questCategory": "request-completion"
+              "questCategory": "request-completion",
+              "sideRequirements": ["到达村★5或集会所★3"],
+              "objectiveText": "完成8个委托支线任务",
+              "rewardEffectDetails": [
+                {
+                  "text": "倪泰表（做法）　※类型01用",
+                  "items": ["倪泰表【蒙面】", "倪泰表【上衣】", "倪泰表【手甲】", "倪泰表【腰卷】", "倪泰表【绑腿】"]
+                },
+                {
+                  "text": "依巫（做法）　※类型02用",
+                  "items": ["依巫【元结】", "依巫【白衣】", "依巫【花袖】", "依巫【腰卷】", "依巫【绯袴】"]
+                },
+                {
+                  "text": "倪泰里（做法）　※类型01用",
+                  "items": ["倪泰里【刚面】", "倪泰里【上衣】", "倪泰里【手甲】", "倪泰里【腰卷】", "倪泰里【绑腿】"]
+                },
+                {
+                  "text": "神凪（做法）　※类型02用",
+                  "items": ["神凪【元结】", "神凪【白衣】", "神凪【花袖】", "神凪【腰卷】", "神凪【绯袴】"]
+                }
+              ]
             },
             {
               "name": "热闹非凡！随从广场",
@@ -3344,7 +3596,19 @@
               "rewardEffects": ["忍猫首领（做法）", "游商之旅（做法）"],
               "srcId": 33,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-development"
+              "questCategory": "buddy-development",
+              "sideRequirements": ["到达村★5或集会所★3"],
+              "objectiveText": "随从雇用数达到15只",
+              "rewardEffectDetails": [
+                {
+                  "text": "忍猫首领（做法）",
+                  "items": ["首领的忍头巾", "首领的忍装束"]
+                },
+                {
+                  "text": "游商之旅（做法）",
+                  "items": ["游商的旅头巾", "游商的旅衣"]
+                }
+              ]
             },
             {
               "name": "支援随从牙猎犬的宣传远征",
@@ -3372,7 +3636,13 @@
               "rewardEffects": ["获得强骨牙"],
               "srcId": 36,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["到达村★5或集会所★5"],
+              "rewardEffectDetails": [
+                {
+                  "text": "获得强骨牙"
+                }
+              ]
             },
             {
               "name": "随从牙猎犬培育大师",
@@ -3387,7 +3657,17 @@
               "rewardEffects": ["获得重击卷轴", "获得不动卷轴"],
               "srcId": 38,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-development"
+              "questCategory": "buddy-development",
+              "sideRequirements": ["到达村★6或集会所★5"],
+              "objectiveText": "牙猎犬升至Lv15以上",
+              "rewardEffectDetails": [
+                {
+                  "text": "获得重击卷轴"
+                },
+                {
+                  "text": "获得不动卷轴"
+                }
+              ]
             },
             {
               "name": "牙猎犬武具，制作特训！",
@@ -3402,7 +3682,14 @@
               "rewardEffects": ["获得猛速卷轴"],
               "srcId": 39,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-development"
+              "questCategory": "buddy-development",
+              "sideRequirements": ["到达集会所★6"],
+              "objectiveText": "生产15种牙猎犬武具",
+              "rewardEffectDetails": [
+                {
+                  "text": "获得猛速卷轴"
+                }
+              ]
             },
             {
               "name": "牙猎犬武具，量产体制！",
@@ -3417,7 +3704,14 @@
               "rewardEffects": ["获得连击卷轴"],
               "srcId": 40,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-development"
+              "questCategory": "buddy-development",
+              "sideRequirements": ["到达集会所★7"],
+              "objectiveText": "生产20种牙猎犬武具",
+              "rewardEffectDetails": [
+                {
+                  "text": "获得连击卷轴"
+                }
+              ]
             },
             {
               "name": "大名盾蟹的可爱姿势？",
@@ -3439,7 +3733,10 @@
               ],
               "srcId": 101,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "与埃尔迦德的顽强猎人・芙兰交谈，领取她发放的大翔虫"],
+              "objectiveText": "拍摄大名盾蟹举起蟹爪的样子",
+              "objectiveMinRank": "MR"
             },
             {
               "name": "高尚的特命骑士的安眠计划",
@@ -3475,7 +3772,14 @@
               "rewardEffects": ["忍团子【睡蜜玉】绝（解锁强化）"],
               "srcId": 102,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "到达村★5或集会所★3后，与茶点店店主点茶交谈"],
+              "rewardEffectDetails": [
+                {
+                  "text": "忍团子【睡蜜玉】绝（解锁强化）",
+                  "items": ["忍团子【睡蜜玉】绝"]
+                }
+              ]
             },
             {
               "name": "向柔弱的她献上特级菇",
@@ -3505,7 +3809,14 @@
               "rewardEffects": ["熟睡熊・改（解锁强化）"],
               "srcId": 103,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "完成委托「酣睡的青熊兽」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "熟睡熊・改（解锁强化）",
+                  "items": ["熟睡熊・改"]
+                }
+              ]
             },
             {
               "name": "密林的辅助营地・确保安全",
@@ -3520,7 +3831,17 @@
               "rewardEffects": ["解锁密林的辅助营地"],
               "srcId": 104,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["解锁辅助营地「密林的辅助营地」"],
+              "objectiveText": "在密林讨伐8只盾蟹",
+              "objectiveMinRank": "MR",
+              "mapId": 12,
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁密林的辅助营地",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "强化活动！治疗篇",
@@ -3535,7 +3856,14 @@
               "rewardEffects": ["习得治愈四叶鸟之技"],
               "srcId": 105,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-quests"
+              "questCategory": "buddy-quests",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "与随从广场管理人道标初次交谈"],
+              "objectiveText": "与治疗型随从一起完成3次大师等级任务",
+              "rewardEffectDetails": [
+                {
+                  "text": "习得治愈四叶鸟之技"
+                }
+              ]
             },
             {
               "name": "强化活动！协助篇",
@@ -3550,7 +3878,14 @@
               "rewardEffects": ["习得属性攻击蒸气之技"],
               "srcId": 106,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-quests"
+              "questCategory": "buddy-quests",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "与随从广场管理人道标初次交谈"],
+              "objectiveText": "与协助型随从一起完成3次大师等级任务",
+              "rewardEffectDetails": [
+                {
+                  "text": "习得属性攻击蒸气之技"
+                }
+              ]
             },
             {
               "name": "强化活动！爆破手篇",
@@ -3565,7 +3900,14 @@
               "rewardEffects": ["习得定时大烟花之技"],
               "srcId": 107,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-quests"
+              "questCategory": "buddy-quests",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "与随从广场管理人道标初次交谈"],
+              "objectiveText": "与爆破手型随从一起完成3次大师等级任务",
+              "rewardEffectDetails": [
+                {
+                  "text": "习得定时大烟花之技"
+                }
+              ]
             },
             {
               "name": "强化活动！收集篇",
@@ -3580,7 +3922,14 @@
               "rewardEffects": ["习得机关抽签之技"],
               "srcId": 108,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-quests"
+              "questCategory": "buddy-quests",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "与随从广场管理人道标初次交谈"],
+              "objectiveText": "与收集型随从一起完成3次大师等级任务",
+              "rewardEffectDetails": [
+                {
+                  "text": "习得机关抽签之技"
+                }
+              ]
             },
             {
               "name": "强化活动！战斗篇",
@@ -3595,7 +3944,14 @@
               "rewardEffects": ["习得猫式强化演奏之技"],
               "srcId": 109,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-quests"
+              "questCategory": "buddy-quests",
+              "sideRequirements": ["完成任务 大师★1 「拦路的河童蛙」", "与随从广场管理人道标初次交谈"],
+              "objectiveText": "与战斗型随从一起完成3次大师等级任务",
+              "rewardEffectDetails": [
+                {
+                  "text": "习得猫式强化演奏之技"
+                }
+              ]
             },
             {
               "name": "组合的妙招",
@@ -3631,7 +3987,14 @@
               "rewardEffects": ["忍伞【散龙】（解锁强化）"],
               "srcId": 111,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★2 「自投蛮颚龙」", "完成委托「请多关照伞店的新商品」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "忍伞【散龙】（解锁强化）",
+                  "items": ["忍伞【散龙】"]
+                }
+              ]
             },
             {
               "name": "赏月夜的白兔兽",
@@ -3654,7 +4017,16 @@
               "rewardEffects": ["捣糯米团盾斧猫臼・改（解锁强化）"],
               "srcId": 112,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★2 「自投蛮颚龙」", "到达村★5或集会所★3后，与茶点店店员糯米团交谈"],
+              "objectiveText": "捕获1头大师等级的白兔兽",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "捣糯米团盾斧猫臼・改（解锁强化）",
+                  "items": ["捣糯米团盾斧猫臼・改"]
+                }
+              ]
             },
             {
               "name": "挑战开发猎犬具！",
@@ -3676,7 +4048,13 @@
               "rewardEffects": ["获得铁虫猎犬具"],
               "srcId": 113,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★2 「自投蛮颚龙」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "获得铁虫猎犬具"
+                }
+              ]
             },
             {
               "name": "华丽喷火的搭档",
@@ -3699,7 +4077,16 @@
               "rewardEffects": ["狸兽笛中笛・改（解锁强化）"],
               "srcId": 114,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★2 「绯色天狗参拜神社」", "完成委托「喷气的狸兽」并领取报酬"],
+              "objectiveText": "捕获1头绯天狗兽",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "狸兽笛中笛・改（解锁强化）",
+                  "items": ["狸兽笛中笛・改"]
+                }
+              ]
             },
             {
               "name": "寻求理想中的素材",
@@ -3729,7 +4116,14 @@
               "rewardEffects": ["牙猎长嚎・改（解锁强化）"],
               "srcId": 115,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★2 「自投蛮颚龙」", "持有道具「随从票券」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "牙猎长嚎・改（解锁强化）",
+                  "items": ["牙猎长嚎・改"]
+                }
+              ]
             },
             {
               "name": "习得训练　结实的训练器械篇",
@@ -3757,7 +4151,13 @@
               "rewardEffects": ["可变更LV5习得的支援行动"],
               "srcId": 116,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★3 「发狂的怪力化身」", "与随从广场管理人道标初次交谈"],
+              "rewardEffectDetails": [
+                {
+                  "text": "可变更LV5习得的支援行动"
+                }
+              ]
             },
             {
               "name": "城塞高地的辅助营地・确保安全",
@@ -3772,7 +4172,17 @@
               "rewardEffects": ["解锁城塞高地的辅助营地"],
               "srcId": 117,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["解锁辅助营地「城塞高地的辅助营地」", "完成任务 大师★3 「发狂的怪力化身」"],
+              "objectiveText": "在城塞高地讨伐8头狡狗龙",
+              "objectiveMinRank": "MR",
+              "mapId": 13,
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁城塞高地的辅助营地",
+                  "items": []
+                }
+              ]
             },
             {
               "name": "那副黏黏的样子",
@@ -3794,7 +4204,10 @@
               ],
               "srcId": 118,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["完成任务 大师★3 「发狂的怪力化身」", "与埃尔迦德的顽强猎人・芙兰交谈，领取她发放的大翔虫"],
+              "objectiveText": "拍摄刚缠兽缠绕附着物的瞬间",
+              "objectiveMinRank": "MR"
             },
             {
               "name": "只求再见美丽人鱼一面",
@@ -3817,7 +4230,20 @@
               "rewardEffects": ["冷冻黑旗鱼大剑・改（解锁强化）", "旗鱼骨弓【三分鱼身】改（解锁强化）"],
               "srcId": 120,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★3 「来自冰海的邀请」", "持有道具「旗鱼」"],
+              "objectiveText": "捕获1头冰人鱼龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "冷冻黑旗鱼大剑・改（解锁强化）",
+                  "items": ["冷冻黑旗鱼大剑・改"]
+                },
+                {
+                  "text": "旗鱼骨弓【三分鱼身】改（解锁强化）",
+                  "items": ["旗鱼骨弓【三分鱼身】改"]
+                }
+              ]
             },
             {
               "name": "强化技术结晶",
@@ -3840,7 +4266,16 @@
               "rewardEffects": ["上位忍者刀・改（解锁强化）"],
               "srcId": 121,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★3 「发狂的怪力化身」", "完成委托「来自阳炎的考验」并领取报酬"],
+              "objectiveText": "捕获1只将军镰蟹",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "上位忍者刀・改（解锁强化）",
+                  "items": ["上位忍者刀・改"]
+                }
+              ]
             },
             {
               "name": "抓来那种新神圣虫",
@@ -3870,7 +4305,14 @@
               "rewardEffects": ["天升重弩七星（解锁强化）"],
               "srcId": 122,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★3 「来自冰海的邀请」", "完成委托「憧憬的神圣独角仙」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "天升重弩七星（解锁强化）",
+                  "items": ["天升重弩七星"]
+                }
+              ]
             },
             {
               "name": "捕获凶猛棘龙的委托",
@@ -3885,7 +4327,16 @@
               "rewardEffects": ["水手（做法）"],
               "srcId": 123,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★5 「黑中之白」"],
+              "objectiveText": "捕获1头棘龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "水手（做法）",
+                  "items": ["水手兜帽", "水手服装", "水手手套", "水手腰甲", "水手鞋子"]
+                }
+              ]
             },
             {
               "name": "报答冬风喵！",
@@ -3915,7 +4366,18 @@
               "rewardEffects": ["忍猫首领・真（做法）", "游商之旅・真（做法）"],
               "srcId": 124,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★3 「来自冰海的邀请」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "忍猫首领・真（做法）",
+                  "items": ["首领的忍头巾・真", "首领的忍装束・真"]
+                },
+                {
+                  "text": "游商之旅・真（做法）",
+                  "items": ["游商的旅头巾・真", "游商的旅衣・真"]
+                }
+              ]
             },
             {
               "name": "习得训练　严酷的训练地点篇",
@@ -3930,7 +4392,16 @@
               "rewardEffects": ["可变更LV10习得的支援行动"],
               "srcId": 125,
               "sourceKind": "side-quest",
-              "questCategory": "slay"
+              "questCategory": "slay",
+              "sideRequirements": ["完成任务 大师★4 「沉睡于密林的棘龙」", "与随从广场管理人道标初次交谈", "完成委托「习得训练　结实的训练器械篇」并领取报酬"],
+              "objectiveText": "在熔岩洞讨伐8只大师等级的臣蜘蛛",
+              "objectiveMinRank": "MR",
+              "mapId": 5,
+              "rewardEffectDetails": [
+                {
+                  "text": "可变更LV10习得的支援行动"
+                }
+              ]
             },
             {
               "name": "斗车维护计划！",
@@ -3952,7 +4423,13 @@
               "rewardEffects": ["获得移动斗车"],
               "srcId": 126,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★4 「冰狼啸血月」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "获得移动斗车"
+                }
+              ]
             },
             {
               "name": "寻找极品竹笋",
@@ -3982,7 +4459,14 @@
               "rewardEffects": ["玉米大炮・改（解锁强化）"],
               "srcId": 128,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★2 「绯色天狗参拜神社」", "完成委托「谢礼是珍品竹笋」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "玉米大炮・改（解锁强化）",
+                  "items": ["玉米大炮・改"]
+                }
+              ]
             },
             {
               "name": "轮廓鲜明的面具",
@@ -4005,7 +4489,28 @@
               "rewardEffects": ["倪泰表・真（做法）　※类型01用", "神凪・洸（做法）　※类型02用", "倪泰里・真（做法）　※类型01用", "依巫・燿（做法）　※类型02用"],
               "srcId": 129,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★4 「冰狼啸血月」"],
+              "objectiveText": "捕获1头大师等级的怨虎龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "倪泰表・真（做法）　※类型01用",
+                  "items": ["倪泰表【蒙面】真", "倪泰表【上衣】真", "倪泰表【手甲】真", "倪泰表【腰卷】真", "倪泰表【绑腿】真"]
+                },
+                {
+                  "text": "神凪・洸（做法）　※类型02用",
+                  "items": ["神凪･洸【元結】", "神凪・洸【白衣】", "神凪・洸【花袖】", "神凪・洸【腰卷】", "神凪・洸【绯袴】"]
+                },
+                {
+                  "text": "倪泰里・真（做法）　※类型01用",
+                  "items": ["倪泰里【刚面】真", "倪泰里【上衣】真", "倪泰里【手甲】真", "倪泰里【腰卷】真", "倪泰里【绑腿】真"]
+                },
+                {
+                  "text": "依巫・燿（做法）　※类型02用",
+                  "items": ["依巫･燿【元結】", "依巫・燿【白衣】", "依巫・燿【花袖】", "依巫・燿【腰卷】", "依巫・燿【绯袴】"]
+                }
+              ]
             },
             {
               "name": "随从的主人　爱之挑战",
@@ -4020,7 +4525,14 @@
               "rewardEffects": ["解锁“传授随从技能”"],
               "srcId": 130,
               "sourceKind": "side-quest",
-              "questCategory": "buddy-development"
+              "questCategory": "buddy-development",
+              "sideRequirements": ["完成任务 大师★4 「寻找医术高超的游方医」", "与随从广场管理人道标初次交谈"],
+              "objectiveText": "3只随从的技能记忆力达到8",
+              "rewardEffectDetails": [
+                {
+                  "text": "解锁“传授随从技能”"
+                }
+              ]
             },
             {
               "name": "发现！闪光燃石炭",
@@ -4050,7 +4562,14 @@
               "rewardEffects": ["木雕犬铳【嗷呜】改（解锁强化）"],
               "srcId": 131,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★4 「冰狼啸血月」", "持有道具「随从票券」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "木雕犬铳【嗷呜】改（解锁强化）",
+                  "items": ["木雕犬铳【嗷呜】改"]
+                }
+              ]
             },
             {
               "name": "闪耀琥珀色光辉的宝石",
@@ -4080,7 +4599,14 @@
               "rewardEffects": ["狩猎笔【新世界】（解锁强化）"],
               "srcId": 132,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★3 「来自冰海的邀请」", "完成委托「大笔挥毫大作」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "狩猎笔【新世界】（解锁强化）",
+                  "items": ["狩猎笔【新世界】"]
+                }
+              ]
             },
             {
               "name": "忙碌的调查队员发来的捕获委托",
@@ -4103,7 +4629,16 @@
               "rewardEffects": ["剑斧折纸【落樱】（解锁强化）"],
               "srcId": 133,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★4 「寻找医术高超的游方医」", "完成委托「灵感来自漂亮的东西」并领取报酬"],
+              "objectiveText": "捕获1头冰狼龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "剑斧折纸【落樱】（解锁强化）",
+                  "items": ["剑斧折纸【落樱】"]
+                }
+              ]
             },
             {
               "name": "红鬼的建议",
@@ -4126,7 +4661,16 @@
               "rewardEffects": ["猫兽喵农炮・改（解锁强化）"],
               "srcId": 134,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★4 「沉睡于密林的棘龙」", "持有道具「随从票券」"],
+              "objectiveText": "捕获1头大师等级的轰龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "猫兽喵农炮・改（解锁强化）",
+                  "items": ["猫兽喵农炮・改"]
+                }
+              ]
             },
             {
               "name": "捕获高贵黑蚀龙的委托",
@@ -4141,7 +4685,20 @@
               "rewardEffects": ["猎鹰（做法）※类型01用", "求知（做法）　※类型02用"],
               "srcId": 135,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★4 「沉睡于密林的棘龙」", "完成任务 大师★4 「身披黑衣的龙」"],
+              "objectiveText": "捕获1头黑蚀龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "猎鹰（做法）※类型01用",
+                  "items": ["猎鹰皮帽", "猎鹰服装", "猎鹰手套", "猎鹰腰甲", "猎鹰靴"]
+                },
+                {
+                  "text": "求知（做法）　※类型02用",
+                  "items": ["求知兜帽", "求知服装", "求知手套", "求知裙", "求知靴"]
+                }
+              ]
             },
             {
               "name": "被诅咒的随从武具？",
@@ -4177,7 +4734,18 @@
               "rewardEffects": ["灾响喵妖铃（做法）", "灾响牙猎妖铃（做法）"],
               "srcId": 136,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★4 「寻找医术高超的游方医」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "灾响喵妖铃（做法）",
+                  "items": ["灾响喵妖铃"]
+                },
+                {
+                  "text": "灾响牙猎妖铃（做法）",
+                  "items": ["灾响牙猎妖铃"]
+                }
+              ]
             },
             {
               "name": "墨鬼的建议",
@@ -4207,7 +4775,14 @@
               "rewardEffects": ["丸鸟卵锤・改（解锁强化）"],
               "srcId": 138,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★5 「黑中之白」", "完成委托「丸鸟的蛋是发明之母？」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "丸鸟卵锤・改（解锁强化）",
+                  "items": ["丸鸟卵锤・改"]
+                }
+              ]
             },
             {
               "name": "目标是千刃般的箭矢",
@@ -4230,7 +4805,16 @@
               "rewardEffects": ["机关猫贰玖弓・改（解锁强化）"],
               "srcId": 139,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★5 「月光之下」", "持有道具「随从票券」"],
+              "objectiveText": "捕获1头千刃龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "机关猫贰玖弓・改（解锁强化）",
+                  "items": ["机关猫贰玖弓・改"]
+                }
+              ]
             },
             {
               "name": "凶暴之由",
@@ -4245,7 +4829,16 @@
               "rewardEffects": ["贤者（做法）"],
               "srcId": 140,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★5 「月光之下」"],
+              "objectiveText": "捕获1头电龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "贤者（做法）",
+                  "items": ["贤者方帽", "贤者服装", "贤者腕甲", "贤者腰甲", "贤者靴"]
+                }
+              ]
             },
             {
               "name": "习得训练　心潮翻涌的训练器械篇",
@@ -4267,7 +4860,13 @@
               "rewardEffects": ["可变更LV15习得的支援行动"],
               "srcId": 141,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★5 「月光之下」", "与随从广场管理人道标初次交谈", "完成委托「习得训练　严酷的训练地点篇」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "可变更LV15习得的支援行动"
+                }
+              ]
             },
             {
               "name": "传承的考验",
@@ -4303,7 +4902,14 @@
               "rewardEffects": ["继承宝刀【炎火】改（解锁强化）"],
               "srcId": 142,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["结算过场结束后，听取提督加雷亚斯关于蛮颚龙的调查报告，再与接待员琪切公主交谈", "与村长普贤交谈，领取继承太刀"],
+              "rewardEffectDetails": [
+                {
+                  "text": "继承宝刀【炎火】改（解锁强化）",
+                  "items": ["继承宝刀【炎火】改"]
+                }
+              ]
             },
             {
               "name": "古龙的可爱素材♪",
@@ -4339,7 +4945,18 @@
               "rewardEffects": ["神圣军刀・改（解锁强化）", "宝剑格拉姆・改（解锁强化）"],
               "srcId": 143,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★5 「月光之下」", "完成委托「捕获火龙呱～！」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "神圣军刀・改（解锁强化）",
+                  "items": ["神圣军刀・改"]
+                },
+                {
+                  "text": "宝剑格拉姆・改（解锁强化）",
+                  "items": ["宝剑格拉姆・改"]
+                }
+              ]
             },
             {
               "name": "用弯曲角调药",
@@ -4369,7 +4986,14 @@
               "rewardEffects": ["鹿角的破弹弓（解锁强化）"],
               "srcId": 144,
               "sourceKind": "side-quest",
-              "questCategory": "delivery"
+              "questCategory": "delivery",
+              "sideRequirements": ["完成任务 大师★5 「月光之下」", "完成委托「给新手猎人的礼物」并领取报酬"],
+              "rewardEffectDetails": [
+                {
+                  "text": "鹿角的破弹弓（解锁强化）",
+                  "items": ["鹿角的破弹弓"]
+                }
+              ]
             },
             {
               "name": "捕获劲爆优惠的爆鳞龙！",
@@ -4384,7 +5008,16 @@
               "rewardEffects": ["追踪者（做法）"],
               "srcId": 145,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★5 「黑中之白」"],
+              "objectiveText": "捕获1头大师等级的爆鳞龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "追踪者（做法）",
+                  "items": ["追踪者头饰", "追踪者服饰", "追踪者手套", "追踪者腰带", "追踪者长裤"]
+                }
+              ]
             },
             {
               "name": "那种美丽的红色极品",
@@ -4399,7 +5032,20 @@
               "rewardEffects": ["小红猫（做法）", "小红犬（做法）"],
               "srcId": 146,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★5 「黑中之白」"],
+              "objectiveText": "捕获1只炽妃蜘蛛",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "小红猫（做法）",
+                  "items": ["小红猫兜帽", "小红猫服饰", "小红猫篮子"]
+                },
+                {
+                  "text": "小红犬（做法）",
+                  "items": ["小红犬兜帽", "小红犬服饰", "小红犬篮子"]
+                }
+              ]
             },
             {
               "name": "……是捕获冰牙龙的委托",
@@ -4414,7 +5060,20 @@
               "rewardEffects": ["公会诗人（做法） ※类型01用", "学士（做法）　※类型02用"],
               "srcId": 148,
               "sourceKind": "side-quest",
-              "questCategory": "capture"
+              "questCategory": "capture",
+              "sideRequirements": ["完成任务 大师★3 「来自冰海的邀请」"],
+              "objectiveText": "捕获1头大师等级的冰牙龙",
+              "objectiveMinRank": "MR",
+              "rewardEffectDetails": [
+                {
+                  "text": "公会诗人（做法） ※类型01用",
+                  "items": ["公会诗人帽", "公会诗人服装", "公会诗人腕甲", "公会诗人腰甲", "公会诗人靴"]
+                },
+                {
+                  "text": "学士（做法）　※类型02用",
+                  "items": ["学士兜帽", "学士服装", "学士手套", "学士裙", "学士短袜"]
+                }
+              ]
             },
             {
               "name": "为努力的随从送上厚礼",
@@ -4436,7 +5095,18 @@
               "rewardEffects": ["王者猫（制作方法）", "骑士犬（制作方法）"],
               "srcId": 149,
               "sourceKind": "side-quest",
-              "questCategory": "field-delivery"
+              "questCategory": "field-delivery",
+              "sideRequirements": ["完成任务 大师★6 「勇气的证明」"],
+              "rewardEffectDetails": [
+                {
+                  "text": "王者猫（制作方法）",
+                  "items": ["王者猫头装", "王者猫衣装", "王者猫剑"]
+                },
+                {
+                  "text": "骑士犬（制作方法）",
+                  "items": ["骑士牙猎项圈", "骑士牙猎服饰", "骑士牙猎剑"]
+                }
+              ]
             },
             {
               "name": "冰封群岛出现巨人？",
@@ -4451,7 +5121,15 @@
               "rewardEffects": ["海蛞蝓帽子（外观装备）"],
               "srcId": 151,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["完成任务 大师★2 「绯色天狗参拜神社」"],
+              "objectiveText": "拍摄海蛞蝓坊主的照片",
+              "rewardEffectDetails": [
+                {
+                  "text": "海蛞蝓帽子（外观装备）",
+                  "items": ["海蛞蝓帽子"]
+                }
+              ]
             },
             {
               "name": "让故乡老友看看福木兔",
@@ -4466,7 +5144,15 @@
               "rewardEffects": ["福木兔伪装（外观装备）"],
               "srcId": 152,
               "sourceKind": "side-quest",
-              "questCategory": "photo"
+              "questCategory": "photo",
+              "sideRequirements": ["完成任务 大师★2 「自投蛮颚龙」"],
+              "objectiveText": "在埃尔迦德拍3只福木兔的照片",
+              "rewardEffectDetails": [
+                {
+                  "text": "福木兔伪装（外观装备）",
+                  "items": ["福木兔伪装"]
+                }
+              ]
             }
           ]
         },

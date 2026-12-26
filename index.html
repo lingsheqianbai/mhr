@@ -658,6 +658,7 @@
         }
         .back-btn:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
         .back-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        body[data-game="mhr"].mhr-inner .sub-top > .back-btn { display: none; }
         .detail-head { padding: 6px 0 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
         .detail-head h2 {
             margin: 8px 0 6px;
@@ -1677,6 +1678,44 @@
         body[data-game="mhr"] .mhr-type-head { font-size: 13.5px; padding: 0 0 6px 2px; }
         .mw-page-nolink { font-size: 12px; color: var(--text-light); text-align: center; margin-top: 14px; }
         .mw-page-empty { color: var(--text-light); font-size: 13px; }
+        /* 训练任务详情（参考游戏任务柜台 / 委托支线面板：只看打什么、在哪打、要什么、给什么） */
+        .mw-page.is-training-td { max-width: 800px; margin: 0 auto; }
+        .mw-page.is-training-td .mw-td-sec { margin-top: 22px; }
+        .mw-page.is-training-td .mw-td-sec > .mw-page-sec-title { margin-bottom: 12px; }
+        .mw-page.is-training-td .mw-td-steps { margin: 0; padding: 0; list-style: none; }
+        .mw-page.is-training-td .mw-td-steps li { position: relative; padding: 5px 0 5px 16px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+        .mw-page.is-training-td .mw-td-steps li + li { border-top: 1px dashed var(--line); }
+        .mw-page.is-training-td .mw-td-steps li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 8px; height: 8px; border-radius: 50%; background: #E2E2E2; }
+        .mw-page.is-training-td .mw-td-steps li.is-step.s1::before { background: #E2E2E2; }
+        .mw-page.is-training-td .mw-td-steps li.is-step.s2::before { background: #C6C6C6; }
+        .mw-page.is-training-td .mw-td-steps li.is-step.s3::before { background: #3A3A3A; }
+        html[data-theme="dark"] .mw-page.is-training-td .mw-td-steps li.is-step.s1::before { background: #3A3A3A; }
+        html[data-theme="dark"] .mw-page.is-training-td .mw-td-steps li.is-step.s2::before { background: #8A8F87; }
+        html[data-theme="dark"] .mw-page.is-training-td .mw-td-steps li.is-step.s3::before { background: #F2F2F2; }
+        .mw-page.is-training-td .mw-td-steps li.is-pre::before { width: 6px; height: 6px; border-radius: 1px; background: transparent; border: 1px solid var(--text-light); box-sizing: border-box; }
+        .mw-page.is-training-td .mw-td-flowline { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+        .mw-page.is-training-td .mw-td-goal { padding: 14px 18px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.5; }
+        .mw-page.is-training-td .mw-td-goal .lbl { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-light); letter-spacing: .05em; margin-bottom: 3px; }
+        .mw-page.is-training-td .mw-td-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 8px 18px; font-size: 14px; }
+        .mw-page.is-training-td .mw-td-row + .mw-td-row { border-top: 1px dashed var(--line); }
+        .mw-page.is-training-td .mw-td-k { font-size: 12.5px; color: var(--text-mid); flex: 0 0 auto; }
+        .mw-page.is-training-td .mw-td-v { color: var(--text); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+        .mw-page.is-training-td .mw-td-v.is-mid { font-weight: 400; color: var(--text-mid); }
+        .mw-page.is-training-td .mw-td-pill { display: inline-block; margin-left: 6px; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; font-weight: 400; color: var(--text-mid); background: var(--bg); vertical-align: 1px; }
+        .mw-page.is-training-td .mw-td-items, .mw-page.is-training-td .mw-td-drops { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+        .mw-page.is-training-td .mw-td-item, .mw-page.is-training-td .mw-td-drop { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: var(--text); }
+        .mw-page.is-training-td .mw-td-drop { padding: 3px 10px 3px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+        .mw-page.is-training-td .mw-td-drop em { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--text-light); margin-left: 2px; }
+        .mw-page.is-training-td .mw-tint-icon { width: 24px; height: 24px; flex: 0 0 auto; }
+        .mw-page.is-training-td .mw-td-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13.5px; color: var(--text); }
+        .mw-page.is-training-td .mw-td-line.is-block { display: block; }
+        .mw-page.is-training-td .mw-td-srcnote { margin-top: 12px; font-size: 12px; color: var(--text-mid); }
+        .mw-page.is-training-td .mw-td-foot { margin-top: 18px; display: flex; justify-content: center; }
+        @media (max-width: 560px) {
+            .mw-page.is-training-td .mw-td-goal { padding: 12px; font-size: 15px; }
+            .mw-page.is-training-td .mw-td-row { grid-template-columns: 104px minmax(0, 1fr); padding: 8px 12px; gap: 8px; font-size: 13.5px; }
+        }
+
         @media (max-width: 720px) {
             .mw-page-cols { grid-template-columns: minmax(0, 1fr); }
             .mw-page-title { font-size: 19px; }
@@ -3083,7 +3122,172 @@
                     if (hero) hero.style.display = 'none';
                     const dToolbar = document.getElementById('detailToolbar');
                     if (dToolbar) dToolbar.style.display = 'none';
-                    page.innerHTML = `
+                    const isTrainingTpl = sec.id === 'quest' && (t.name === '训练任务'
+                        || (window.__mhrQuestTplPreview && (it.sourceKind === 'quest' || it.sourceKind === 'side-quest' || it.sourceKind === 'anomaly-fixed' || it.questCategory)));
+                    let trainingHtml = '';
+                    if (isTrainingTpl) {
+                        const isSide = it.sourceKind === 'side-quest' || it.questCategory || t.name === '委托支线任务';
+                        const isScroll = /之卷/.test(title);
+                        // 归属：本体 / 曙光
+                        let trVer = it.version || '';
+                        if (!trVer) {
+                            if (it.sourceKind === 'anomaly-fixed' || it.sourceKind === 'anomaly-investigation' || it.expansion === 'sunbreak') trVer = '曙光';
+                            else {
+                                const rtxt = String(it.minRank || '') + ' ' + String(it.require || '');
+                                if (/MR|大师/.test(rtxt) || String(it.qid || '') === '335101') trVer = '曙光';
+                                else if (/村★|下位|上位|HR|村/.test(rtxt)) trVer = '本体';
+                            }
+                        }
+                        // 星级写全位阶
+                        let starFull = '';
+                        if (it.star) {
+                            const rtxt = String(it.minRank || '') + ' ' + String(it.require || '');
+                            if (it.sourceKind === 'anomaly-fixed' || it.sourceKind === 'anomaly-investigation' || /怪异/.test(t.name || '')) starFull = '怪异★' + it.star;
+                            else if (/MR|大师/.test(rtxt)) starFull = '大师★' + it.star;
+                            else if (/上位|HR/.test(rtxt)) starFull = '上位★' + it.star;
+                            else if (/下位|LR/.test(rtxt)) starFull = '下位★' + it.star;
+                            else if (/村/.test(rtxt) || /村庄/.test(t.name || '')) starFull = '村庄★' + it.star;
+                            else starFull = '★' + it.star;
+                        }
+                        const subKind = (it.questType && !/^[a-z\-]+$/i.test(String(it.questType))) ? String(it.questType)
+                            : (it.questCategory ? (SIDE_QT_CN[it.questCategory] || subTypeLabel) : (QUEST_TYPE_CN[String(it.questType || '').toLowerCase()] || subTypeLabel || t.name || '任务'));
+                        const natureTags = (it.tags || []).filter(x => /紧急|精选|突破/.test(x));
+                        const natureText = natureTags.length ? natureTags.join('、') : (it.tags && it.tags.length ? it.tags.join('、') : '普通');
+
+                        // 特殊报酬：特别报酬池(pool > 0)中的券/票/图纸/之证/配方，以及带「票券/券」的直接道具
+                        const spPay = [], spPaySeen = new Set();
+                        const addPay = (label, key) => {
+                            const k = key || label;
+                            if (!label || spPaySeen.has(k)) return;
+                            spPaySeen.add(k);
+                            spPay.push(label);
+                        };
+                        const isPayName = nm => /券|票|图纸|配方|之证/.test(String(nm));
+                        if (Array.isArray(it.rewardPools)) {
+                            it.rewardPools.forEach(pr => {
+                                if (Array.isArray(pr) && Number(pr[0]) > 0 && Array.isArray(pr[1])) {
+                                    pr[1].forEach(raw => {
+                                        const o = normalizeEntryRow(raw);
+                                        if (o && o.name && isPayName(o.name)) addPay(o.name + (o.qty > 1 ? '×' + o.qty : ''), o.name);
+                                    });
+                                }
+                            });
+                        }
+
+                        // 特殊奖励：防具做法组（带 5 件名）/ 团子 / 解锁效果 / 直给道具 / 勋章称号等
+                        const spGain = [], spGainSeen = new Set();
+                        const addGain = (txt, key) => {
+                            const v = String(txt || '').replace(/\s+/g, ' ').trim();
+                            if (!v) return;
+                            const k = key || v.replace(/（[^）]*）/g, '').trim();
+                            if (spGainSeen.has(k)) return;
+                            spGainSeen.add(k);
+                            spGain.push(v);
+                        };
+                        (it.rewardItems || []).forEach(r => {
+                            if (!r || !r.name) return;
+                            const label = r.name + (r.qty > 1 ? '×' + r.qty : '');
+                            if (isPayName(r.name)) addPay(label, r.name);
+                            else addGain(label, r.name);
+                        });
+                        if (Array.isArray(it.rewardEffectDetails) && it.rewardEffectDetails.length) {
+                            it.rewardEffectDetails.forEach(d => {
+                                if (!d || !d.text) return;
+                                const clean = d.text.replace(/^追加/, '').replace(/\s+/g, ' ').trim();
+                                if (Array.isArray(d.items) && d.items.length) {
+                                    var onlyDup = d.items.length === 1 && clean.indexOf(d.items[0]) === 0;
+                                    addGain(onlyDup ? clean : (clean + '（' + d.items.join('、') + '）'), clean);
+                                } else {
+                                    addGain(clean, clean);
+                                }
+                            });
+                        } else {
+                            (it.rewardEffects || []).forEach(s => addGain(String(s).replace(/^追加/, '').trim()));
+                        }
+                        if (it.note && /^报酬[：:]/.test(it.note) && (isSide || isScroll || /团子|大福|糯米/.test(it.note))) {
+                            const rn = it.note.replace(/^报酬[：:]\s*/, '').trim();
+                            const rnBase = rn.replace(/×\s*\d+/g, '').replace(/\s+/g, '').trim();
+                            if (!spGain.some(g => rnBase && g.replace(/（[^）]*）/g, '').replace(/\s+/g, '').indexOf(rnBase) > -1)) addGain(rn, rnBase);
+                        }
+                        (it.unlocks || []).forEach(u => {
+                            const txt = typeof u === 'string' ? u : (u.text || '');
+                            if (!txt || /^动画[：:]/.test(txt)) return;
+                            addGain(txt, txt);
+                        });
+
+                        const goalText = it.objectiveText || it.goal || (goalList.length ? goalList.map(g => (g.name || '') + (g.qty ? '×' + g.qty : '')).join('、') : '')
+                            || (Array.isArray(it.goalItems) && it.goalItems.length ? it.goalItems.map(g => (g.name || '') + '×' + (g.qty || 1)).join('、') : '') || descText || '';
+                        // 前置（优先精确 sideRequirements）
+                        let preList = [];
+                        if (Array.isArray(it.sideRequirements) && it.sideRequirements.length) preList = it.sideRequirements.slice();
+                        else if (reqSteps.length) preList = reqSteps.slice();
+                        else if (it.require) preList = [String(it.require)];
+
+                        // 大致流程：接取 -> 完成任务目标 -> 交报酬（简要叙述，不重复任务目标全文）
+                        const isDelivery = /delivery|交纳|交付/.test(String(it.questCategory || '') + ' ' + String(it.questType || ''));
+                        const flowSteps = [];
+                        if (isSide || isScroll) {
+                            flowSteps.push(client ? ('与' + client + '交谈，接取委托') : '接取委托');
+                            flowSteps.push(isDelivery ? '交纳目标物品' : '完成任务目标');
+                            flowSteps.push(client ? ('与' + client + '交谈领取报酬') : '领取报酬');
+                        } else {
+                            flowSteps.push('在任务柜台接取「' + title + '」');
+                            flowSteps.push('完成任务目标');
+                            flowSteps.push('完成后自动结算任务报酬');
+                        }
+
+                        let rankNote = '';
+                        const omr = String(it.objectiveMinRank || '');
+                        if (omr === 'MR' || /最低位阶为大师位/.test(goalText) || (it.minRank && /MR|大师/.test(it.minRank) && goalText.indexOf('大师') < 0 && it.minRank.indexOf('以上') === -1)) {
+                            if (omr === 'MR' || /大师等级/.test(goalText)) rankNote = '（最低位阶为大师位）';
+                        }
+
+                        const infoRows = [];
+                        if (trVer) infoRows.push(['归属', esc(trVer)]);
+                        if (starFull) infoRows.push(['星级', esc(starFull)]);
+                        infoRows.push(['任务性质', esc(natureText)]);
+                        if (client) infoRows.push(['委托人', esc(client)]);
+                        if (mapName) infoRows.push(['任务场地', esc(mapName)]);
+
+                        const preHtml = `<ul class="mw-td-steps">${preList.map(r => `<li class="is-pre">${esc(r)}</li>`).join('')}${flowSteps.map((f, fi) => `<li class="is-step s${Math.min(fi + 1, 3)}">${esc(f)}</li>`).join('')}</ul>`;
+
+                        const rowHtml = arr => arr.map(r => `<div class="mw-td-row"><span class="mw-td-k">${esc(r[0])}</span><div class="mw-td-v">${r[1]}</div></div>`).join('');
+                        const spVal = arr => arr.length ? esc(arr.join('；')) : '<span style="font-weight:400;color:var(--text-mid)">无</span>';
+
+                        trainingHtml = `
+                        <div class="mw-page-head">
+                            <div class="mw-page-ico">${headIconHtml}</div>
+                            <div><h2 class="mw-page-title">${esc(title)}</h2><div class="mw-page-sub">${esc(subKind)}</div></div>
+                            <div class="mw-page-head-right">
+                                <button type="button" class="mw-page-btn${(listLen <= 1 || posNow <= 0) ? ' is-disabled' : ''}" data-mwnav="-1" title="上一项">‹ 上一项</button>
+                                <button type="button" class="mw-page-btn${(listLen <= 1 || posNow < 0 || posNow >= listLen - 1) ? ' is-disabled' : ''}" data-mwnav="1" title="下一项">下一项 ›</button>
+                                <button type="button" class="mw-page-btn is-back" data-mw-back-list>← 返回列表</button>
+                            </div>
+                        </div>
+                        <section class="mw-page-sec mw-td-sec">
+                            <div class="mw-page-sec-title"><span>任务信息</span></div>
+                            <div class="mw-page-box">${rowHtml(infoRows)}</div>
+                        </section>
+
+                        <section class="mw-page-sec mw-td-sec">
+                            <div class="mw-page-sec-title"><span>接取条件 / 前置 / 大致流程</span></div>
+                            <div class="mw-page-box">${preHtml}</div>
+                        </section>
+
+                        <section class="mw-page-sec mw-td-sec">
+                            <div class="mw-page-sec-title"><span>任务目标 / 报酬</span></div>
+                            <div class="mw-page-box">${rowHtml([
+                                ['任务目标', `<span style="font-weight:400">${esc(goalText || '—')}${rankNote ? `<span style="color:var(--text-mid);font-size:12.5px;margin-left:6px">${esc(rankNote)}</span>` : ''}</span>`],
+                                ['特殊报酬', spVal(spPay)],
+                                ['特殊奖励', spVal(spGain)]
+                            ])}</div>
+                        </section>
+                        ${it.sourceNote ? `<div style="margin-top:10px;font-size:12px;color:var(--text-mid)">${esc(it.sourceNote)}</div>` : ''}
+                        ${it.url ? `<div style="margin-top:12px;text-align:center"><a class="mw-page-btn is-back" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">▶ 查看攻略视频</a></div>` : ''}
+                        `;
+                    }
+                    page.classList.toggle('is-training-td', !!isTrainingTpl);
+                    page.innerHTML = isTrainingTpl ? trainingHtml : `
                         <div class="mw-page-head">
                             <div class="mw-page-ico">${headIconHtml}</div>
                             <div><h2 class="mw-page-title">${esc(title)}</h2><div class="mw-page-sub">${esc(secShort)} › ${esc(t.name || '')}</div></div>
@@ -3897,6 +4101,7 @@
         }
 
         function __mhrShowHome() {
+            document.body.classList.remove('mhr-inner');
             window.__mwCurrentUid = null;
             window.__mwVisibleUids = null;
             window.__mwListSi = -1;
@@ -3917,6 +4122,7 @@
         }
 
         async function __mhrShowSection(si, presets, presetTitle, presetStars) {
+            document.body.classList.add('mhr-inner');
             window.__mwCurrentUid = null;
             window.__mwVisibleUids = null;
             window.__mwListSi = si;
@@ -4054,6 +4260,54 @@
                 }
                 __mhrShowHome();
                 setupSubTabs(id, posts);
+                // 预览参数：?tpl=quest（新模板试看范围含普通/委托任务）与 ?open=<任务名>（自动打开指定任务详情）
+                try {
+                    var qsParam = new URLSearchParams(location.search);
+                    if (qsParam.get('tpl') === 'quest') window.__mhrQuestTplPreview = true;
+                    var openQ = qsParam.get('open');
+                    if (openQ) {
+                        setTimeout(function () {
+                            var found = null;
+                            outerLoop:
+                            for (var si2 = 0; si2 < (__mhrSections || []).length; si2++) {
+                                var secs2 = __mhrSections[si2];
+                                if (secs2.id !== 'quest') continue;
+                                for (var ti2 = 0; ti2 < (secs2.types || []).length; ti2++) {
+                                    var ty2 = secs2.types[ti2];
+                                    for (var ii2 = 0; ii2 < (ty2.items || []).length; ii2++) {
+                                        var it2 = ty2.items[ii2];
+                                        var wantSide = qsParam.get('side') === '1';
+                                        if (it2.name === openQ) {
+                                            if (wantSide && !it2.questCategory && it2.sourceKind !== 'side-quest') continue;
+                                            found = { si: si2, ti: ti2, ii: ii2, it: it2 };
+                                            if (wantSide) break outerLoop;
+                                            if (!found.sideMatch) found.sideMatch = !wantSide;
+                                        }
+                                    }
+                                }
+                            }
+                            if (found) {
+                                __mhrShowSection(found.si, [tyNameOf(found)]).then(function () {
+                                    setTimeout(function () {
+                                        var el = document.querySelector('#detailContent .mhr-item[data-item]');
+                                        // open exact uid via internal matcher: find card with exact title among visible section
+                                        var items = [].slice.call(document.querySelectorAll('#detailContent .mhr-sec.open .mhr-item'));
+                                        var target = items.find(function (e) {
+                                            var t = e.querySelector('.mw-card-title');
+                                            return t && t.textContent.trim() === openQ && e.offsetParent !== null;
+                                        });
+                                        if (!target) target = items.find(function (e) { var t = e.querySelector('.mw-card-title'); return t && t.textContent.trim() === openQ; });
+                                        if (target) {
+                                            var c = target.querySelector('.mw-card');
+                                            if (c) c.click();
+                                        }
+                                    }, 120);
+                                });
+                                function tyNameOf(f) { return __mhrSections[f.si].types[f.ti].name; }
+                            }
+                        }, 300);
+                    }
+                } catch (e) {}
             } catch (err) {
                 content.innerHTML = '<div class="empty-tip">加载失败</div>';
             }
