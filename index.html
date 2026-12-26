@@ -1384,6 +1384,28 @@
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         body[data-game="mhr"] .mw-card-type { font-size: 10.5px; color: var(--text-light); }
+        .mw-map-banner { position: relative; margin-top: 12px; max-width: 420px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+        .mw-map-banner img { display: block; width: 100%; height: auto; max-height: 110px; object-fit: cover; }
+        .mw-map-banner span { position: absolute; left: 12px; bottom: 8px; font-size: 12.5px; font-weight: 600; color: #2b2620; background: rgba(250,247,239,.88); padding: 2px 10px; border-radius: 999px; }
+        .mw-mon-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .mw-mon-chip { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+        .mw-mon-chip img { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; }
+        .mw-mon-chip span { font-size: 13.5px; color: var(--text); font-weight: 500; }
+        .mw-mon-chip em { font-style: normal; font-size: 12px; color: var(--text-mid); }
+        .mw-reward-pool { margin-top: 8px; }
+        .mw-reward-pool + .mw-reward-pool { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+        .mw-reward-pool-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; }
+        .mw-reward-pool-head span { font-family: var(--font-mono); font-weight: 400; font-size: 10.5px; color: var(--text-light); }
+        .mw-page-rate { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-mid); }
+        .mw-page-ri .mw-page-ri-name { flex: 0 1 auto; min-width: 0; }
+        .mw-money-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); margin-bottom: 8px; }
+        .mw-money-ico { width: 24px; height: 24px; border-radius: 50%; background: #d8b45c; color: #3b2a0d; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+        .mw-money-row b { font-size: 14px; color: var(--text); }
+        .mw-money-note { margin-left: auto; font-size: 11px; color: var(--text-light); }
+        .mw-page-sourcenote { margin-top: 8px; font-size: 11.5px; color: var(--text-mid); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; display: inline-block; }
+        .mw-src-pill { font-size: 10.5px; }
+        html[data-theme="dark"] .mw-money-ico { color: #2b1d05; }
+        html[data-theme="dark"] .mw-map-banner span { background: rgba(30,28,24,.86); color: var(--text); }
         body[data-game="mhr"] .mw-card-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
 
         /* 小胶囊标签（沿用原语义色，暗色已在 theme.css 覆盖） */
@@ -2557,6 +2579,9 @@
                 const mhrSections = (mhrData && mhrData.sections)
                     ? mhrData.sections
                     : ((mhrData && mhrData.types) ? [{ title: mhrData.sectionTitle || '任务系列：收集', hint: mhrData.hint, types: mhrData.types }] : []);
+                const POOL_LABELS = (mhrData && Array.isArray(mhrData.poolLabels) && mhrData.poolLabels.length)
+                    ? mhrData.poolLabels : ['任务报酬', '特别报酬 1', '特别报酬 2', '特别报酬 3', '特别报酬 4', '追加目标报酬', '服装票券'];
+                const MHR_MAP_NAMES = {1:'废神社',2:'沙原',3:'水没林',4:'冰封群岛',5:'熔岩洞',7:'翡叶要塞',9:'狱泉乡',10:'斗技场',11:'龙宫古城',12:'密林',13:'城塞高地',14:'塔之秘境',15:'渊劫地狱'};
 
                 const esc = (s) => String(s === undefined || s === null ? '' : s)
                     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -2632,10 +2657,12 @@
                 const ITEM_COLORS = {0:'#FFFFFF',1:'#FFFFFF',2:'#AEAEAE',3:'#F072B8',4:'#FFFF70',5:'#FFB356',6:'#FF721F',7:'#FF4C17',8:'#2CE095',9:'#A443E0',10:'#486EFF',11:'#5AA9FF',12:'#9FCCFF',13:'#9A7751',14:'#9AC183',15:'#CA0000',16:'#007BCA',17:'#A800A8',50:'#F3EED1',51:'#FF5687'};
                 const iconSrcFor = (iconId) => 'images/icons/items/' + String(Number(iconId)).padStart(3, '0') + '.png';
                 const QUEST_ICON_TYPES = ['hunting','kill','capture','bossrush','collects','tour','arena','hyakuryu','training'];
-                const questIconHtml = (qt) => {
-                    const key = String(qt || '').toLowerCase();
+                const QUEST_ICON_ALIAS = { special: 'hunting', kyousei: 'hunting', unknown: 'hunting' };
+                const questIconHtml = (qt, cls) => {
+                    let key = String(qt || '').toLowerCase();
+                    if (QUEST_ICON_ALIAS[key]) key = QUEST_ICON_ALIAS[key];
                     if (QUEST_ICON_TYPES.indexOf(key) === -1) return null;
-                    return `<img class="mw-quest-icon" src="images/icons/quests/${key}.png" alt="">`;
+                    return `<img class="${cls || 'mw-quest-icon'}" src="images/icons/quests/${key}.png" alt="" loading="lazy">`;
                 };
                 const tintedIconHtml = (iconId, iconColor) => {
                     const src = iconSrcFor(iconId);
@@ -2681,7 +2708,8 @@
                     (it.rewardTypes || []).slice(0, 2).forEach(rt => {
                         pills.push(`<span class="mhr-rtag">${esc(rt)}</span>`);
                     });
-                    (it.unlocks || []).slice(0, 2).forEach(u => pills.push(unlockPill(u)));
+                    (it.unlocks || []).slice(0, 1).forEach(u => pills.push(unlockPill(u)));
+                    if (it.sourceNote) pills.push(`<span class="mhr-rtag mw-src-pill">${esc(it.sourceNote)}</span>`);
                     if (it.jumpTo) {
                         pills.push(`<button type="button" class="mhr-jump" data-jump="${esc(it.jumpTo)}">↗ 跳转</button>`);
                     }
@@ -2697,22 +2725,27 @@
                     const tagAttr = (it.tags || []).join(' ');
                     const searchExtra = chipOnly ? (' ' + chips.slice(1).join(' ').toLowerCase()) : '';
 
-                    const hasItemIcon = it.icon && String(it.icon).indexOf('item:') === 0;
-                    const sideIconHtml = hasItemIcon ? tintedIconHtml(parseInt(String(it.icon).slice(5), 10) || 70, 0)
-                        : (questIconHtml(it.questType) || (sec.icon || '📁'));
+                    // 委托支线（icon=item:70）用原图直出（不染色），其余按任务类型图标显示
+                    const isSideItemIcon = it.icon && String(it.icon).indexOf('item:70') === 0;
+                    const plainItemIconHtml = (iconId) => `<img class="mw-quest-icon" src="${iconSrcFor(iconId)}" alt="" loading="lazy">`;
+                    const sideIconHtml = isSideItemIcon ? plainItemIconHtml(70)
+                        : (questIconHtml(it.questType) || (it.icon && String(it.icon).indexOf('item:') === 0 ? tintedIconHtml(parseInt(String(it.icon).slice(5), 10) || 70, 0) : (sec.icon || '📁')));
                     const clientLine = it.client || '';
-                    const typeLine = questTypeLabel(it.questType);
-                    const subLineHtml = (clientLine || typeLine)
-                        ? `${clientLine ? `<div class="mw-card-sub" title="${esc(clientLine)}">${esc(clientLine)}</div>` : ''}${typeLine ? `<div class="mw-card-sub mw-card-type">${esc(typeLine)}</div>` : ''}`
+                    const typeLine = it.questType && /^[a-z-]+$/i.test(String(it.questType)) ? questTypeLabel(it.questType) : questTypeLabel(it.questType);
+                    const mapLine = it.mapId && MHR_MAP_NAMES[it.mapId] ? MHR_MAP_NAMES[it.mapId] : '';
+                    const subLineHtml = (clientLine || typeLine || mapLine)
+                        ? `${clientLine ? `<div class="mw-card-sub" title="${esc(clientLine)}">${esc(clientLine)}</div>` : ''}${typeLine || mapLine ? `<div class="mw-card-sub mw-card-type">${esc([typeLine, mapLine].filter(Boolean).join(' · '))}</div>` : ''}`
                         : (subText ? `<div class="mw-card-sub" title="${esc(subText)}">${esc(subText)}</div>` : '');
+                    // compact side filter group for Chinese-category side quests (keep type chips meaningful)
+                    const fgroupQt = mhrQtKey(it);
 
-                    return `<div class="mhr-item" data-uid="${uid}" data-item="${esc(key)}" data-name="${esc(searchable + ' ' + clientLine + ' ' + typeLine)}" data-tags="${esc(tagAttr)}" data-rt="${esc(rtAttr)}" data-qt="${esc(it.questType || '')}" data-star="${it.star || ''}" style="display:none">
+                    return `<div class="mhr-item" data-uid="${uid}" data-item="${esc(key)}" data-name="${esc(searchable + ' ' + clientLine + ' ' + typeLine + ' ' + mapLine + ' ' + (it.objectiveMonsters || []).map(m => Array.isArray(m) ? m[1] : m.name).join(' '))}" data-tags="${esc(tagAttr)}" data-rt="${esc(rtAttr)}" data-qt="${esc(fgroupQt)}" data-star="${it.star || ''}" style="display:none">
                         <div class="mw-card" role="button" tabindex="0" data-uid="${uid}" aria-label="${esc(title)}">
                             <div class="mw-card-side"><span class="mw-side-icon">${sideIconHtml}</span>${sideBadge}</div>
                             <div class="mw-card-main">
                                 <div class="mw-card-title">${esc(title)}</div>
                                 ${subLineHtml}
-                                ${(pills.length && !(clientLine && typeLine)) ? `<div class="mw-card-pills">${pills.join('')}</div>` : ''}
+                                ${(pills.length && it.sourceNote) ? `<div class="mw-card-pills">${pills.filter(p => p.indexOf('mw-src-pill') > -1).slice(0, 1).join('')}</div>` : ''}
                             </div>
                             <span class="mw-card-arrow" aria-hidden="true">›</span>
                         </div>
@@ -2737,14 +2770,15 @@
                         (it.tags || []).forEach(tg => { tagCount[tg] = (tagCount[tg] || 0) + 1; });
                         (it.rewardTypes || []).forEach(rt => { rtCount[rt] = (rtCount[rt] || 0) + 1; });
                         if (it.star) starCount[it.star] = (starCount[it.star] || 0) + 1;
-                        if (it.questType) qtCount[it.questType] = (qtCount[it.questType] || 0) + 1;
+                        var qk = mhrQtKey(it);
+                        if (qk) qtCount[qk] = (qtCount[qk] || 0) + 1;
                     }));
                     const tagKeys = ['紧急', '突破', '精选', ...Object.keys(tagCount)].filter((k, idx, arr) => tagCount[k] && arr.indexOf(k) === idx);
                     const rtKeys = Object.keys(rtCount).sort((a, b) => rtCount[b] - rtCount[a]);
                     const qtKeys = Object.keys(qtCount).sort((a, b) => qtCount[b] - qtCount[a]);
                     const qtChips = qtKeys.length
                         ? `<div class="mhr-chips" data-fgroup="qt"><span class="mw-flabel">分类</span><button type="button" class="mhr-chip active" data-fval="">全部</button>` +
-                          qtKeys.map(k => `<button type="button" class="mhr-chip" data-fval="${esc(k)}" data-fkind="qt">${esc(questTypeLabel(k))}<span class="n">${qtCount[k]}</span></button>`).join('') + `</div>`
+                          qtKeys.map(k => `<button type="button" class="mhr-chip" data-fval="${esc(k)}" data-fkind="qt">${esc(mhrQtLabel(k))}<span class="n">${qtCount[k]}</span></button>`).join('') + `</div>`
                         : '';
                     const typeChips = ((tagKeys.length || rtKeys.length)
                         ? `<div class="mhr-chips mhr-chips-extra" data-fgroup="tag"><span class="mw-flabel">标签</span><button type="button" class="mhr-chip active" data-fval="">全部</button>` +
@@ -2904,17 +2938,30 @@
                     return esc(txt);
                 };
                 const renderEntryRows = (list, fallbackIcon, iconId, iconColor) => {
-                    if (!list.length) return `<div class="mw-page-empty">暂无记录（待补充）</div>`;
+                    if (!list || !list.length) return `<div class="mw-page-empty">暂无记录（待补充）</div>`;
                     return `<div class="mw-page-items">` + list.map(o => {
-                        const nm = typeof o === 'string' ? o : (o.name || o.text || '');
-                        const qty = (typeof o === 'object' && (o.qty || o.quantity)) ? ` ×${esc(o.qty || o.quantity)}` : '';
-                        const iconObj = (typeof o === 'object' && o.iconId !== undefined) ? o : ((iconId !== undefined) ? { iconId, iconColor } : (typeof o === 'object' ? o : null));
+                        let nm = '', qty = '', iconObj = null, tail = '';
+                        if (Array.isArray(o)) {
+                            nm = String(o[0] || '');
+                            qty = o[1] !== undefined && o[1] !== null && Number(o[1]) !== 1 ? ` ×${o[1]}` : '';
+                            if (o[3] !== undefined && o[3] !== null) iconObj = { iconId: o[3], iconColor: o[4] };
+                            if (o[2] !== undefined && o[2] !== null) tail = `<span class="mw-page-rate">${esc(o[2])}%</span>`;
+                        } else {
+                            nm = typeof o === 'string' ? o : (o.name || o.text || '');
+                            qty = (typeof o === 'object' && o.qty !== undefined && o.qty !== '' && Number(o.qty) !== 1) ? ` ×${esc(o.qty)}` : '';
+                            iconObj = (typeof o === 'object' && o.iconId !== undefined) ? o : ((iconId !== undefined) ? { iconId, iconColor } : (typeof o === 'object' ? o : null));
+                            if (typeof o === 'object' && o.rate !== undefined) tail = `<span class="mw-page-rate">${esc(o.rate)}%</span>`;
+                        }
                         const anchor = mhrAnchor.get(nm);
-                        const inner = `<span class="ico">${renderIconOrGlyph(iconObj, fallbackIcon)}</span><span>${esc(nm)}</span><span class="qty">${qty}</span>`;
+                        const inner = `<span class="ico">${renderIconOrGlyph(iconObj, fallbackIcon)}</span><span class="mw-page-ri-name">${esc(nm)}</span>${tail}<span class="qty">${qty}</span>`;
                         return anchor
                             ? `<button type="button" class="mw-page-ri mw-d-jumpbtn" style="border:0;background:none;padding:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer" data-open-jump="${esc(anchor)}">${inner}</button>`
                             : `<div class="mw-page-ri">${inner}</div>`;
                     }).join('') + `</div>`;
+                };
+                const normalizeEntryRow = (o) => {
+                    if (Array.isArray(o)) return { name: o[0], qty: o[1], iconId: o[3], iconColor: o[4], rate: o[2] };
+                    return o;
                 };
 
                 const openDetailByUid = (uidStr) => {
@@ -2941,25 +2988,61 @@
                     const title = chipOnly ? (chips[0] || t.name) : (it.name || chips.join('、') || t.name);
                     const client = it.client || it.giver || it.npc || '';
                     const subType = it.questType || it.subtype || it.category || (it.rewardTypes && it.rewardTypes[0]) || '';
+                    const subTypeLabel = (subType && /^[a-z\-]+$/i.test(String(subType))) ? questTypeLabel(subType) : (subType || '');
                     const version = it.version || it.dlc || (it.scope === 'base' ? '本体' : '');
                     const qid = it.qid || it.questId || it.sqid || '';
-                    const descText = it.desc || noteBody(it);
+                    // 任务/委托详情：说明与备注分开展示（note 里的「报酬：xxx」若不重复则并入额外报酬）
+                    const descText = it.desc || (noteBody(it) && !/^报酬[：:]/.test(it.note || '') ? noteBody(it) : '');
                     const goalList = [];
-                    if (Array.isArray(it.goalItems) && it.goalItems.length) goalList.push(...it.goalItems.map(g => ({ name: g.name, qty: g.qty || g.quantity || '', iconId: g.iconId, iconColor: g.iconColor })));
+                    if (Array.isArray(it.goalItems) && it.goalItems.length) goalList.push(...it.goalItems.map(g => Array.isArray(g) ? normalizeEntryRow(g) : { name: g.name, qty: g.qty || g.quantity || '', iconId: g.iconId, iconColor: g.iconColor }));
                     else if (it.goal) goalList.push(...parseInlineItems(it.goal));
                     else if (Array.isArray(it.goals)) it.goals.forEach(g => { if (typeof g === 'string') goalList.push({ name: g, qty: '' }); else if (g && g.name) goalList.push(g); });
                     else if (it.targets) goalList.push(...parseInlineItems(it.targets));
+                    if (it.goal && goalList.length && goalList.every(g => g.name && String(it.goal).indexOf(String(g.name)) > -1) && it.goalItems) {
+                        // 已有结构化 goalItems（含图标）时不重复拼文本 goal
+                    }
+                    // rewardMoney + rewardItems + rewardPools + rewardEffects
+                    const moneyText = it.rewardMoney || (/^\d+z$/.test(String(it.reward || '').trim()) ? String(it.reward).trim() : '');
                     const rewardList = [];
                     if (Array.isArray(it.rewardItems) && it.rewardItems.length) rewardList.push(...it.rewardItems.map(r => ({ name: r.name, qty: r.qty || r.quantity || '', iconId: r.iconId, iconColor: r.iconColor })));
                     if (it.rewards && Array.isArray(it.rewards)) rewardList.push(...it.rewards.map(r => typeof r === 'string' ? parseInlineItems(r)[0] || { name: r, qty: '' } : r));
-                    if (it.reward) rewardList.push(...parseInlineItems(it.reward));
-                    if (!rewardList.length && it.note && /^报酬[：:]/.test(it.note)) {
+                    if (!it.rewardPools && it.reward) itRewardTextToList();
+                    function itRewardTextToList() {
+                        parseInlineItems(it.reward).forEach(r => rewardList.push(r));
+                    }
+                    const rewardEffects = Array.isArray(it.rewardEffects) ? it.rewardEffects.slice() : [];
+                    if (!it.rewardPools && !rewardList.length && it.note && /^报酬[：:]/.test(it.note)) {
                         parseInlineItems(it.note.replace(/^报酬[：:]\s*/, '')).forEach(r => rewardList.push(r));
                     }
-                    const rewardEffects = Array.isArray(it.rewardEffects) ? it.rewardEffects : [];
-                    const headIconHtml = (it.icon && it.icon.indexOf('item:') === 0)
-                        ? tintedIconHtml(parseInt(it.icon.slice(5), 10) || 70, 0)
-                        : (questIconHtml(it.questType) || (sec.icon || '📁'));
+                    if (!it.rewardPools && !it.rewardItems && !it.rewardEffects && !it.rewards && it.note && /^报酬[：:]/.test(it.note)) {
+                        parseInlineItems(it.note.replace(/^报酬[：:]\s*/, '')).forEach(r => rewardList.push(r));
+                    }
+                    // dedupe rewardEffects when rewardList already covers same name with qty
+                    const rewardEffectsClean = rewardEffects.filter(x => !rewardList.some(r => r.name && x.indexOf(r.name) > -1 && !x.includes('解锁') && !x.includes('追加')));
+                    const poolsHtml = Array.isArray(it.rewardPools) && it.rewardPools.length
+                        ? it.rewardPools.map(pr => {
+                            const pLabel = POOL_LABELS[pr[0]] || ('报酬池 ' + pr[0]);
+                            const rows = (pr[1] || []).map(normalizeEntryRow);
+                            return `<div class="mw-reward-pool"><div class="mw-reward-pool-head">${esc(pLabel)}<span>${rows.length} 项</span></div>${renderEntryRows(rows, '🎁')}</div>`;
+                        }).join('')
+                        : '';
+                    const headIconHtml = (it.icon && String(it.icon).indexOf('item:70') === 0)
+                        ? `<img class="mw-quest-icon" src="${iconSrcFor(70)}" alt="">`
+                        : (it.icon && it.icon.indexOf('item:') === 0
+                            ? tintedIconHtml(parseInt(it.icon.slice(5), 10) || 70, 0)
+                            : (questIconHtml(it.questType) || (sec.icon || '📁')));
+                    const mapName = it.mapId ? (MHR_MAP_NAMES[it.mapId] || ('地图 ' + it.mapId)) : '';
+                    const mapBannerHtml = (mapName && it.mapId)
+                        ? `<div class="mw-map-banner"><img src="images/icons/map/${it.mapId}.png" alt="" loading="lazy"><span>${esc(mapName)}</span></div>`
+                        : '';
+                    const objMon = Array.isArray(it.objectiveMonsters) ? it.objectiveMonsters : [];
+                    const monHtml = objMon.length
+                        ? `<div class="mw-mon-row">` + objMon.map(m => {
+                            const em = Array.isArray(m) ? m[0] : m.em, mName = Array.isArray(m) ? m[1] : m.name, mQty = Array.isArray(m) ? m[2] : (m.qty || 1);
+                            if (!em) return '';
+                            return `<div class="mw-mon-chip"><img src="images/icons/monsters/${esc(em)}.png" alt="${esc(mName)}" loading="lazy"><span>${esc(mName)}</span>${mQty > 1 ? `<em>×${mQty}</em>` : ''}</div>`;
+                        }).join('') + `</div>`
+                        : '';
 
                     // 前置条件：支持数组或「、/1./」分隔文本
                     let reqSteps = [];
@@ -2969,12 +3052,16 @@
                     const hasAcceptStep = reqSteps.some(r => /接取委托/.test(r));
 
                     const kvPairs = [];
-                    if (qid) kvPairs.push(['ID', qid]);
+                    if (qid) kvPairs.push(['ID', it.sourceKind === 'side-quest' ? ('委托 ' + qid) : qid]);
                     if (client) kvPairs.push(['委托人', client]);
                     kvPairs.push(['类型', t.name || '—']);
-                    if (subType) kvPairs.push(['分类', questTypeLabel(subType)]);
+                    if (subTypeLabel) kvPairs.push(['分类', subTypeLabel]);
+                    if (mapName) kvPairs.push(['任务地图', mapName]);
+                    if (it.timeLimit !== undefined && it.timeLimit !== null) kvPairs.push(['限制时间', it.timeLimit === 0 ? '无限制' : (it.timeLimit + ' 分钟')]);
+                    if (it.cartLimit !== undefined && it.cartLimit !== null) kvPairs.push(['力尽次数', it.cartLimit + ' 次']);
                     if (version) kvPairs.push(['所属版本', version]);
-                    if (it.star) kvPairs.push(['星级', '★' + it.star]);
+                    if (it.star) kvPairs.push([it.sourceKind === 'anomaly-fixed' ? '怪异星级' : '星级', (it.sourceKind === 'anomaly-fixed' ? '怪异★' : '★') + it.star]);
+                    if (it.minRank && !(it.require || '').includes(it.minRank)) kvPairs.push(['等级要求', it.minRank]);
                     var secShort = (sec.name || sec.title || '—').replace('系列：收集', '').replace('系列', '');
                     kvPairs.push(['所属系列', secShort]);
 
@@ -3016,34 +3103,42 @@
                                         <div><b>${esc(title)}</b><small>${esc(subType || t.name || sec.name || '')}</small></div>
                                     </div>
                                     <div class="mw-page-label">${esc(it.desc ? '说明' : '备注')}</div>
-                                    <div class="mw-page-desc">${descText ? esc(descText) : '<span class="mw-page-empty">暂无说明（待补充）</span>'}</div>
+                                    <div class="mw-page-desc">${descText ? esc(descText) : (sec.id === 'quest' && (it.goal || goalList.length) ? esc(it.goal || goalList.map(g => (g.name || '') + (g.qty ? '×' + g.qty : '')).join('、')) : '<span class="mw-page-empty">暂无说明（待补充）</span>')}</div>
+                                    ${it.sourceNote ? `<div class="mw-page-sourcenote">${esc(it.sourceNote)}</div>` : ''}
                                     ${badgeTags.length ? `<div class="mw-page-tags">${badgeTags.join('')}</div>` : ''}
                                 </div>
                                 ${kvHtml}
                             </div>
+                            ${mapBannerHtml}
                         </section>
 
                         <section class="mw-page-sec">
                             <div class="mw-page-sec-title"><span>接取条件 / 前置</span></div>
-                            <p class="mw-page-note">※ 接取前须满足列出的全部前置条件。</p>
+                            <p class="mw-page-note">${sec.id === 'quest' ? '※ 任务解锁/接取条件如下；委托类另需在对应 NPC 处接取。' : '※ 接取前须满足列出的全部前置条件。'}</p>
                             <ol class="mw-page-steps">
                                 ${(reqSteps.length ? reqSteps : ['暂无前置记录（待补充）']).map(r => `<li${/接取委托/.test(r) ? ' class="is-ok"' : ''}>${esc(r)}</li>`).join('')}
-                                ${(client || reqSteps.length) && !hasAcceptStep ? `<li class="is-ok">${esc(lastStep)}</li>` : ''}
+                                ${(it.sourceKind === 'side-quest' || (sec.id === 'quest' && t.name === '委托支线任务')) && (client || reqSteps.length) && !hasAcceptStep ? `<li class="is-ok">${esc(lastStep)}</li>` : ''}
                             </ol>
                         </section>
 
+                        ${monHtml ? `<section class="mw-page-sec"><div class="mw-page-sec-title"><span>目标怪物（${objMon.length}）</span></div><div class="mw-page-box">${monHtml}</div></section>` : ''}
+
                         <section class="mw-page-sec">
-                            <div class="mw-page-sec-title"><span>目标与报酬</span></div>
+                            <div class="mw-page-sec-title"><span>${sec.id === 'quest' ? '目标与报酬' : '目标与报酬'}</span></div>
                             <div class="mw-page-cols">
                                 <div class="mw-page-box">
                                     <div class="mw-page-label">${esc(sec.id === 'quest' ? '任务目标' : '内容 / 目标')}</div>
                                     ${goalList.length ? renderEntryRows(goalList, '🎯') : '<div class="mw-page-desc">见上方说明与备注。</div>'}
+                                    ${mapBannerHtml && !monHtml ? '<div class="mw-page-note" style="margin-top:10px">地图：' + esc(mapName) + '</div>' : ''}
                                 </div>
                                 <div class="mw-page-box">
                                     <div class="mw-page-label">报酬</div>
-                                    ${rewardList.length ? renderEntryRows(rewardList, '🎁') : (rewardEffects.length ? '' : '<div class="mw-page-empty">暂无记录（待补充）</div>')}
-                                    ${rewardEffects.length ? `<div class="mw-page-items" style="margin-top:8px">${rewardEffects.map(t => `<div class="mw-page-ri"><span class="ico">✦</span><span>${esc(t)}</span></div>`).join('')}</div>` : ''}
-                                    ${it.rewardTypes && it.rewardTypes.length ? `<div class="mw-page-tags">${it.rewardTypes.map(rt => `<span class="mhr-rtag">${esc(rt)}</span>`).join('')}</div>` : ''}
+                                    ${moneyText ? `<div class="mw-money-row"><span class="mw-money-ico">z</span><b>${esc(moneyText)}</b><span class="mw-money-note">任务报酬金</span></div>` : ''}
+                                    ${poolsHtml}
+                                    ${(!poolsHtml && rewardList.length) ? renderEntryRows(rewardList, '🎁') : ''}
+                                    ${(!poolsHtml && !rewardList.length && !moneyText && !rewardEffectsClean.length) ? '<div class="mw-page-empty">暂无道具报酬记录（探索/特殊任务可能仅给任务金或解锁内容）</div>' : ''}
+                                    ${rewardEffectsClean.length ? `<div class="mw-page-items" style="margin-top:8px">${rewardEffectsClean.map(t => `<div class="mw-page-ri"><span class="ico">✦</span><span class="mw-page-ri-name">${esc(t)}</span></div>`).join('')}</div>` : ''}
+                                    ${it.rewardTypes && it.rewardTypes.length && !poolsHtml ? `<div class="mw-page-tags">${it.rewardTypes.map(rt => `<span class="mhr-rtag">${esc(rt)}</span>`).join('')}</div>` : ''}
                                 </div>
                             </div>
                         </section>
@@ -3083,10 +3178,18 @@
                 const findCardElForJump = (name) => {
                     const items = [...document.querySelectorAll('#detailContent .mhr-item[data-item]')];
                     let el = items.find(x => x.dataset.item === name);
-                    if (!el) el = items.find(x => (x.dataset.name || '').indexOf(String(name || '').toLowerCase()) > -1 && x.querySelector('[data-jump]') === null);
-                    if (!el) {
-                        const rec = findRecByJump(name);
-                        if (rec) el = items.find(x => x.dataset.item === itemKey(rec.it));
+                    const rec = findRecByJump(name);
+                    if (!el && rec) {
+                        for (const [u, entry] of uidMap) {
+                            if (entry.it === rec.it) { el = items.find(x => x.dataset.uid === String(u)); if (el) break; }
+                        }
+                    }
+                    if (!el && name) {
+                        const q = String(name).toLowerCase();
+                        el = items.find(x => {
+                            const t = (x.querySelector('.mw-card-title') || {}).textContent || '';
+                            return t.trim().toLowerCase() === q && !x.querySelector('[data-jump]');
+                        });
                     }
                     return el || null;
                 };
@@ -3094,6 +3197,7 @@
                 const jumpToEntry = (name, openAfter) => {
                     if (!name) return;
                     window.__mhrJumpToEntry = jumpToEntry;
+                    if (document.getElementById('mwPageView') && window.__mwCurrentUid) closeDetailPage();
                     const rec = findRecByJump(name);
                     const targetEl = findCardElForJump(name);
                     const typeTarget = [...document.querySelectorAll('#detailContent .mhr-type[data-typename]')].find(x => x.dataset.typename === name);
@@ -3163,10 +3267,20 @@
                         const chip = e.target.closest('.mhr-chip');
                         if (chip) {
                             const box = chip.closest('.mhr-chips');
-                            box.dataset.fval = chip.dataset.fval || '';
-                            box.dataset.fkind = chip.dataset.fkind || (box.dataset.fgroup === 'type' ? 'type' : '');
-                            box.querySelectorAll('.mhr-chip').forEach(c => c.classList.remove('active'));
-                            chip.classList.add('active');
+                            const wasOn = chip.classList.contains('active') && !!chip.dataset.fval;
+                            if (wasOn) {
+                                // 再点一次已选中的筛选 chip → 取消该组筛选（回到「全部」）
+                                box.dataset.fval = '';
+                                box.dataset.fkind = box.dataset.fgroup === 'type' ? 'type' : '';
+                                box.querySelectorAll('.mhr-chip').forEach(c => c.classList.remove('active'));
+                                const allChip = box.querySelector('.mhr-chip[data-fval=""]');
+                                if (allChip) allChip.classList.add('active');
+                            } else {
+                                box.dataset.fval = chip.dataset.fval || '';
+                                box.dataset.fkind = chip.dataset.fkind || (box.dataset.fgroup === 'type' ? 'type' : '');
+                                box.querySelectorAll('.mhr-chip').forEach(c => c.classList.remove('active'));
+                                chip.classList.add('active');
+                            }
                             applySecFilter(chip.closest('.mhr-sec-body'));
                             return;
                         }
@@ -3445,7 +3559,20 @@
         }
 
         var QUEST_TYPE_CN = {hunting:'狩猎任务', kill:'讨伐任务', capture:'捕获任务', bossrush:'大连续任务', collects:'采集任务', tour:'探索任务', arena:'斗技任务', special:'特殊任务', hyakuryu:'百龙夜行', training:'训练任务', kyousei:'共斗任务', unknown:'未知任务'};
-        function questTypeLabel(qt) { return QUEST_TYPE_CN[String(qt||'').toLowerCase()] || qt || ''; }
+        var SIDE_QT_CN = { delivery:'交付素材', 'field-delivery':'任务中交纳', slay:'讨伐怪物', hunt:'狩猎怪物', capture:'捕获怪物', photo:'拍摄照片', 'endemic-life':'发现环境生物', 'buddy-development':'随从培养', 'buddy-support':'随从同行', 'buddy-quests':'随从同行', 'request-completion':'完成委托', collects:'采集任务', misc:'委托', 'research-request':'研究委托', 'deliver':'交付素材' };
+        function questTypeLabel(qt) { return QUEST_TYPE_CN[String(qt||'').toLowerCase()] || SIDE_QT_CN[String(qt||'')] || SIDE_QT_CN[String(qt||'').toLowerCase()] || qt || ''; }
+        // 筛选键（canonical key）：委托支线用 side: 前缀隔离，避免与普通任务类型（capture 等）撞桶
+        function mhrQtKey(it) {
+            if (!it) return '';
+            if (it.questCategory) return 'side:' + String(it.questCategory);
+            var qt = String(it.questType || '');
+            return /^[a-z]+$/i.test(qt) ? qt.toLowerCase() : qt;
+        }
+        function mhrQtLabel(key) {
+            var k = String(key || '');
+            if (k.indexOf('side:') === 0) return SIDE_QT_CN[k.slice(5)] || QUEST_TYPE_CN[k.slice(5).toLowerCase()] || k.slice(5);
+            return QUEST_TYPE_CN[k.toLowerCase()] || k;
+        }
 
         function setupSubTabs(id, posts) {
             var tabs = document.getElementById('subTabs');
@@ -3859,7 +3986,7 @@
                 if (qtBox) {
                     if (qtKeys.length) {
                         qtBox.innerHTML = '<span class="mw-flabel">类型</span><button type="button" class="mhr-chip active" data-fval="">全部</button>' +
-                            qtKeys.map(function (k) { return '<button type="button" class="mhr-chip" data-fval="' + escapeHtml(k) + '" data-fkind="qt">' + escapeHtml(questTypeLabel(k)) + '<span class="n">' + qtCount[k] + '</span></button>'; }).join('');
+                            qtKeys.map(function (k) { return '<button type="button" class="mhr-chip" data-fval="' + escapeHtml(k) + '" data-fkind="qt">' + escapeHtml(mhrQtLabel(k)) + '<span class="n">' + qtCount[k] + '</span></button>'; }).join('');
                         qtBox.style.display = '';
                     } else qtBox.style.display = 'none';
                 }
